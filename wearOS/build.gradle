@@ -30,7 +30,7 @@ android {
         applicationId "com.omelan.cofi"
         minSdk 26
         targetSdk 36
-        versionCode 186
+        versionCode 187
         versionName "1.12.11"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -103,7 +103,7 @@ dependencies {
     implementation "androidx.lifecycle:lifecycle-viewmodel-compose:2.9.2"
     implementation "androidx.wear:wear-input:1.1.0"
     implementation 'androidx.wear:wear:1.3.0'
-
+    implementation("androidx.core:core-splashscreen:1.2.0-rc01")
     androidTestImplementation "androidx.compose.ui:ui-test-junit4:1.8.3"
     debugImplementation "androidx.compose.ui:ui-tooling"
     debugImplementation "androidx.compose.ui:ui-test-manifest"
