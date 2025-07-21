@@ -88,7 +88,11 @@ fun RecipeListInfoBoxPreview() {
                         modifier = Modifier.size(28.dp),
                     )
                 },
-                text = { Text(text = stringResource(id = com.omelan.cofi.R.string.infoBox_wearOS_body)) },
+                text = {
+                    Text(
+                        text = stringResource(id = com.omelan.cofi.R.string.infoBox_wearOS_body),
+                    )
+                },
                 onClick = {
                 },
                 onDismiss = { isVisible = false },
