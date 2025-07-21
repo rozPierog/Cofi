@@ -8,7 +8,6 @@ import androidx.compose.animation.*
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationVector1D
 import androidx.compose.animation.core.AnimationVector4D
-import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -123,7 +122,6 @@ fun Timer(
             )
         }
         AnimatedVisibility(visible = isDone, enter = fadeIn(), exit = fadeOut()) {
-            val infiniteTransition = rememberInfiniteTransition(label = "infinite transition")
             Column(
                 modifier = Modifier
                     .padding(strokeWidth)

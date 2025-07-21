@@ -8,11 +8,11 @@ plugins {
 
 android {
     namespace 'com.omelan.cofi.share'
-    compileSdk 36
+    compileSdkVersion 36
 
     defaultConfig {
-        minSdk 25
-        targetSdk 36
+        minSdkVersion 25
+        targetSdkVersion 36
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         consumerProguardFiles "consumer-rules.pro"
@@ -37,9 +37,6 @@ android {
     }
     buildFeatures { // Enables Jetpack Compose for this module
         compose = true
-    }
-    kotlinOptions {
-        jvmTarget = '19'
     }
 }
 

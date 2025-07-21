@@ -4,7 +4,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material3.*
-import androidx.compose.runtime.Composable
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -23,14 +23,7 @@ fun RecipeListInfoBox(
     text: @Composable () -> Unit,
     icon: (@Composable () -> Unit)? = null,
 ) {
-    val dismissState = rememberSwipeToDismissBoxState(
-        confirmValueChange = {
-            if (it == SwipeToDismissBoxValue.StartToEnd) {
-                onDismiss()
-            }
-            true
-        },
-    )
+    val dismissState = rememberSwipeToDismissBoxState()
 
     SwipeToDismissBox(
         modifier = modifier,
@@ -38,6 +31,7 @@ fun RecipeListInfoBox(
         backgroundContent = {},
         enableDismissFromStartToEnd = true,
         enableDismissFromEndToStart = false,
+        onDismiss = { onDismiss() },
     ) {
         ListItemBackground(
             modifier.padding(bottom = Spacing.small),
@@ -77,23 +71,31 @@ fun RecipeListInfoBox(
 @Preview
 @Composable
 fun RecipeListInfoBoxPreview() {
-    RecipeListInfoBox(
-        title = {
-            Text(
-                text = stringResource(id = com.omelan.cofi.R.string.infoBox_wearOS_title),
-                fontWeight = FontWeight.Bold,
+    var isVisible by remember { mutableStateOf(true) }
+    Column {
+        if (isVisible) {
+            RecipeListInfoBox(
+                title = {
+                    Text(
+                        text = stringResource(id = com.omelan.cofi.R.string.infoBox_wearOS_title),
+                        fontWeight = FontWeight.Bold,
+                    )
+                },
+                icon = {
+                    Icon(
+                        painterResource(id = com.omelan.cofi.R.drawable.ic_watch),
+                        "",
+                        modifier = Modifier.size(28.dp),
+                    )
+                },
+                text = { Text(text = stringResource(id = com.omelan.cofi.R.string.infoBox_wearOS_body)) },
+                onClick = {
+                },
+                onDismiss = { isVisible = false },
             )
-        },
-        icon = {
-            Icon(
-                painterResource(id = com.omelan.cofi.R.drawable.ic_watch),
-                "",
-                modifier = Modifier.size(28.dp),
-            )
-        },
-        text = { Text(text = stringResource(id = com.omelan.cofi.R.string.infoBox_wearOS_body)) },
-        onClick = {
-        },
-        onDismiss = { },
-    )
+        }
+        Button(onClick = { isVisible = true }) {
+            Text("reset")
+        }
+    }
 }
