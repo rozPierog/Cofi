@@ -218,6 +218,7 @@ fun TimerPage(
                                         text = it,
                                         color = MaterialTheme.colorScheme.onSurface,
                                         maxLines = 2,
+                                        fontWeight = FontWeight.SemiBold,
                                         style = MaterialTheme.typography.titleMedium,
                                         textAlign = TextAlign.Center,
                                         overflow = TextOverflow.Ellipsis,
@@ -248,6 +249,7 @@ fun TimerPage(
                                         },
                                         color = MaterialTheme.colorScheme.onSurface,
                                         style = textStyle,
+                                        fontWeight = FontWeight.Light,
                                         onTextLayout = { textLayoutResult: TextLayoutResult ->
                                             if (textLayoutResult.hasVisualOverflow ||
                                                 textLayoutResult.lineCount > maxLines
@@ -281,7 +283,7 @@ fun TimerPage(
                                         maxLines = 1,
                                         overflow = TextOverflow.Ellipsis,
                                         textAlign = TextAlign.Center,
-                                        fontWeight = FontWeight.Normal,
+                                        fontWeight = FontWeight.Bold,
                                         modifier = Modifier
                                             .fillMaxWidth()
                                             .testTag("timer_value"),
@@ -335,13 +337,15 @@ fun TimerPage(
                     }
                 }
                 AnimatedVisibility(
-                    modifier = Modifier.animateContentSize(),
+                    modifier = Modifier.size(ButtonDefaults.Height),
                     visible = !isAmbient, enter = fadeIn(), exit = fadeOut(),
                 ) {
-                    Spacer(Modifier.height(12.dp))
-                    StartFAB(isTimerRunning, startButtonOnClick)
+                    Box(Modifier.fillMaxSize()) {
+                        StartFAB(isTimerRunning, startButtonOnClick)
+                    }
                 }
             }
         }
     }
 }
+

@@ -69,7 +69,10 @@ fun Settings(navigateToLicenses: () -> Unit) {
                 ),
         ) {
             item {
-                Text(text = stringResource(id = R.string.settings_title))
+                Text(
+                    text = stringResource(id = R.string.settings_title),
+                    style = MaterialTheme.typography.titleLarge,
+                )
             }
 //            item {
 //                ToggleChip(
@@ -170,7 +173,10 @@ fun Settings(navigateToLicenses: () -> Unit) {
                 )
             }
             item {
-                Text(text = stringResource(id = R.string.step_type_other))
+                Text(
+                    text = stringResource(id = R.string.step_type_other),
+                    style = MaterialTheme.typography.titleLarge,
+                )
             }
             item {
                 Button(
