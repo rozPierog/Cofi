@@ -17,13 +17,14 @@ import androidx.wear.compose.navigation.SwipeDismissableNavHost
 import androidx.wear.compose.navigation.composable
 import androidx.wear.compose.navigation.rememberSwipeDismissableNavController
 import androidx.wear.compose.navigation.rememberSwipeDismissableNavHostState
-import com.omelan.cofi.share.pages.Destinations
+import com.omelan.cofi.share.pages.Screen
 import com.omelan.cofi.wearos.presentation.components.KeyEventHandler
 import com.omelan.cofi.wearos.presentation.pages.details.recipeDetails
 import com.omelan.cofi.wearos.presentation.pages.recipeList
 import com.omelan.cofi.wearos.presentation.pages.settings.LicensesList
 import com.omelan.cofi.wearos.presentation.pages.settings.Settings
 import com.omelan.cofi.wearos.presentation.theme.CofiTheme
+import com.omelan.cofi.wearos.presentation.utils.screenName
 
 class MainActivity : FragmentActivity() {
     private val keyEventHandlers = mutableListOf<KeyEventHandler>()
@@ -50,22 +51,22 @@ class MainActivity : FragmentActivity() {
                             SwipeDismissableNavHost(
                                 navController = navController,
                                 state = swipeDismissableNavHostState,
-                                startDestination = Destinations.RECIPE_LIST,
+                                startDestination = Screen.List.screenName(),
                             ) {
                                 recipeList(navController)
                                 recipeDetails(edgeSwipeToDismissBoxState, window)
                                 navigation(
-                                    Destinations.SETTINGS_LIST,
-                                    route = Destinations.SETTINGS,
+                                    Screen.SettingsApp.screenName(),
+                                    route = Screen.Settings.screenName(),
                                 ) {
-                                    composable(Destinations.SETTINGS_LIST) {
+                                    composable(Screen.SettingsApp.screenName()) {
                                         Settings(
                                             navigateToLicenses = {
-                                                navController.navigate(Destinations.SETTINGS_LICENSES)
+                                                navController.navigate(Screen.Licenses.screenName())
                                             },
                                         )
                                     }
-                                    composable(Destinations.SETTINGS_LICENSES) {
+                                    composable(Screen.Licenses.screenName()) {
                                         LicensesList()
                                     }
                                 }

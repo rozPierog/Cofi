@@ -28,7 +28,7 @@ import androidx.wear.compose.navigation.composable
 import com.google.android.horologist.compose.ambient.AmbientAware
 import com.omelan.cofi.share.DataStore
 import com.omelan.cofi.share.model.*
-import com.omelan.cofi.share.pages.Destinations
+import com.omelan.cofi.share.pages.Screen
 import com.omelan.cofi.share.timer.Timer
 import com.omelan.cofi.share.utils.toStringDuration
 import com.omelan.cofi.wearos.R
@@ -39,7 +39,7 @@ fun NavGraphBuilder.recipeDetails(
     window: Window,
 ) {
     composable(
-        Destinations.RECIPE_DETAILS,
+        "${Screen.Details::class.simpleName}/{recipeId}",
         arguments = listOf(navArgument("recipeId") { type = NavType.IntType }),
     ) {
         var edgeSwipeWidth by remember { mutableStateOf(0.dp) }

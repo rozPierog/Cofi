@@ -29,21 +29,22 @@ import com.google.android.horologist.annotations.ExperimentalHorologistApi
 import com.omelan.cofi.share.model.Recipe
 import com.omelan.cofi.share.model.RecipeIcon
 import com.omelan.cofi.share.model.RecipeViewModel
-import com.omelan.cofi.share.pages.Destinations
+import com.omelan.cofi.share.pages.Screen
 import com.omelan.cofi.share.utils.getActivity
 import com.omelan.cofi.wearos.R
 import com.omelan.cofi.wearos.presentation.components.OpenOnPhoneConfirm
 import com.omelan.cofi.wearos.presentation.components.RecipeListItem
 import com.omelan.cofi.wearos.presentation.utils.WearUtils
+import com.omelan.cofi.wearos.presentation.utils.screenName
 
 fun NavGraphBuilder.recipeList(navController: NavHostController) {
-    composable(Destinations.RECIPE_LIST) {
+    composable(Screen.List.screenName()) {
         RecipeList(
             goToDetails = { recipe ->
-                navController.navigate(Destinations.recipeDetails(recipe.id))
+                navController.navigate(Screen.Details(recipe.id).screenName())
             },
             openSettings = {
-                navController.navigate(Destinations.SETTINGS)
+                navController.navigate(Screen.Settings.screenName())
             },
         )
     }

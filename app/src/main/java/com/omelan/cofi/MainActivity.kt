@@ -25,13 +25,13 @@ import androidx.core.view.WindowCompat
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.rememberNavController
 import com.omelan.cofi.model.DataStore
-import com.omelan.cofi.pages.Screen
 import com.omelan.cofi.pages.addRecipe
 import com.omelan.cofi.pages.details.recipeDetails
 import com.omelan.cofi.pages.list.recipeList
 import com.omelan.cofi.pages.recipeEdit
 import com.omelan.cofi.pages.settings.settings
 import com.omelan.cofi.share.model.AppDatabase
+import com.omelan.cofi.share.pages.Screen
 import com.omelan.cofi.ui.CofiTheme
 import com.omelan.cofi.utils.WearUtils
 import com.omelan.cofi.utils.checkPiPPermission

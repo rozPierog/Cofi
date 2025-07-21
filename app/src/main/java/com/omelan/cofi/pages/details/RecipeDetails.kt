@@ -52,8 +52,8 @@ import com.omelan.cofi.appDeepLinkUrl
 import com.omelan.cofi.components.*
 import com.omelan.cofi.model.DataStore
 import com.omelan.cofi.model.NEXT_STEP_ENABLED_DEFAULT_VALUE
-import com.omelan.cofi.pages.Screen
 import com.omelan.cofi.share.model.*
+import com.omelan.cofi.share.pages.Screen
 import com.omelan.cofi.share.timer.Timer
 import com.omelan.cofi.share.utils.Haptics
 import com.omelan.cofi.share.utils.askForNotificationPermission

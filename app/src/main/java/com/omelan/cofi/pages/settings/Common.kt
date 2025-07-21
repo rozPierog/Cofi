@@ -10,8 +10,8 @@ import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import androidx.navigation.navigation
-import com.omelan.cofi.pages.Screen
 import com.omelan.cofi.pages.settings.licenses.LicensesList
+import com.omelan.cofi.share.pages.Screen
 
 fun Modifier.settingsItemModifier(
     onClick: () -> Unit,
@@ -35,40 +35,40 @@ fun NavGraphBuilder.settings(
         navController.popBackStack()
     },
 ) {
-    navigation<Screen.Settings>(Screen.App) {
-        composable<Screen.App> {
+    navigation<Screen.Settings>(Screen.SettingsApp) {
+        composable<Screen.SettingsApp> {
             AppSettings(
                 goBack = goBack,
                 goToAbout = {
-                    navController.navigate(Screen.About)
+                    navController.navigate(Screen.SettingsAbout)
                 },
                 goToBackupRestore = {
-                    navController.navigate(Screen.BackupRestore)
+                    navController.navigate(Screen.SettingsBackupRestore)
                 },
                 goToTimerSettings = {
-                    navController.navigate(Screen.Timer)
+                    navController.navigate(Screen.SettingsTimer)
                 },
                 gotToAppearance = {
-                    navController.navigate(Screen.Appearance)
+                    navController.navigate(Screen.SettingsAppearance)
                 },
             )
         }
-        composable<Screen.Timer> {
+        composable<Screen.SettingsTimer> {
             TimerSettings(goBack = goBack)
         }
-        composable<Screen.BackupRestore> {
+        composable<Screen.SettingsBackupRestore> {
             BackupRestoreSettings(
                 goBack = goBack,
                 goToRoot = {
-                    navController.navigate(Screen.App) {
-                        popUpTo(Screen.App) {
+                    navController.navigate(Screen.SettingsApp) {
+                        popUpTo(Screen.SettingsApp) {
                             inclusive = true
                         }
                     }
                 },
             )
         }
-        composable<Screen.About> {
+        composable<Screen.SettingsAbout> {
             AppSettingsAbout(
                 goBack = goBack,
                 openLicenses = {
@@ -79,7 +79,7 @@ fun NavGraphBuilder.settings(
         composable<Screen.Licenses> {
             LicensesList(goBack = goBack)
         }
-        composable<Screen.Appearance> {
+        composable<Screen.SettingsAppearance> {
             AppearanceSettings(goBack = goBack)
         }
     }

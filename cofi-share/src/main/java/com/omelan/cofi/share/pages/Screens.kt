@@ -1,4 +1,4 @@
-package com.omelan.cofi.pages
+package com.omelan.cofi.share.pages
 
 import kotlinx.serialization.Serializable
 
@@ -19,21 +19,20 @@ sealed interface Screen {
     data object Settings : Screen
 
     @Serializable
-    data object App : Screen
+    data object SettingsApp : Screen
 
     @Serializable
-    data object Timer : Screen
+    data object SettingsTimer : Screen
 
     @Serializable
-    data object BackupRestore : Screen
+    data object SettingsBackupRestore : Screen
 
     @Serializable
-    data object Appearance : Screen
+    data object SettingsAppearance : Screen
 
     @Serializable
-    data object About : Screen
+    data object SettingsAbout : Screen
 
     @Serializable
     data object Licenses : Screen
-
 }

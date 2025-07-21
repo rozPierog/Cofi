@@ -33,9 +33,9 @@ import com.omelan.cofi.components.ItemShape
 import com.omelan.cofi.components.PiPAwareAppBar
 import com.omelan.cofi.components.RecipeItem
 import com.omelan.cofi.components.createAppBarBehavior
-import com.omelan.cofi.pages.Screen
 import com.omelan.cofi.share.model.RecipeViewModel
 import com.omelan.cofi.share.model.StepsViewModel
+import com.omelan.cofi.share.pages.Screen
 import com.omelan.cofi.ui.Spacing
 import com.omelan.cofi.utils.FabType
 import com.omelan.cofi.utils.getDefaultPadding
