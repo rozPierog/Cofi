@@ -10,8 +10,8 @@ import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import androidx.navigation.navigation
+import com.omelan.cofi.pages.Screen
 import com.omelan.cofi.pages.settings.licenses.LicensesList
-import com.omelan.cofi.share.pages.Destinations
 
 fun Modifier.settingsItemModifier(
     onClick: () -> Unit,
@@ -35,51 +35,51 @@ fun NavGraphBuilder.settings(
         navController.popBackStack()
     },
 ) {
-    navigation(startDestination = Destinations.SETTINGS_LIST, route = Destinations.SETTINGS) {
-        composable(Destinations.SETTINGS_LIST) {
+    navigation<Screen.Settings>(Screen.App) {
+        composable<Screen.App> {
             AppSettings(
                 goBack = goBack,
                 goToAbout = {
-                    navController.navigate(Destinations.SETTINGS_ABOUT)
+                    navController.navigate(Screen.About)
                 },
                 goToBackupRestore = {
-                    navController.navigate(Destinations.SETTINGS_BACKUP)
+                    navController.navigate(Screen.BackupRestore)
                 },
                 goToTimerSettings = {
-                    navController.navigate(Destinations.SETTINGS_TIMER)
+                    navController.navigate(Screen.Timer)
                 },
                 gotToAppearance = {
-                    navController.navigate(Destinations.SETTINGS_APPEARANCE)
+                    navController.navigate(Screen.Appearance)
                 },
             )
         }
-        composable(Destinations.SETTINGS_TIMER) {
+        composable<Screen.Timer> {
             TimerSettings(goBack = goBack)
         }
-        composable(Destinations.SETTINGS_BACKUP) {
+        composable<Screen.BackupRestore> {
             BackupRestoreSettings(
                 goBack = goBack,
                 goToRoot = {
-                    navController.navigate(Destinations.SETTINGS_LIST) {
-                        popUpTo(Destinations.SETTINGS_LIST) {
+                    navController.navigate(Screen.App) {
+                        popUpTo(Screen.App) {
                             inclusive = true
                         }
                     }
                 },
             )
         }
-        composable(Destinations.SETTINGS_ABOUT) {
+        composable<Screen.About> {
             AppSettingsAbout(
                 goBack = goBack,
                 openLicenses = {
-                    navController.navigate(Destinations.SETTINGS_LICENSES)
+                    navController.navigate(Screen.Licenses)
                 },
             )
         }
-        composable(Destinations.SETTINGS_LICENSES) {
+        composable<Screen.Licenses> {
             LicensesList(goBack = goBack)
         }
-        composable(Destinations.SETTINGS_APPEARANCE) {
+        composable<Screen.Appearance> {
             AppearanceSettings(goBack = goBack)
         }
     }

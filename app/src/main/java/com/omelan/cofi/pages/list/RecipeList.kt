@@ -33,25 +33,23 @@ import com.omelan.cofi.components.ItemShape
 import com.omelan.cofi.components.PiPAwareAppBar
 import com.omelan.cofi.components.RecipeItem
 import com.omelan.cofi.components.createAppBarBehavior
+import com.omelan.cofi.pages.Screen
 import com.omelan.cofi.share.model.RecipeViewModel
 import com.omelan.cofi.share.model.StepsViewModel
-import com.omelan.cofi.share.pages.Destinations
 import com.omelan.cofi.ui.Spacing
 import com.omelan.cofi.utils.FabType
 import com.omelan.cofi.utils.getDefaultPadding
 
 fun NavGraphBuilder.recipeList(navController: NavController) {
-    composable(Destinations.RECIPE_LIST) {
+    composable<Screen.List> {
         RecipeList(
             navigateToRecipe = { recipeId ->
                 navController.navigate(
-                    route = Destinations.recipeDetails(
-                        recipeId,
-                    ),
+                    Screen.Details(recipeId),
                 )
             },
-            addNewRecipe = { navController.navigate(route = Destinations.RECIPE_ADD) },
-            goToSettings = { navController.navigate(route = Destinations.SETTINGS) },
+            addNewRecipe = { navController.navigate(Screen.Add) },
+            goToSettings = { navController.navigate(Screen.Settings) },
         )
     }
 }

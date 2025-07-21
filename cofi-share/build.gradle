@@ -4,6 +4,7 @@ plugins {
     id 'com.google.devtools.ksp'
     id "kotlin-parcelize"
     id("org.jetbrains.kotlin.plugin.compose") version "2.2.0"
+    id 'org.jetbrains.kotlin.plugin.serialization' version '2.2.0'
 }
 
 android {
@@ -67,12 +68,13 @@ dependencies {
     api 'androidx.appcompat:appcompat:1.7.1'
     implementation "androidx.compose.ui:ui"
     implementation "androidx.compose.foundation:foundation"
+    implementation 'org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0'
     api "androidx.datastore:datastore-preferences:1.1.7"
     //Room
 
     api "androidx.room:room-runtime:$room_version"
     api 'androidx.test.ext:junit-ktx:1.2.1'
-    api "androidx.lifecycle:lifecycle-livedata-ktx:2.9.1"
+    api "androidx.lifecycle:lifecycle-livedata-ktx:2.9.2"
     implementation 'androidx.work:work-runtime-ktx:2.10.2'
     implementation 'androidx.core:core-ktx:1.16.0'
     ksp "androidx.room:room-compiler:$room_version"

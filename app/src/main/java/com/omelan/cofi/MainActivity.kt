@@ -7,6 +7,7 @@ import android.os.Bundle
 import android.util.Log
 import android.view.WindowManager
 import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.animation.AnimatedContentTransitionScope
@@ -20,22 +21,22 @@ import androidx.compose.material3.windowsizeclass.calculateWindowSizeClass
 import androidx.compose.runtime.*
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.luminance
 import androidx.core.view.WindowCompat
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.rememberNavController
-import com.google.accompanist.systemuicontroller.rememberSystemUiController
 import com.omelan.cofi.model.DataStore
+import com.omelan.cofi.pages.Screen
 import com.omelan.cofi.pages.addRecipe
 import com.omelan.cofi.pages.details.recipeDetails
 import com.omelan.cofi.pages.list.recipeList
 import com.omelan.cofi.pages.recipeEdit
 import com.omelan.cofi.pages.settings.settings
 import com.omelan.cofi.share.model.AppDatabase
-import com.omelan.cofi.share.pages.Destinations
 import com.omelan.cofi.ui.CofiTheme
-import com.omelan.cofi.utils.*
+import com.omelan.cofi.utils.WearUtils
+import com.omelan.cofi.utils.checkPiPPermission
+import com.omelan.cofi.utils.slideIn
+import com.omelan.cofi.utils.slideOut
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -86,33 +87,22 @@ class MainActivity : AppCompatActivity() {
     @OptIn(ExperimentalMaterial3WindowSizeClassApi::class)
     @Composable
     fun MainNavigation() {
+        enableEdgeToEdge()
         val navController = rememberNavController()
         val db = AppDatabase.getInstance(this)
         val isInPiP by mainActivityViewModel.pipState.observeAsState(false)
-        val systemUiController = rememberSystemUiController()
         val windowSizeClass = calculateWindowSizeClass(this)
         val intent by mainActivityViewModel.intent.observeAsState()
         LaunchedEffect(intent) {
             navController.handleDeepLink(intent)
         }
         CofiTheme {
-            val darkIcons = MaterialTheme.colorScheme.background.luminance() > 0.5
-            systemUiController.setStatusBarColor(
-                color = Color.Transparent,
-                darkIcons = darkIcons,
-            )
-            if (!isUsingGestures(applicationContext)) {
-                systemUiController.setNavigationBarColor(
-                    color = MaterialTheme.colorScheme.background.copy(alpha = 0.8F),
-                    darkIcons = darkIcons,
-                )
-            }
             CompositionLocalProvider(
                 LocalPiPState provides isInPiP,
             ) {
                 NavHost(
                     navController,
-                    startDestination = Destinations.RECIPE_LIST,
+                    startDestination = Screen.List,
                     modifier = Modifier.background(MaterialTheme.colorScheme.background),
                     enterTransition = {
                         scaleIn(

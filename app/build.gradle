@@ -4,6 +4,7 @@ plugins {
     id 'kotlin-kapt'
     id 'com.jaredsburrows.license'
     id("org.jetbrains.kotlin.plugin.compose") version "2.2.0"
+    id 'org.jetbrains.kotlin.plugin.serialization' version '2.2.0'
 }
 
 def keystorePropertiesFile = rootProject.file("keystore.properties")
@@ -137,6 +138,7 @@ dependencies {
         }
     }
     implementation platform("androidx.compose:compose-bom:$compose_bom_version")
+    implementation 'org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0'
 
     playStoreImplementation 'com.google.android.gms:play-services-wearable:19.0.0'
     playStoreImplementation "androidx.wear:wear-remote-interactions:1.1.0"

@@ -55,14 +55,12 @@ import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
-import androidx.navigation.NavType
 import androidx.navigation.compose.composable
-import androidx.navigation.navArgument
+import androidx.navigation.toRoute
 import com.omelan.cofi.LocalPiPState
 import com.omelan.cofi.R
 import com.omelan.cofi.components.*
 import com.omelan.cofi.share.model.*
-import com.omelan.cofi.share.pages.Destinations
 import com.omelan.cofi.ui.CofiTheme
 import com.omelan.cofi.ui.Spacing
 import com.omelan.cofi.utils.buildAnnotatedStringWithUrls
@@ -77,7 +75,7 @@ fun NavGraphBuilder.addRecipe(
         navController.popBackStack()
     },
 ) {
-    composable(Destinations.RECIPE_ADD) {
+    composable<Screen.Add> {
         val coroutineScope = rememberCoroutineScope()
         RecipeEdit(
             saveRecipe = { recipe, steps ->
@@ -99,12 +97,8 @@ fun NavGraphBuilder.recipeEdit(
         navController.popBackStack()
     },
 ) {
-    composable(
-        Destinations.RECIPE_EDIT,
-        arguments = listOf(navArgument("recipeId") { type = NavType.IntType }),
-    ) { backStackEntry ->
-        val recipeId = backStackEntry.arguments?.getInt("recipeId")
-            ?: throw IllegalStateException("No Recipe ID")
+    composable<Screen.Edit> { backStackEntry ->
+        val recipeId = backStackEntry.toRoute<Screen.Edit>().id
         val coroutineScope = rememberCoroutineScope()
         val context = LocalContext.current
         val recipeViewModel: RecipeViewModel = viewModel()
@@ -143,8 +137,8 @@ fun NavGraphBuilder.recipeEdit(
                         },
                     )
                 }
-                navController.navigate("list") {
-                    this.popUpTo("list") {
+                navController.navigate(Screen.List) {
+                    this.popUpTo(Screen.List) {
                         inclusive = true
                     }
                 }
@@ -155,8 +149,8 @@ fun NavGraphBuilder.recipeEdit(
                     db.stepDao().deleteAllStepsForRecipe(recipeId = recipeId)
                 }
                 ShortcutManagerCompat.removeDynamicShortcuts(context, listOf(recipeId.toString()))
-                navController.navigate("list") {
-                    this.popUpTo("list") {
+                navController.navigate(Screen.List) {
+                    this.popUpTo(Screen.List) {
                         inclusive = true
                     }
                 }

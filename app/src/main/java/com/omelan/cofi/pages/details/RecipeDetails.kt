@@ -40,8 +40,11 @@ import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.core.graphics.drawable.IconCompat
 import androidx.core.net.toUri
 import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.navigation.*
+import androidx.navigation.NavController
+import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
+import androidx.navigation.navDeepLink
+import androidx.navigation.toRoute
 import com.omelan.cofi.LocalPiPState
 import com.omelan.cofi.MainActivity
 import com.omelan.cofi.R
@@ -49,8 +52,8 @@ import com.omelan.cofi.appDeepLinkUrl
 import com.omelan.cofi.components.*
 import com.omelan.cofi.model.DataStore
 import com.omelan.cofi.model.NEXT_STEP_ENABLED_DEFAULT_VALUE
+import com.omelan.cofi.pages.Screen
 import com.omelan.cofi.share.model.*
-import com.omelan.cofi.share.pages.Destinations
 import com.omelan.cofi.share.timer.Timer
 import com.omelan.cofi.share.utils.Haptics
 import com.omelan.cofi.share.utils.askForNotificationPermission
@@ -70,17 +73,14 @@ fun NavGraphBuilder.recipeDetails(
         navController.popBackStack()
     },
 ) {
-    composable(
-        Destinations.RECIPE_DETAILS,
-        arguments = listOf(navArgument("recipeId") { type = NavType.IntType }),
+    composable<Screen.Details>(
         deepLinks = listOf(
-            navDeepLink {
-                uriPattern = "$appDeepLinkUrl/recipe/{recipeId}"
-            },
+            navDeepLink<Screen.Details>(
+                basePath = "$appDeepLinkUrl/recipe/"
+            ),
         ),
     ) { backStackEntry ->
-        val recipeId = backStackEntry.arguments?.getInt("recipeId")
-            ?: throw IllegalStateException("No Recipe ID")
+        val recipeId = backStackEntry.toRoute<Screen.Details>().id
         val isInPiP = LocalPiPState.current
         val context = LocalContext.current
         val dataStore = DataStore(context)
@@ -121,7 +121,7 @@ fun NavGraphBuilder.recipeDetails(
                 }
             },
             goBack = goBack,
-            goToEdit = { navController.navigate(route = Destinations.recipeEdit(recipeId)) },
+            goToEdit = { navController.navigate(Screen.Edit(recipeId)) },
             onTimerRunning = onTimerRunning,
             windowSizeClass = windowSizeClass,
         )
