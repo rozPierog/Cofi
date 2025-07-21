@@ -30,8 +30,8 @@ android {
         applicationId "com.omelan.cofi"
         minSdk 26
         targetSdk 36
-        versionCode 187
-        versionName "1.12.11"
+        versionCode 189
+        versionName "1.12.12"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
             useSupportLibrary true

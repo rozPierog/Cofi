@@ -29,8 +29,8 @@ android {
         minSdkVersion 25
         targetSdkVersion 36
         compileSdk 36
-        versionCode 188
-        versionName "1.21.11"
+        versionCode 191
+        versionName "1.21.12"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         testInstrumentationRunnerArguments clearPackageData: 'true'
         manifestPlaceholders = [profileable: false]
