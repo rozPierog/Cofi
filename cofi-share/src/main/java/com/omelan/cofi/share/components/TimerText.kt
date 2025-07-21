@@ -5,21 +5,13 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextMotion
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import com.omelan.cofi.share.R
 import com.omelan.cofi.share.model.Step
@@ -35,10 +27,7 @@ fun ColumnScope.TimerValue(
     animatedProgressValue: Float,
     weightMultiplier: Float = 1f,
     alreadyDoneWeight: Float = 0f,
-    color: Color,
-    maxLines: Int,
-    style: TextStyle,
-    fontWeight: FontWeight = FontWeight.Normal,
+    textComponent: @Composable (text: String) -> Unit,
 ) {
     Box(modifier = modifier.align(Alignment.CenterHorizontally)) {
         AnimatedContent(
@@ -72,24 +61,11 @@ fun ColumnScope.TimerValue(
             } else {
                 currentValueWithMultiplier.roundToInt()
             }
-            Text(
-                text = stringResource(
-                    id = R.string.timer_progress_weight,
-                    currentValueString,
-                    targetString,
-                ),
-                color = color,
-                maxLines = maxLines,
-                overflow = TextOverflow.Ellipsis,
-                textAlign = TextAlign.Center,
-                fontWeight = fontWeight,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .testTag("timer_value"),
-                style = style.copy(
-                    textMotion = TextMotion.Animated,
-                ),
-            )
+            textComponent(stringResource(
+                id = R.string.timer_progress_weight,
+                currentValueString,
+                targetString,
+            ))
         }
     }
 }
@@ -98,11 +74,8 @@ fun ColumnScope.TimerValue(
 fun StepNameText(
     currentStep: Step,
     timeMultiplier: Float = 1f,
-    color: Color,
-    style: TextStyle,
-    fontWeight: FontWeight = FontWeight.Normal,
-    maxLines: Int,
     paddingHorizontal: Dp,
+    textComponent: @Composable (String) -> Unit,
 ) {
     AnimatedContent(
         targetState = currentStep,
@@ -115,8 +88,8 @@ fun StepNameText(
         },
         label = "animated_timer_text",
     ) {
-        Text(
-            text = if (it.time != null) {
+        textComponent(
+            if (it.time != null) {
                 stringResource(
                     id = R.string.timer_step_name_time,
                     it.name,
@@ -125,15 +98,6 @@ fun StepNameText(
             } else {
                 it.name
             },
-            color = color,
-            style = style.copy(
-                textMotion = TextMotion.Animated,
-            ),
-            fontWeight = fontWeight,
-            textAlign = TextAlign.Center,
-            maxLines = maxLines,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.testTag("timer_name"),
         )
     }
 
@@ -143,12 +107,9 @@ fun StepNameText(
 fun ColumnScope.TimeText(
     modifier: Modifier = Modifier,
     currentStep: Step, animatedProgressValue: Float,
-    color: Color,
-    maxLines: Int,
-    style: TextStyle,
-    fontWeight: FontWeight = FontWeight.Normal,
     paddingHorizontal: Dp,
     showMillis: Boolean,
+    textComponent: @Composable (String) -> Unit,
 ) {
     val durationInString = if (currentStep.time == null) {
         stringResource(id = R.string.recipe_details_noTime)
@@ -167,18 +128,8 @@ fun ColumnScope.TimeText(
             .align(Alignment.CenterHorizontally)
             .padding(horizontal = paddingHorizontal),
     ) {
-        Text(
-            text = durationInString,
-            style = style.copy(
-                textMotion = TextMotion.Animated,
-            ),
-            color = color,
-            textAlign = TextAlign.Center,
-            fontWeight = fontWeight,
-            maxLines = maxLines,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier
-                .testTag("timer_duration"),
+        textComponent(
+            durationInString,
         )
     }
 }

@@ -20,6 +20,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextMotion
 import androidx.compose.ui.text.style.TextOverflow
@@ -209,13 +210,21 @@ fun TimerPage(
                             Column {
                                 TimeText(
                                     currentStep = currentStep,
-                                    animatedProgressValue = animatedProgressValue.value * timeMultiplier,
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                    maxLines = 2,
-                                    style = MaterialTheme.typography.titleMedium,
+                                    animatedProgressValue = (animatedProgressValue.value * timeMultiplier),
                                     paddingHorizontal = 2.dp,
                                     showMillis = false,
-                                )
+                                ) {
+                                    Text(
+                                        text = it,
+                                        color = MaterialTheme.colorScheme.onSurface,
+                                        maxLines = 2,
+                                        style = MaterialTheme.typography.titleMedium,
+                                        textAlign = TextAlign.Center,
+                                        overflow = TextOverflow.Ellipsis,
+                                        modifier = Modifier
+                                            .testTag("timer_duration"),
+                                    )
+                                }
                                 AnimatedContent(currentStep, label = "Step label") {
                                     val style = MaterialTheme.typography.titleSmall.copy(
                                         textMotion = TextMotion.Animated,
@@ -265,10 +274,22 @@ fun TimerPage(
                                     animatedProgressValue = animatedProgressValue.value,
                                     weightMultiplier = weightMultiplier,
                                     alreadyDoneWeight = alreadyDoneWeight,
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                    maxLines = 1,
-                                    style = MaterialTheme.typography.titleLarge,
-                                )
+                                ) {
+                                    Text(
+                                        text = it,
+                                        color = MaterialTheme.colorScheme.onSurface,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                        textAlign = TextAlign.Center,
+                                        fontWeight = FontWeight.Normal,
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .testTag("timer_value"),
+                                        style = MaterialTheme.typography.titleLarge.copy(
+                                            textMotion = TextMotion.Animated,
+                                        ),
+                                    )
+                                }
                             }
                         }
 

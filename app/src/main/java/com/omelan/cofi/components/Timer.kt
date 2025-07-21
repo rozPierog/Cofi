@@ -25,6 +25,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextMotion
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
@@ -175,31 +176,48 @@ fun Timer(
                         modifier = Modifier.weight(1f, true),
                         currentStep = currentStep,
                         animatedProgressValue = (animatedProgressValue.value * timeMultiplier),
-                        color = MaterialTheme.colorScheme.onSurface,
-                        maxLines = if (isInPiP) 2 else Int.MAX_VALUE,
-                        style = if (isInPiP) {
-                            MaterialTheme.typography.bodyMediumEmphasized
-                        } else {
-                            MaterialTheme.typography.headlineMediumEmphasized
-                        },
-                        fontWeight = FontWeight.SemiBold,
                         paddingHorizontal = if (isInPiP) Spacing.xSmall else Spacing.normal,
                         showMillis = !isInPiP,
-                    )
+                    ) {
+                        Text(
+                            text = it,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            maxLines = if (isInPiP) 2 else Int.MAX_VALUE,
+                            style = if (isInPiP) {
+                                MaterialTheme.typography.bodyMediumEmphasized
+                            } else {
+                                MaterialTheme.typography.headlineMediumEmphasized
+                            },
+                            fontWeight = FontWeight.SemiBold,
+                            textAlign = TextAlign.Center,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier
+                                .testTag("timer_duration"),
+                        )
+                    }
                     HorizontalDivider(color = MaterialTheme.colorScheme.primaryContainer)
                     StepNameText(
                         currentStep = currentStep,
                         timeMultiplier = timeMultiplier,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        style = if (isInPiP) {
-                            MaterialTheme.typography.titleSmall
-                        } else {
-                            MaterialTheme.typography.titleLarge
-                        },
-                        fontWeight = FontWeight.Light,
-                        maxLines = if (isInPiP) 1 else Int.MAX_VALUE,
                         paddingHorizontal = if (isInPiP) Spacing.xSmall else Spacing.normal,
-                    )
+                    ) {
+                        Text(
+                            text = it,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            style = if (isInPiP) {
+                                MaterialTheme.typography.titleSmall
+                            } else {
+                                MaterialTheme.typography.titleLarge
+                            }.copy(
+                                textMotion = TextMotion.Animated,
+                            ),
+                            fontWeight = FontWeight.Light,
+                            textAlign = TextAlign.Center,
+                            maxLines = if (isInPiP) 1 else Int.MAX_VALUE,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.testTag("timer_name"),
+                        )
+                    }
                     HorizontalDivider(color = MaterialTheme.colorScheme.primaryContainer)
                     TimerValue(
                         modifier = Modifier.weight(1f, true),
@@ -207,15 +225,26 @@ fun Timer(
                         animatedProgressValue = calculatedAnimatedProgress.value,
                         alreadyDoneWeight = alreadyDoneWeight,
                         weightMultiplier = weightMultiplier,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        maxLines = if (isInPiP) 1 else Int.MAX_VALUE,
-                        style = if (isInPiP) {
-                            MaterialTheme.typography.titleLargeEmphasized
-                        } else {
-                            MaterialTheme.typography.headlineMediumEmphasized
-                        },
-                        fontWeight = FontWeight.Bold,
-                    )
+                    ) {
+                        Text(
+                            text = it,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            maxLines = if (isInPiP) 1 else Int.MAX_VALUE,
+                            overflow = TextOverflow.Ellipsis,
+                            textAlign = TextAlign.Center,
+                            fontWeight = FontWeight.Bold,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .testTag("timer_value"),
+                            style = if (isInPiP) {
+                                MaterialTheme.typography.titleLargeEmphasized
+                            } else {
+                                MaterialTheme.typography.headlineMediumEmphasized
+                            }.copy(
+                                textMotion = TextMotion.Animated,
+                            ),
+                        )
+                    }
                 }
             }
         }
@@ -237,7 +266,7 @@ fun TimerPreview() {
         currentStep = Step(
             id = 1,
             name = "ExperimentalAnimatedInsets ExperimentalAnimatedInsets " +
-                "ExperimentalAnimatedInsets ExperimentalAnimatedInsets",
+                    "ExperimentalAnimatedInsets ExperimentalAnimatedInsets",
             time = 5 * 1000,
             type = StepType.OTHER,
             orderInRecipe = 0,
