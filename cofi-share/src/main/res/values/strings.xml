@@ -124,6 +124,8 @@
     <string name="settings_timer_item">Timer settings</string>
     <string name="settings_backup_item">Backup/Restore</string>
     <string name="settings_appearance_item">Appearance</string>
+    <string name="settings_appearance_dynamic_theme">Dynamic theme</string>
+    <string name="settings_appearance_wavy_timer">Wavy timer</string>
     <string name="settings_step_vibrate_item">Step change vibration</string>
     <string name="recipe_details_multiply_time">Time multiplier</string>
     <string name="recipe_details_multiply_weight">Weight multiplier</string>
@@ -161,4 +163,5 @@
     <string name="notification_action_continue">Continue</string>
     <string name="notification_action_stop">Stop</string>
     <string name="notification_action_pause">Pause</string>
+    <string name="wear_os_install_on_phone">Install Cofi on your phone</string>
 </resources>

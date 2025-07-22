@@ -16,6 +16,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.omelan.cofi.R
@@ -54,7 +55,7 @@ fun AppearanceSettings(goBack: () -> Unit) {
             PiPAwareAppBar(
                 title = {
                     Text(
-                        text = "Appearance Settings",
+                        text = stringResource(R.string.settings_appearance_item),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -84,7 +85,7 @@ fun AppearanceSettings(goBack: () -> Unit) {
             item {
                 ListItem(
                     headlineContent = {
-                        Text(text = "Dynamic Theme")
+                        Text(text = stringResource(R.string.settings_appearance_dynamic_theme))
                     },
                     leadingContent = {
                         Icon(
@@ -109,7 +110,7 @@ fun AppearanceSettings(goBack: () -> Unit) {
             item {
                 ListItem(
                     headlineContent = {
-                        Text(text = "Wavy Timer")
+                        Text(text = stringResource(R.string.settings_appearance_wavy_timer))
                     },
                     leadingContent = {
                         Icon(

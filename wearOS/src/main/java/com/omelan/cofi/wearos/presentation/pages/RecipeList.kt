@@ -125,7 +125,7 @@ fun RecipeList(
                                 painter = painterResource(id = R.drawable.common_full_open_on_phone),
                                 contentDescription = "",
                             )
-                            Text(text = "Install Cofi on your phone")
+                            Text(text = stringResource(R.string.wear_os_install_on_phone))
                         }
                     }
                 }
@@ -136,7 +136,10 @@ fun RecipeList(
                 }
             }
         }
-        OpenOnPhoneConfirm(isVisible = showConfirmation, onTimeout = { showConfirmation = false })
+        OpenOnPhoneConfirm(
+            isVisible = showConfirmation,
+            onTimeout = { showConfirmation = false },
+        )
     }
     LaunchedEffect(Unit) {
         focusRequester.requestFocus()
