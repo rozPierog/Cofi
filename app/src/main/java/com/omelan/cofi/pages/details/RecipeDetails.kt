@@ -76,7 +76,7 @@ fun NavGraphBuilder.recipeDetails(
     composable<Screen.Details>(
         deepLinks = listOf(
             navDeepLink<Screen.Details>(
-                basePath = "$appDeepLinkUrl/recipe/"
+                basePath = "$appDeepLinkUrl/recipe/",
             ),
         ),
     ) { backStackEntry ->
