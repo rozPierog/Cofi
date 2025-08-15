@@ -30,8 +30,8 @@ android {
         minSdkVersion 25
         targetSdkVersion 36
         compileSdkVersion 36
-        versionCode 191
-        versionName "1.21.12"
+        versionCode 194
+        versionName "1.21.13"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         testInstrumentationRunnerArguments clearPackageData: 'true'
         manifestPlaceholders = [profileable: false]
@@ -131,7 +131,7 @@ configurations {
 
 dependencies {
     implementation project(path: ':cofi-share')
-    implementation 'androidx.core:core-ktx:1.16.0'
+    implementation 'androidx.core:core-ktx:1.17.0'
     ktlint("com.pinterest:ktlint:0.50.0") {
         attributes {
             attribute(Bundling.BUNDLING_ATTRIBUTE, getObjects().named(Bundling, Bundling.EXTERNAL))
@@ -149,13 +149,13 @@ dependencies {
     implementation "androidx.compose.ui:ui-tooling-preview"
 
     // Material Design
-    implementation "androidx.compose.material3:material3:1.4.0-alpha18"
+    implementation "androidx.compose.material3:material3:1.4.0-beta02"
     implementation "androidx.compose.material:material-icons-core"
     implementation "androidx.compose.material3:material3-window-size-class"
 
     implementation 'androidx.palette:palette-ktx:1.0.0'
     // Navigation
-    implementation "androidx.navigation:navigation-compose:2.9.2"
+    implementation "androidx.navigation:navigation-compose:2.9.3"
 
     // Integration with observables
     implementation "androidx.compose.runtime:runtime-livedata"
@@ -166,9 +166,9 @@ dependencies {
     implementation "androidx.activity:activity-compose:1.10.1"
 
     // UI Tests
-    androidTestImplementation "androidx.compose.ui:ui-test-junit4:1.8.3"
+    androidTestImplementation "androidx.compose.ui:ui-test-junit4:1.9.0"
     testImplementation 'junit:junit:4.13.2'
-    androidTestUtil 'androidx.test:orchestrator:1.5.1'
+    androidTestUtil 'androidx.test:orchestrator:1.6.1'
 }
 
 tasks.register("ktlintCheck", JavaExec) {

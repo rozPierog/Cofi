@@ -2,9 +2,9 @@
 buildscript {
     ext {
         kotlin_version = '2.1.0'
-        wear_compose_version = '1.5.0-beta06'
+        wear_compose_version = '1.5.0-rc02'
         room_version = "2.7.2"
-        compose_bom_version = "2025.06.01"
+        compose_bom_version = "2025.08.00"
     }
     repositories {
         google()
