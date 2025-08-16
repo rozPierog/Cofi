@@ -180,7 +180,7 @@ fun RecipeDetails(
     val coroutineScope = rememberCoroutineScope()
     val (appBarBehavior, collapse) = createAppBarBehaviorWithCollapse()
     val snackbarState = remember { SnackbarHostState() }
-    val copyAutomateLink = rememberCopyAutomateLink(snackbarState, recipeId)
+    val copyAutomateLink = rememberCopyAutomateLink(snackbarState, recipe)
     val context = LocalContext.current
 
     val lazyListState = rememberLazyListState()

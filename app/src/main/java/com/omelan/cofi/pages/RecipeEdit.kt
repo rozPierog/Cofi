@@ -35,10 +35,7 @@ import androidx.compose.ui.focus.FocusRequester.Companion.FocusRequesterFactory.
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.input.nestedscroll.nestedScroll
-import androidx.compose.ui.platform.LocalConfiguration
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalSoftwareKeyboardController
-import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.platform.*
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -214,24 +211,23 @@ fun RecipeEdit(
             name.text.isNotBlank() && steps.isNotEmpty()
         }
     }
-
+    val localWindow = LocalWindowInfo.current
     val isPhoneLayout by remember(
         windowSizeClass.widthSizeClass,
-        configuration.screenHeightDp,
-        configuration.screenWidthDp,
+        localWindow.containerSize,
     ) {
         derivedStateOf {
             windowSizeClass.widthSizeClass == WindowWidthSizeClass.Compact ||
-                (configuration.screenHeightDp > configuration.screenWidthDp)
+                    (localWindow.containerSize.height > localWindow.containerSize.width)
         }
     }
 
     val canSafelyExit = !(
-        steps !== stepsToEdit ||
-            name.text != recipeToEdit.name ||
-            description.text != recipeToEdit.description ||
-            pickedIcon != recipeToEdit.recipeIcon
-        )
+            steps !== stepsToEdit ||
+                    name.text != recipeToEdit.name ||
+                    description.text != recipeToEdit.description ||
+                    pickedIcon != recipeToEdit.recipeIcon
+            )
 
     val safeGoBack: () -> Unit = {
         if (!canSafelyExit) {
@@ -584,7 +580,9 @@ private fun IconPickerBottomSheet(
                                     Text(stringResource(id = it.nameResId))
                                 }
                             },
-                            positionProvider = TooltipDefaults.rememberTooltipPositionProvider(),
+                            positionProvider = TooltipDefaults.rememberTooltipPositionProvider(
+                                TooltipAnchorPosition.Above,
+                            ),
                             state = tooltipState,
                         ) {
                             Icon(
