@@ -49,24 +49,26 @@ fun RatioBottomSheet(
 
     Material3BottomSheet(
         onDismissRequest = onDismissRequest,
-        sheetState = rememberModalBottomSheetState(
-            skipPartiallyExpanded = true,
-            confirmValueChange = {
-                if (it == SheetValue.Expanded) {
-                    focusRequester.requestFocus()
-                } else {
-                    focusRequester.freeFocus()
-                }
-                true
-            },
-        ),
+        sheetState =
+            rememberModalBottomSheetState(
+                skipPartiallyExpanded = true,
+                confirmValueChange = {
+                    if (it == SheetValue.Expanded) {
+                        focusRequester.requestFocus()
+                    } else {
+                        focusRequester.freeFocus()
+                    }
+                    true
+                },
+            ),
     ) {
         {
             Column(
-                modifier = Modifier
-                    .imePadding()
-                    .navigationBarsPadding()
-                    .padding(Spacing.big),
+                modifier =
+                    Modifier
+                        .imePadding()
+                        .navigationBarsPadding()
+                        .padding(Spacing.big),
             ) {
                 ManualContent(multiplierControllers, allSteps, focusRequester)
             }
@@ -89,37 +91,41 @@ private fun ColumnScope.ManualContent(
 
     val dataStore = DataStore(LocalContext.current)
     val coroutineScope = rememberCoroutineScope()
-    val customMultiplier by dataStore.getCustomMultipliers()
+    val customMultiplier by dataStore
+        .getCustomMultipliers()
         .collectAsState(initial = CUSTOM_MULTIPLIER_DEFAULT_VALUE)
     val combinedWaterWeight by remember(allSteps) {
         derivedStateOf {
-            allSteps.sumOf {
-                if (it.type == StepType.WATER) {
-                    it.value?.toDouble() ?: 0.0
-                } else {
-                    0.0
-                }
-            }.toFloat()
+            allSteps
+                .sumOf {
+                    if (it.type == StepType.WATER) {
+                        it.value?.toDouble() ?: 0.0
+                    } else {
+                        0.0
+                    }
+                }.toFloat()
         }
     }
     val combinedCoffeeWeight by remember(allSteps) {
         derivedStateOf {
-            allSteps.sumOf {
-                if (it.type == StepType.ADD_COFFEE) {
-                    it.value?.toDouble() ?: 0.0
-                } else {
-                    0.0
-                }
-            }.toFloat()
+            allSteps
+                .sumOf {
+                    if (it.type == StepType.ADD_COFFEE) {
+                        it.value?.toDouble() ?: 0.0
+                    } else {
+                        0.0
+                    }
+                }.toFloat()
         }
     }
     Title(stringResource(id = R.string.recipe_details_multiply_weight))
     Spacer(modifier = Modifier.height(Spacing.normal))
     Subtitle(
-        text = stringResource(
-            id = R.string.recipe_details_recipeRatio,
-            (combinedWaterWeight / combinedCoffeeWeight).toStringShort(),
-        ),
+        text =
+            stringResource(
+                id = R.string.recipe_details_recipeRatio,
+                (combinedWaterWeight / combinedCoffeeWeight).toStringShort(),
+            ),
     )
 
     Row(
@@ -128,9 +134,10 @@ private fun ColumnScope.ManualContent(
         horizontalArrangement = Arrangement.spacedBy(Spacing.normal),
     ) {
         OutlinedNumbersField(
-            modifier = Modifier
-                .weight(1f, true)
-                .focusRequester(focusRequester),
+            modifier =
+                Modifier
+                    .weight(1f, true)
+                    .focusRequester(focusRequester),
             value = (combinedCoffeeWeight * weightMultiplier).toStringShortWithDecimals(),
             onValueChange = {
                 val newWeightMultiplier =
@@ -168,13 +175,15 @@ private fun ColumnScope.ManualContent(
         )
     }
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(bottom = Spacing.big),
-        horizontalArrangement = Arrangement.spacedBy(
-            ButtonGroupDefaults.ConnectedSpaceBetween,
-            Alignment.CenterHorizontally,
-        ),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .padding(bottom = Spacing.big),
+        horizontalArrangement =
+            Arrangement.spacedBy(
+                ButtonGroupDefaults.ConnectedSpaceBetween,
+                Alignment.CenterHorizontally,
+            ),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         LazyRow(
@@ -191,15 +200,16 @@ private fun ColumnScope.ManualContent(
                                 changeWeightMultiplier(value.toFloat())
                             }
                         },
-                        modifier = Modifier
-                            .weight(1f)
-                            .animateContentSize()
-                            .semantics { role = Role.RadioButton },
+                        modifier =
+                            Modifier
+                                .weight(1f)
+                                .animateContentSize()
+                                .semantics { role = Role.RadioButton },
                         shapes =
-                        when (index) {
-                            0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()
-                            else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
-                        },
+                            when (index) {
+                                0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()
+                                else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
+                            },
                     ) {
                         Text("${value.toFloat().toStringShort()}x")
                     }
@@ -212,7 +222,8 @@ private fun ColumnScope.ManualContent(
                 coroutineScope.launch {
                     if (customMultiplier.none { it.toFloat() == weightMultiplier }) {
                         dataStore.setCustomMultipliers(
-                            customMultiplier.plus(weightMultiplier.toString())
+                            customMultiplier
+                                .plus(weightMultiplier.toString())
                                 .sortedBy { value -> value.toFloat() }
                                 .toSet(),
                         )
@@ -223,12 +234,14 @@ private fun ColumnScope.ManualContent(
                     }
                 }
             },
-            colors = ToggleButtonDefaults.toggleButtonColors(
-                containerColor = MaterialTheme.colorScheme.primaryContainer,
-            ),
-            modifier = Modifier
-                .animateContentSize()
-                .semantics { role = Role.RadioButton },
+            colors =
+                ToggleButtonDefaults.colors(
+                    containerColor = MaterialTheme.colorScheme.primaryContainer,
+                ),
+            modifier =
+                Modifier
+                    .animateContentSize()
+                    .semantics { role = Role.RadioButton },
             shapes = ButtonGroupDefaults.connectedTrailingButtonShapes(),
         ) {
             AnimatedContent(customMultiplier.none { it.toFloat() == weightMultiplier }) {
@@ -279,7 +292,10 @@ val range = 0f..3f
 val steps = (range.endInclusive / step).roundToInt() + 1
 
 @Composable
-private fun SliderWithValue(value: Float, setValue: (Float) -> Unit) {
+private fun SliderWithValue(
+    value: Float,
+    setValue: (Float) -> Unit,
+) {
     Row(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
@@ -301,9 +317,10 @@ private fun SliderWithValue(value: Float, setValue: (Float) -> Unit) {
                 color = MaterialTheme.colorScheme.onSurface,
                 text = it.toString(),
                 textAlign = TextAlign.Center,
-                modifier = Modifier
-                    .align(Alignment.CenterVertically)
-                    .padding(horizontal = Spacing.normal),
+                modifier =
+                    Modifier
+                        .align(Alignment.CenterVertically)
+                        .padding(horizontal = Spacing.normal),
             )
         }
     }
@@ -315,16 +332,18 @@ fun RatioBottomSheetPreview() {
     MaterialTheme {
         Column {
             ManualContent(
-                multiplierControllers = MultiplierControllers(
-                    weightMultiplier = 1f,
-                    changeWeightMultiplier = {},
-                    timeMultiplier = 1f,
-                    changeTimeMultiplier = {},
-                ),
-                allSteps = listOf(
-                    Step(name = "Water", value = 200f, type = StepType.WATER),
-                    Step(name = "Coffee", value = 20f, type = StepType.ADD_COFFEE),
-                ),
+                multiplierControllers =
+                    MultiplierControllers(
+                        weightMultiplier = 1f,
+                        changeWeightMultiplier = {},
+                        timeMultiplier = 1f,
+                        changeTimeMultiplier = {},
+                    ),
+                allSteps =
+                    listOf(
+                        Step(name = "Water", value = 200f, type = StepType.WATER),
+                        Step(name = "Coffee", value = 20f, type = StepType.ADD_COFFEE),
+                    ),
                 focusRequester = FocusRequester(),
             )
         }

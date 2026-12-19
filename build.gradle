@@ -2,9 +2,9 @@
 buildscript {
     ext {
         kotlin_version = '2.1.0'
-        wear_compose_version = '1.5.0-rc02'
-        room_version = "2.7.2"
-        compose_bom_version = "2025.08.00"
+        wear_compose_version = '1.7.2'
+        room_version = "2.8.5"
+        compose_bom_version = "2026.12.00"
     }
     repositories {
         google()
@@ -12,14 +12,14 @@ buildscript {
         maven { url 'https://plugins.gradle.org/m2' }
     }
     dependencies {
-        classpath 'com.android.tools.build:gradle:8.12.3'
-        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:2.2.0"
-        classpath 'com.jaredsburrows:gradle-license-plugin:0.9.8'
+        classpath 'com.android.tools.build:gradle:9.5.3'
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.0"
+        classpath 'com.jaredsburrows:gradle-license-plugin:0.9.91'
     }
 }
 
 plugins {
-    id 'com.google.devtools.ksp' version '2.2.0-2.0.2' apply false
+    id 'com.google.devtools.ksp' version '2.3.9' apply false
 }
 
 allprojects {

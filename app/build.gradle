@@ -1,10 +1,8 @@
 plugins {
     id 'com.android.application'
-    id 'kotlin-android'
-    id 'kotlin-kapt'
     id 'com.jaredsburrows.license'
-    id("org.jetbrains.kotlin.plugin.compose") version "2.2.10"
-    id 'org.jetbrains.kotlin.plugin.serialization' version '2.2.10'
+    id("org.jetbrains.kotlin.plugin.compose") version "2.5.0"
+    id 'org.jetbrains.kotlin.plugin.serialization' version '2.5.0'
 }
 
 def keystorePropertiesFile = rootProject.file("keystore.properties")
@@ -29,7 +27,11 @@ android {
         applicationId "com.omelan.cofi"
         minSdkVersion 25
         targetSdkVersion 36
-        compileSdkVersion 36
+        compileSdk {
+            version = release(37) {
+                minorApiLevel = 2
+            }
+        }
         versionCode 194
         versionName "1.21.13"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
@@ -45,7 +47,7 @@ android {
         release {
             minifyEnabled true
             shrinkResources true
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             signingConfig keystoreProperties.containsKey('storeFile') ?
                     signingConfigs.release : signingConfigs.debug
         }
@@ -60,7 +62,7 @@ android {
             signingConfig signingConfigs.debug
             minifyEnabled true
             manifestPlaceholders["profileable"] = true
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             applicationIdSuffix ".benchmark"
             versionNameSuffix "-benchmark"
         }
@@ -131,31 +133,31 @@ configurations {
 
 dependencies {
     implementation project(path: ':cofi-share')
-    implementation 'androidx.core:core-ktx:1.17.0'
+    implementation 'androidx.core:core-ktx:1.20.0'
     ktlint("com.pinterest:ktlint:0.50.0") {
         attributes {
             attribute(Bundling.BUNDLING_ATTRIBUTE, getObjects().named(Bundling, Bundling.EXTERNAL))
         }
     }
     implementation platform("androidx.compose:compose-bom:$compose_bom_version")
-    implementation 'org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0'
+    implementation 'org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0'
 
-    playStoreImplementation 'com.google.android.gms:play-services-wearable:19.0.0'
-    playStoreImplementation "androidx.wear:wear-remote-interactions:1.1.0"
-    playStoreImplementation 'org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.10.2'
+    playStoreImplementation 'com.google.android.gms:play-services-wearable:20.0.1'
+    playStoreImplementation "androidx.wear:wear-remote-interactions:1.2.0"
+    playStoreImplementation 'org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.11.0'
 
     // Tooling support (Previews, etc.)
     debugImplementation "androidx.compose.ui:ui-tooling"
     implementation "androidx.compose.ui:ui-tooling-preview"
 
     // Material Design
-    implementation "androidx.compose.material3:material3:1.5.0-alpha02"
+    implementation "androidx.compose.material3:material3:1.5.0"
     implementation "androidx.compose.material:material-icons-core"
     implementation "androidx.compose.material3:material3-window-size-class"
 
-    implementation 'androidx.palette:palette-ktx:1.0.0'
+    implementation 'androidx.palette:palette-ktx:1.1.0'
     // Navigation
-    implementation "androidx.navigation:navigation-compose:2.9.3"
+    implementation "androidx.navigation:navigation-compose:2.10.2"
 
     // Integration with observables
     implementation "androidx.compose.runtime:runtime-livedata"
@@ -163,10 +165,10 @@ dependencies {
     implementation "com.google.accompanist:accompanist-systemuicontroller:0.36.0"
     implementation "androidx.compose.animation:animation-graphics"
 
-    implementation "androidx.activity:activity-compose:1.10.1"
+    implementation "androidx.activity:activity-compose:1.13.1"
 
     // UI Tests
-    androidTestImplementation "androidx.compose.ui:ui-test-junit4:1.9.0"
+    androidTestImplementation "androidx.compose.ui:ui-test-junit4:1.13.1"
     testImplementation 'junit:junit:4.13.2'
     androidTestUtil 'androidx.test:orchestrator:1.6.1'
 }
