@@ -33,8 +33,8 @@ android {
                 minorApiLevel = 2
             }
         }
-        versionCode 194
-        versionName "1.21.13"
+        versionCode 197
+        versionName "1.22.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         testInstrumentationRunnerArguments clearPackageData: 'true'
         manifestPlaceholders = [profileable: false]
