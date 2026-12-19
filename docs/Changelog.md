@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+
+### Changed
+
+### Removed
+
+
+## [1.22.0|1.13.0] - 2026-12-19
+
+### Added
 - Added toggle to enable/disable dynamic colors on Android 12+ devices
 - Added ability to save custom multiplier for recipes
 
