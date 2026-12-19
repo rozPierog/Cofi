@@ -33,7 +33,7 @@ android {
                 minorApiLevel = 2
             }
         }
-        versionCode 197
+        versionCode 200
         versionName "1.22.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         testInstrumentationRunnerArguments clearPackageData: 'true'
