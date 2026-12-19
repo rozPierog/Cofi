@@ -33,17 +33,15 @@ import com.omelan.cofi.pages.settings.settings
 import com.omelan.cofi.share.model.AppDatabase
 import com.omelan.cofi.share.pages.Screen
 import com.omelan.cofi.ui.CofiTheme
-import com.omelan.cofi.utils.WearUtils
-import com.omelan.cofi.utils.checkPiPPermission
-import com.omelan.cofi.utils.slideIn
-import com.omelan.cofi.utils.slideOut
+import com.omelan.cofi.utils.*
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 
-val LocalPiPState = staticCompositionLocalOf<Boolean> {
-    error("AmbientPiPState value not available.")
-}
+val LocalPiPState =
+    staticCompositionLocalOf<Boolean> {
+        error("AmbientPiPState value not available.")
+    }
 
 const val appDeepLinkUrl = "https://rozpierog.github.io"
 
@@ -106,10 +104,11 @@ class MainActivity : AppCompatActivity() {
                     modifier = Modifier.background(MaterialTheme.colorScheme.background),
                     enterTransition = {
                         scaleIn(
-                            animationSpec = tween(
-                                durationMillis = 100,
-                                delayMillis = 35,
-                            ),
+                            animationSpec =
+                                tween(
+                                    durationMillis = 100,
+                                    delayMillis = 35,
+                                ),
                             initialScale = 1.1F,
                         ) + slideIn(AnimatedContentTransitionScope.SlideDirection.End)
                     },
@@ -119,15 +118,24 @@ class MainActivity : AppCompatActivity() {
                     },
                     popEnterTransition = {
                         scaleIn(
-                            animationSpec = tween(
-                                durationMillis = 100,
-                                delayMillis = 35,
-                            ),
+                            animationSpec =
+                                tween(
+                                    durationMillis = 100,
+                                    delayMillis = 35,
+                                ),
                             initialScale = 1.1F,
                         ) + slideIn(AnimatedContentTransitionScope.SlideDirection.Start)
                     },
                     popExitTransition = {
                         scaleOut(targetScale = 0.9F) +
+                            slideOut(AnimatedContentTransitionScope.SlideDirection.End)
+                    },
+                    predictivePopEnterTransition = { _ ->
+                        scaleIn(initialScale = 1.1f, animationSpec = tween(tweenDuration)) +
+                            slideIn(AnimatedContentTransitionScope.SlideDirection.Start)
+                    },
+                    predictivePopExitTransition = { _ ->
+                        scaleOut(targetScale = 0.9f, animationSpec = tween(tweenDuration)) +
                             slideOut(AnimatedContentTransitionScope.SlideDirection.End)
                     },
                 ) {
