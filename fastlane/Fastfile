@@ -23,18 +23,15 @@ platform :android do
 
   desc "Bump version codes and name"
   lane :bump_version do |options|
-    codes = %w{production beta alpha internal}
-    .map { |track| google_play_track_version_codes(
-      # json_key_data: get_play_store_json_key,
-      track: track,
-      package_name: 'com.omelan.cofi',
-    ) }
-    .flatten
-    newest_code = codes.map { |c| c % 10000 }.max
-    version_code = newest_code + 3
+    app_code  = get_value_from_build(app_project_dir: '**/app',    key: 'versionCode').to_i
+    wear_code = get_value_from_build(app_project_dir: '**/wearOS', key: 'versionCode').to_i
+    newest_code = [app_code, wear_code].max
+
+    UI.user_error!("Couldn't read versionCode from build.gradle") if newest_code.zero?
+
     set_value_in_build(
       key: 'versionCode',
-      value: version_code.to_s,
+      value: (newest_code + 3).to_s,
       app_project_dir: '**/app',
     )
     set_value_in_build(
@@ -96,32 +93,32 @@ platform :android do
     File.open("../docs/Changelog.md", "w") { |f| f.write new_changelog.split("\n##").insert(1, unreleased).join("\n##") }
   end
 
-  desc "Deploy a new version to the Google Play Store"
-  lane :deploy_gps do |options|
-    gradle(task: "app:licensePlayStoreReleaseReport app:bundlePlayStoreRelease wearOS:licenseReleaseReport wearOS:bundleRelease")
-    upload_to_play_store(
-      track: options[:prerelease] ? 'internal' : 'production',
-      skip_upload_apk: true,
-      aab_paths: ["app/build/outputs/bundle/playStoreRelease/app-playStore-release.aab"]
-    )
-   upload_to_play_store(
-      track: options[:prerelease] ? 'wear:internal' : 'wear:production',
-      skip_upload_apk: true,
-      skip_upload_screenshots: true,
-      aab_paths: ["wearOS/build/outputs/bundle/release/wearOS-release.aab"]
-    )
+#   desc "Deploy a new version to the Google Play Store"
+#   lane :deploy_gps do |options|
+#     gradle(task: "app:licensePlayStoreReleaseReport app:bundlePlayStoreRelease wearOS:licenseReleaseReport wearOS:bundleRelease")
+#     upload_to_play_store(
+#       track: options[:prerelease] ? 'internal' : 'production',
+#       skip_upload_apk: true,
+#       aab_paths: ["app/build/outputs/bundle/playStoreRelease/app-playStore-release.aab"]
+#     )
+#    upload_to_play_store(
+#       track: options[:prerelease] ? 'wear:internal' : 'wear:production',
+#       skip_upload_apk: true,
+#       skip_upload_screenshots: true,
+#       aab_paths: ["wearOS/build/outputs/bundle/release/wearOS-release.aab"]
+#     )
+#
+#   end
 
-  end
-
-  desc "Upload metadata to Google Play Store"
-  lane :meta_gps do
-    upload_to_play_store(
-      track: 'internal',
-      skip_upload_apk: true,
-      skip_upload_changelogs: false,
-      skip_upload_aab: true,
-    )
-  end
+#   desc "Upload metadata to Google Play Store"
+#   lane :meta_gps do
+#     upload_to_play_store(
+#       track: 'internal',
+#       skip_upload_apk: true,
+#       skip_upload_changelogs: false,
+#       skip_upload_aab: true,
+#     )
+#   end
 
   desc "Deploy a new version to Github Releases"
   lane :deploy_github do |options|
@@ -167,7 +164,7 @@ platform :android do
     end
     git_commit(path: ["./*.gradle"], message: "Prepare for release", allow_nothing_to_commit: true)
     gradle(task: "clean")
-    deploy_gps(prerelease: prerelease)
+#     deploy_gps(prerelease: prerelease)
     git_commit(path: [".*"], message: "Update files after release", allow_nothing_to_commit: true)
     push_to_git_remote
     deploy_github(prerelease: prerelease)
