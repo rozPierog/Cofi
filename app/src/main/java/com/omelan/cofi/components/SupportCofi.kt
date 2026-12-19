@@ -35,9 +35,10 @@ fun SupportCofi(onDismissRequest: () -> Unit) {
         title = {
             Text(
                 text = stringResource(id = R.string.support_dialog_title),
-                modifier = Modifier.align(
-                    Alignment.Center,
-                ),
+                modifier =
+                    Modifier.align(
+                        Alignment.Center,
+                    ),
             )
         },
     ) {
@@ -55,43 +56,48 @@ fun SupportCofi(onDismissRequest: () -> Unit) {
             }
         }
         ListItem(
-            modifier = Modifier.clickable {
-                uriHandler.openUri("https://github.com/rozPierog/Cofi")
-            },
+            modifier =
+                Modifier.clickable {
+                    uriHandler.openUri("https://github.com/rozPierog/Cofi")
+                },
             leadingContent = { Text("⭐") },
-            headlineContent = { Text(text = stringResource(id = R.string.support_dialog_github)) },
+            content = { Text(text = stringResource(id = R.string.support_dialog_github)) },
         )
         ListItem(
-            modifier = Modifier.clickable {
-                uriHandler.openUri("https://fosstodon.org/@LeonOmelan")
-            },
+            modifier =
+                Modifier.clickable {
+                    uriHandler.openUri("https://fosstodon.org/@LeonOmelan")
+                },
             leadingContent = { Text("🐘") },
-            headlineContent = {
+            content = {
                 Text(text = stringResource(id = R.string.support_dialog_mastodon))
             },
         )
         when (BuildConfig.FLAVOR) {
-            "full" -> ListItem(
-                modifier = Modifier.clickable {
-                    uriHandler.openUri("https://ko-fi.com/leonomelan")
-                },
-                leadingContent = { Text("☕️") },
-                headlineContent = {
-                    Text(text = stringResource(id = R.string.support_dialog_kofi))
-                },
-            )
+//            "full" -> ListItem(
+//                modifier = Modifier.clickable {
+//                    uriHandler.openUri("https://ko-fi.com/leonomelan")
+//                },
+//                leadingContent = { Text("☕️") },
+//                content = {
+//                    Text(text = stringResource(id = R.string.support_dialog_kofi))
+//                },
+//            )
 
-            "playStore" -> ListItem(
-                modifier = Modifier.clickable {
-                    uriHandler.openUri(
-                        "https://play.google.com/store/apps/details?id=com.omelan.cofi",
-                    )
-                },
-                leadingContent = { Text("✍️") },
-                headlineContent = {
-                    Text(text = stringResource(id = R.string.support_dialog_review))
-                },
-            )
+            "playStore" -> {
+                ListItem(
+                    modifier =
+                        Modifier.clickable {
+                            uriHandler.openUri(
+                                "https://play.google.com/store/apps/details?id=com.omelan.cofi",
+                            )
+                        },
+                    leadingContent = { Text("✍️") },
+                    content = {
+                        Text(text = stringResource(id = R.string.support_dialog_review))
+                    },
+                )
+            }
 
             else -> {}
         }

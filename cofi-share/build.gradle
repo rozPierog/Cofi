@@ -2,6 +2,7 @@ plugins {
     id 'com.android.library'
     id 'com.google.devtools.ksp'
     id "kotlin-parcelize"
+    id("org.jmailen.kotlinter")
     id("org.jetbrains.kotlin.plugin.compose") version "2.5.0"
     id 'org.jetbrains.kotlin.plugin.serialization' version '2.5.0'
 }

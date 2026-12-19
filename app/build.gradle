@@ -3,6 +3,7 @@ plugins {
     id 'com.jaredsburrows.license'
     id("org.jetbrains.kotlin.plugin.compose") version "2.5.0"
     id 'org.jetbrains.kotlin.plugin.serialization' version '2.5.0'
+    id("org.jmailen.kotlinter")
 }
 
 def keystorePropertiesFile = rootProject.file("keystore.properties")
@@ -134,11 +135,6 @@ configurations {
 dependencies {
     implementation project(path: ':cofi-share')
     implementation 'androidx.core:core-ktx:1.20.0'
-    ktlint("com.pinterest:ktlint:0.50.0") {
-        attributes {
-            attribute(Bundling.BUNDLING_ATTRIBUTE, getObjects().named(Bundling, Bundling.EXTERNAL))
-        }
-    }
     implementation platform("androidx.compose:compose-bom:$compose_bom_version")
     implementation 'org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0'
 

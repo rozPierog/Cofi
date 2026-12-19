@@ -1,14 +1,7 @@
-@file:OptIn(
-    ExperimentalFoundationApi::class,
-    ExperimentalLayoutApi::class,
-    ExperimentalMaterial3ExpressiveApi::class,
-)
-
 package com.omelan.cofi.components
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
@@ -92,6 +85,7 @@ fun StepAddCard(
     val bringIntoViewRequester = remember { BringIntoViewRequester() }
     val isExpanded = pickedType != null
     val coroutineScope = rememberCoroutineScope()
+
     fun saveStep() {
         focusManager.clearFocus()
         save(
@@ -99,37 +93,41 @@ fun StepAddCard(
                 name = stepName.text,
                 time = if (stepTime.isBlank()) null else stepTime.safeToInt().toMillis(),
                 type = pickedType ?: StepType.OTHER,
-                value = if (stepValue.isNotBlank() &&
-                    stepValue.toFloatOrNull() != 0f &&
-                    pickedType != StepType.WAIT
-                ) {
-                    stepValue.toFloatOrNull()
-                } else {
-                    null
-                },
+                value =
+                    if (stepValue.isNotBlank() &&
+                        stepValue.toFloatOrNull() != 0f &&
+                        pickedType != StepType.WAIT
+                    ) {
+                        stepValue.toFloatOrNull()
+                    } else {
+                        null
+                    },
                 recipeId = recipeId,
                 orderInRecipe = orderInRecipe,
             ),
         )
     }
     Surface(
-        shape = when {
-            stepToEdit != null && isFirst && isLast -> ItemShape.Only.shape
-            stepToEdit != null && isFirst -> ItemShape.First.shape
-            stepToEdit != null && isLast -> ItemShape.Last.shape
-            stepToEdit != null -> ItemShape.Middle.shape
-            else -> ItemShape.Only.shape
-        },
+        shape =
+            when {
+                stepToEdit != null && isFirst && isLast -> ItemShape.Only.shape
+                stepToEdit != null && isFirst -> ItemShape.First.shape
+                stepToEdit != null && isLast -> ItemShape.Last.shape
+                stepToEdit != null -> ItemShape.Middle.shape
+                else -> ItemShape.Only.shape
+            },
         color = MaterialTheme.colorScheme.surfaceContainer,
-        modifier = modifier
-            .fillMaxWidth()
-            .bringIntoViewRequester(bringIntoViewRequester),
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .bringIntoViewRequester(bringIntoViewRequester),
         tonalElevation = 1.dp,
     ) {
         Column(
-            modifier = Modifier
-                .padding(Spacing.medium)
-                .animateContentSize(),
+            modifier =
+                Modifier
+                    .padding(Spacing.medium)
+                    .animateContentSize(),
         ) {
             FlowRow(
                 modifier = Modifier.fillMaxWidth(),
@@ -143,23 +141,32 @@ fun StepAddCard(
                         onCheckedChange = {
                             pickedType = stepType
                         },
-                        shapes = when (index) {
-                            0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()
-                            StepType.entries.lastIndex ->
-                                ButtonGroupDefaults.connectedTrailingButtonShapes()
+                        shapes =
+                            when (index) {
+                                0 -> {
+                                    ButtonGroupDefaults.connectedLeadingButtonShapes()
+                                }
 
-                            else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
-                        },
-                        colors = ToggleButtonDefaults.colors(
-                            containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
-                            contentColor = MaterialTheme.colorScheme.onSurface,
-                            checkedContainerColor = MaterialTheme.colorScheme.primaryContainer,
-                            checkedContentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                        ),
+                                StepType.entries.lastIndex -> {
+                                    ButtonGroupDefaults.connectedTrailingButtonShapes()
+                                }
+
+                                else -> {
+                                    ButtonGroupDefaults.connectedMiddleButtonShapes()
+                                }
+                            },
+                        colors =
+                            ToggleButtonDefaults.colors(
+                                containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                                contentColor = MaterialTheme.colorScheme.onSurface,
+                                checkedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+                                checkedContentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                            ),
                         checked = pickedType == stepType,
-                        modifier = Modifier.testTag(
-                            "step_type_button_${stepType.name.lowercase()}",
-                        ),
+                        modifier =
+                            Modifier.testTag(
+                                "step_type_button_${stepType.name.lowercase()}",
+                            ),
                     ) {
                         Text(stringResource(id = stepType.stringRes))
                     }
@@ -172,27 +179,29 @@ fun StepAddCard(
                     isError = stepName.text.isBlank(),
                     singleLine = true,
                     onValueChange = { stepName = it },
-                    keyboardOptions = KeyboardOptions(
-                        KeyboardCapitalization.Sentences,
-                        imeAction = ImeAction.Next,
-                    ),
-                    keyboardActions = KeyboardActions(
-                        onNext = {
-                            focusManager.moveFocus(FocusDirection.Down)
-                        },
-                    ),
-                    modifier = Modifier
-                        .testTag("step_name")
-                        .padding(Spacing.xSmall)
-                        .focusRequester(nameFocusRequester)
-                        .onFocusEvent {
-                            if (it.isFocused) {
-                                coroutineScope.launch {
-                                    bringIntoViewRequester.bringIntoView()
+                    keyboardOptions =
+                        KeyboardOptions(
+                            KeyboardCapitalization.Sentences,
+                            imeAction = ImeAction.Next,
+                        ),
+                    keyboardActions =
+                        KeyboardActions(
+                            onNext = {
+                                focusManager.moveFocus(FocusDirection.Down)
+                            },
+                        ),
+                    modifier =
+                        Modifier
+                            .testTag("step_name")
+                            .padding(Spacing.xSmall)
+                            .focusRequester(nameFocusRequester)
+                            .onFocusEvent {
+                                if (it.isFocused) {
+                                    coroutineScope.launch {
+                                        bringIntoViewRequester.bringIntoView()
+                                    }
                                 }
-                            }
-                        }
-                        .fillMaxWidth(),
+                            }.fillMaxWidth(),
                 )
                 OutlinedNumbersField(
                     label = { Text(text = stringResource(id = R.string.step_add_duration)) },
@@ -212,25 +221,28 @@ fun StepAddCard(
                             Icon(Icons.Rounded.Info, contentDescription = "")
                         }
                     },
-                    imeAction = when {
-                        pickedType?.isNotWaitStepType() == true -> ImeAction.Next
-                        stepName.text.isNotBlank() -> ImeAction.Done
-                        else -> ImeAction.Previous
-                    },
-                    keyboardActions = KeyboardActions(
-                        onPrevious = { focusManager.moveFocus(FocusDirection.Up) },
-                        onNext = {
-                            focusManager.moveFocus(FocusDirection.Down)
+                    imeAction =
+                        when {
+                            pickedType?.isNotWaitStepType() == true -> ImeAction.Next
+                            stepName.text.isNotBlank() -> ImeAction.Done
+                            else -> ImeAction.Previous
                         },
-                        onDone = {
-                            saveStep()
-                        },
-                    ),
-                    modifier = Modifier
-                        .testTag("step_time")
-                        .padding(Spacing.xSmall)
-                        .animateContentSize()
-                        .fillMaxWidth(),
+                    keyboardActions =
+                        KeyboardActions(
+                            onPrevious = { focusManager.moveFocus(FocusDirection.Up) },
+                            onNext = {
+                                focusManager.moveFocus(FocusDirection.Down)
+                            },
+                            onDone = {
+                                saveStep()
+                            },
+                        ),
+                    modifier =
+                        Modifier
+                            .testTag("step_time")
+                            .padding(Spacing.xSmall)
+                            .animateContentSize()
+                            .fillMaxWidth(),
                 )
                 AnimatedVisibility(visible = pickedType?.isNotWaitStepType() == true) {
                     OutlinedNumbersField(
@@ -239,30 +251,34 @@ fun StepAddCard(
                         onValueChange = { value ->
                             stepValue = value
                         },
-                        imeAction = if (stepName.text.isNotBlank()) {
-                            ImeAction.Done
-                        } else {
-                            ImeAction.Previous
-                        },
-                        keyboardActions = KeyboardActions(
-                            onDone = { saveStep() },
-                            onPrevious = {
-                                coroutineScope.launch {
-                                    nameFocusRequester.requestFocusSafer()
-                                }
+                        imeAction =
+                            if (stepName.text.isNotBlank()) {
+                                ImeAction.Done
+                            } else {
+                                ImeAction.Previous
                             },
-                        ),
-                        modifier = Modifier
-                            .testTag("step_value")
-                            .padding(Spacing.xSmall)
-                            .fillMaxWidth(),
+                        keyboardActions =
+                            KeyboardActions(
+                                onDone = { saveStep() },
+                                onPrevious = {
+                                    coroutineScope.launch {
+                                        nameFocusRequester.requestFocusSafer()
+                                    }
+                                },
+                            ),
+                        modifier =
+                            Modifier
+                                .testTag("step_value")
+                                .padding(Spacing.xSmall)
+                                .fillMaxWidth(),
                     )
                 }
                 Row(
                     horizontalArrangement = Arrangement.End,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = Spacing.big),
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .padding(top = Spacing.big),
                 ) {
                     if (stepToEdit != null) {
                         OutlinedButton(
@@ -390,14 +406,15 @@ fun StepAddCardPreviewExpanded() {
         save = {},
         orderInRecipe = 0,
         recipeId = 0,
-        stepToEdit = Step(
-            id = 0,
-            recipeId = 0,
-            name = "Add Water",
-            time = 0,
-            type = StepType.WATER,
-            orderInRecipe = 0,
-            value = null,
-        ),
+        stepToEdit =
+            Step(
+                id = 0,
+                recipeId = 0,
+                name = "Add Water",
+                time = 0,
+                type = StepType.WATER,
+                orderInRecipe = 0,
+                value = null,
+            ),
     )
 }

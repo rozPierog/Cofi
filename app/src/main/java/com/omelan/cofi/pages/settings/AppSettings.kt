@@ -136,10 +136,10 @@ fun AppSettings(
         ) {
             itemsIndexed(
                 items = settingsList.filterNotNull(),
-                key = { i, item -> item.title },
-            ) { index, setting ->
+                key = { _, item -> item.title },
+            ) { _, setting ->
                 ListItem(
-                    headlineContent = {
+                    content = {
                         Text(text = stringResource(id = setting.title))
                     },
                     leadingContent = {

@@ -15,12 +15,15 @@ buildscript {
         classpath 'com.android.tools.build:gradle:9.5.3'
         classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.0"
         classpath 'com.jaredsburrows:gradle-license-plugin:0.9.91'
+        classpath "io.nlopez.compose.rules:ktlint:0.7.0"
     }
 }
 
 plugins {
     id 'com.google.devtools.ksp' version '2.3.9' apply false
+    id("org.jmailen.kotlinter") version "6.0.0" apply false
 }
+
 
 allprojects {
     repositories {

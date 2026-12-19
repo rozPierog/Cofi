@@ -73,18 +73,20 @@ fun AppearanceSettings(goBack: () -> Unit) {
         },
     ) {
         LazyColumn(
-            modifier = Modifier
-                .nestedScroll(appBarBehavior.nestedScrollConnection)
-                .fillMaxSize(),
-            contentPadding = getDefaultPadding(
-                paddingValues = it,
-                additionalStartPadding = 0.dp,
-                additionalEndPadding = 0.dp,
-            ),
+            modifier =
+                Modifier
+                    .nestedScroll(appBarBehavior.nestedScrollConnection)
+                    .fillMaxSize(),
+            contentPadding =
+                getDefaultPadding(
+                    paddingValues = it,
+                    additionalStartPadding = 0.dp,
+                    additionalEndPadding = 0.dp,
+                ),
         ) {
             item {
                 ListItem(
-                    headlineContent = {
+                    content = {
                         Text(text = stringResource(R.string.settings_appearance_dynamic_theme))
                     },
                     leadingContent = {
@@ -93,11 +95,12 @@ fun AppearanceSettings(goBack: () -> Unit) {
                             contentDescription = null,
                         )
                     },
-                    modifier = Modifier
-                        .settingsItemModifier(
-                            onClick = toggleDynamicTheme,
-                            enabled = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S,
-                        ),
+                    modifier =
+                        Modifier
+                            .settingsItemModifier(
+                                onClick = toggleDynamicTheme,
+                                enabled = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S,
+                            ),
                     trailingContent = {
                         CofiSwitch(
                             checked = isDynamicThemeEnabled,
@@ -109,7 +112,7 @@ fun AppearanceSettings(goBack: () -> Unit) {
             }
             item {
                 ListItem(
-                    headlineContent = {
+                    content = {
                         Text(text = stringResource(R.string.settings_appearance_wavy_timer))
                     },
                     leadingContent = {
@@ -118,10 +121,11 @@ fun AppearanceSettings(goBack: () -> Unit) {
                             contentDescription = null,
                         )
                     },
-                    modifier = Modifier
-                        .settingsItemModifier(
-                            onClick = toggleWavyTimer,
-                        ),
+                    modifier =
+                        Modifier
+                            .settingsItemModifier(
+                                onClick = toggleWavyTimer,
+                            ),
                     trailingContent = {
                         CofiSwitch(
                             checked = isWavyTimerEnabled,

@@ -54,7 +54,6 @@ fun NavGraphBuilder.recipeList(navController: NavController) {
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun RecipeList(
     navigateToRecipe: (recipeId: Int) -> Unit,
@@ -125,7 +124,7 @@ fun RecipeList(
             state = lazyGridState,
         ) {
             headerInfoBox()
-            itemsIndexed(recipes, key = { index, recipe -> recipe.id }) { index, recipe ->
+            itemsIndexed(recipes, key = { _, recipe -> recipe.id }) { index, recipe ->
                 RecipeItem(
                     recipe = recipe,
                     onPress = navigateToRecipe,

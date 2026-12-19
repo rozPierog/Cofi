@@ -1,6 +1,7 @@
 plugins {
     id 'com.android.application'
     id 'com.jaredsburrows.license'
+    id("org.jmailen.kotlinter")
     id("org.jetbrains.kotlin.plugin.compose") version "2.5.0"
 }
 

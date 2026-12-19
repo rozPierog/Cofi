@@ -50,8 +50,10 @@ fun RatioBottomSheet(
     Material3BottomSheet(
         onDismissRequest = onDismissRequest,
         sheetState =
-            rememberModalBottomSheetState(
-                skipPartiallyExpanded = true,
+            rememberBottomSheetState(
+                initialValue = SheetValue.Hidden,
+                enabledValues =
+                    setOf(SheetValue.Hidden, SheetValue.Expanded),
                 confirmValueChange = {
                     if (it == SheetValue.Expanded) {
                         focusRequester.requestFocus()
@@ -218,7 +220,7 @@ private fun ColumnScope.ManualContent(
         }
         ToggleButton(
             checked = false,
-            onCheckedChange = { checked ->
+            onCheckedChange = { _ ->
                 coroutineScope.launch {
                     if (customMultiplier.none { it.toFloat() == weightMultiplier }) {
                         dataStore.setCustomMultipliers(
@@ -302,9 +304,12 @@ private fun SliderWithValue(
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
         Slider(
-            valueRange = range,
-            steps = steps,
-            value = value,
+            state =
+                rememberSliderState(
+                    value = value,
+                    steps = steps,
+                    trackRange = range,
+                ),
             onValueChange = { setValue(it.roundToDecimals()) },
             modifier = Modifier.weight(1f, true),
         )
