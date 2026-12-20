@@ -54,8 +54,8 @@ private fun RecipeListItemRaw(
 
 @Composable
 fun RecipeListItem(
-    modifier: Modifier = Modifier,
     recipe: Recipe?,
+    modifier: Modifier = Modifier,
     onClick: () -> Unit = {},
 ) {
     val placeholderState =

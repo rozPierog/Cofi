@@ -2,9 +2,7 @@ package com.omelan.cofi.wearos.presentation.utils
 
 import android.content.Intent
 import androidx.activity.ComponentActivity
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.*
 import androidx.compose.ui.platform.LocalContext
 import androidx.concurrent.futures.await
 import androidx.core.net.toUri
@@ -74,11 +72,12 @@ object WearUtils {
 
     @Composable
     fun ObserveIfPhoneAppInstalled(onChange: (hasPhoneApp: Boolean) -> Unit) {
+        val currentOnChange by rememberUpdatedState(onChange)
         val mainActivity = LocalContext.current.getActivity() ?: return
         DisposableEffect(LocalLifecycleOwner.current) {
             val listener =
                 CapabilityClient.OnCapabilityChangedListener {
-                    onChange(it.nodes.isNotEmpty())
+                    currentOnChange(it.nodes.isNotEmpty())
                 }
             val capabilityClient = Wearable.getCapabilityClient(mainActivity)
 
@@ -88,7 +87,7 @@ object WearUtils {
             }
         }
         LaunchedEffect(Unit) {
-            onChange(checkIfPhoneHasApp(mainActivity))
+            currentOnChange(checkIfPhoneHasApp(mainActivity))
         }
     }
 }

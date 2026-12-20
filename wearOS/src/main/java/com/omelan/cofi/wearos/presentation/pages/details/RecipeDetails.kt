@@ -76,12 +76,14 @@ const val PAGE_COUNT = 3
 
 @Composable
 fun RecipeDetails(
-    modifier: Modifier = Modifier,
     recipeId: Int,
     onTimerRunning: (
         Boolean,
-    ) -> Unit, recipeViewModel: RecipeViewModel = viewModel(), stepsViewModel: StepsViewModel = viewModel(),
+    ) -> Unit,
     canSwipeToClose: (Boolean) -> Unit,
+    modifier: Modifier = Modifier,
+    recipeViewModel: RecipeViewModel = viewModel(),
+    stepsViewModel: StepsViewModel = viewModel(),
 ) {
     val recipe by recipeViewModel.getRecipe(recipeId).observeAsState(initial = Recipe(name = ""))
     val steps by stepsViewModel.getAllStepsForRecipe(recipeId).observeAsState(listOf())
@@ -96,12 +98,14 @@ fun RecipeDetails(
 
 @Composable
 fun RecipeDetails(
-    modifier: Modifier = Modifier,
     recipe: Recipe,
     steps: List<Step>,
     onTimerRunning: (Boolean) -> Unit,
     canSwipeToClose: (Boolean) -> Unit,
+    modifier: Modifier = Modifier,
 ) {
+    val currentOnTimerRunning by rememberUpdatedState(onTimerRunning)
+    val currentCanSwipeToClose by rememberUpdatedState(canSwipeToClose)
     val dataStore = DataStore(LocalContext.current)
 
     val combinedTime by remember(steps) {
@@ -145,19 +149,19 @@ fun RecipeDetails(
 //    val context = LocalContext.current
 
     LaunchedEffect(timerControllers.isTimerRunning) {
-        onTimerRunning(timerControllers.isTimerRunning)
+        currentOnTimerRunning(timerControllers.isTimerRunning)
     }
 //    LaunchedEffect(LocalLifecycleOwner.current) {
 //        context.askForNotificationPermission()
 //    }
     LaunchedEffect(pagerState.currentPage) {
         if (pagerState.currentPage == 0) {
-            canSwipeToClose(true)
+            currentCanSwipeToClose(true)
         } else {
             if (timerControllers.isTimerRunning) {
                 timerControllers.animationControllers.pauseAnimations()
             }
-            canSwipeToClose(false)
+            currentCanSwipeToClose(false)
         }
     }
     LaunchedEffect(timerControllers.currentStep) {
@@ -179,16 +183,20 @@ fun RecipeDetails(
                         TimerPage(
                             timerControllers = timerControllers,
                             recipe = recipe,
-                            weightMultiplier = timerControllers.multiplierControllers.weightMultiplier,
-                            timeMultiplier = timerControllers.multiplierControllers.timeMultiplier,
+                            weightMultiplier =
+                                timerControllers.multiplierControllers.weightMultiplier,
+                            timeMultiplier =
+                                timerControllers.multiplierControllers.timeMultiplier,
                         )
                     }
 
                     1 -> {
                         Row {
                             MultiplierPage(
-                                multiplier = timerControllers.multiplierControllers.weightMultiplier,
-                                changeMultiplier = timerControllers.multiplierControllers.changeWeightMultiplier,
+                                multiplier =
+                                    timerControllers.multiplierControllers.weightMultiplier,
+                                changeMultiplier =
+                                    timerControllers.multiplierControllers.changeWeightMultiplier,
                                 requestFocus = pagerState.currentPage == 1,
                             ) {
                                 Text(text = "x$it")
@@ -207,7 +215,8 @@ fun RecipeDetails(
                     2 -> {
                         MultiplierPage(
                             multiplier = timerControllers.multiplierControllers.timeMultiplier,
-                            changeMultiplier = timerControllers.multiplierControllers.changeTimeMultiplier,
+                            changeMultiplier =
+                                timerControllers.multiplierControllers.changeTimeMultiplier,
                             requestFocus = pagerState.currentPage == 2,
                         ) {
                             Text(text = "x$it")

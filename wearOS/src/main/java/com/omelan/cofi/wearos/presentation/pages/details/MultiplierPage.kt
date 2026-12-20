@@ -23,9 +23,9 @@ import com.omelan.cofi.share.utils.roundToDecimals
 import com.omelan.cofi.wearos.R
 import kotlin.math.roundToInt
 
-const val step = 0.1f
+const val STEP = 0.1f
 val range = 0f..3f
-val steps = (range.endInclusive / step).roundToInt() + 1
+val steps = (range.endInclusive / STEP).roundToInt() + 1
 
 @OptIn(ExperimentalHorologistApi::class)
 @Composable
@@ -44,7 +44,7 @@ fun MultiplierPage(
                     when {
                         event.horizontalScrollPixels > 0f -> {
                             changeMultiplier(
-                                (multiplier + step)
+                                (multiplier + STEP)
                                     .roundToDecimals()
                                     .coerceIn(range),
                             )
@@ -52,7 +52,7 @@ fun MultiplierPage(
 
                         event.horizontalScrollPixels < 0f -> {
                             changeMultiplier(
-                                (multiplier - step)
+                                (multiplier - STEP)
                                     .roundToDecimals()
                                     .coerceIn(range),
                             )

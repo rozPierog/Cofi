@@ -52,7 +52,8 @@ fun NavGraphBuilder.recipeList(navController: NavHostController) {
 
 @Composable
 fun RecipeList(
-    goToDetails: (Recipe) -> Unit, recipeViewModel: RecipeViewModel = viewModel(),
+    goToDetails: (Recipe) -> Unit,
+    recipeViewModel: RecipeViewModel = viewModel(),
     openSettings: () -> Unit,
 ) {
     val recipes by recipeViewModel
@@ -126,7 +127,7 @@ fun RecipeList(
                         Row {
                             Icon(
                                 modifier = Modifier.size(24.dp),
-                                painter = painterResource(id = R.drawable.common_full_open_on_phone),
+                                painter = painterResource(R.drawable.common_full_open_on_phone),
                                 contentDescription = "",
                             )
                             Text(text = stringResource(R.string.wear_os_install_on_phone))

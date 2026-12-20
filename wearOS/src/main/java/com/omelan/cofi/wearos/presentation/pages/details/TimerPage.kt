@@ -199,7 +199,8 @@ fun TimerPage(
                                     Modifier
                                         .animateContentSize()
                                         .padding(
-                                            top = CircularProgressIndicatorDefaults.largeStrokeWidth,
+                                            top =
+                                                CircularProgressIndicatorDefaults.largeStrokeWidth,
                                         ),
                                 verticalArrangement = Arrangement.Center,
                                 horizontalAlignment = Alignment.CenterHorizontally,
@@ -357,7 +358,7 @@ fun TimerPage(
                                             Text(
                                                 text =
                                                     stringResource(
-                                                        id = R.string.recipe_details_read_description,
+                                                        R.string.recipe_details_read_description,
                                                     ),
                                                 modifier = Modifier.padding(horizontal = 8.dp),
                                                 fontSize = sizeOfText,

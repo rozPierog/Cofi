@@ -36,13 +36,21 @@ private data class CoffeeWaterTime(
         weight: Float?,
         time: Int?,
     ): CoffeeWaterTime =
-        this.copy(coffeeWeight = coffeeWeight + (weight ?: 0f), duration = duration + (time ?: 0))
+        this.copy(
+            coffeeWeight = coffeeWeight + (weight ?: 0f),
+            duration =
+                duration + (time ?: 0),
+        )
 
     fun addWater(
         weight: Float?,
         time: Int?,
     ): CoffeeWaterTime =
-        this.copy(waterWeight = waterWeight + (weight ?: 0f), duration = duration + (time ?: 0))
+        this.copy(
+            waterWeight = waterWeight + (weight ?: 0f),
+            duration =
+                duration + (time ?: 0),
+        )
 
     fun addTime(time: Int?): CoffeeWaterTime = this.copy(duration = duration + (time ?: 0))
 }

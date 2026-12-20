@@ -79,9 +79,9 @@ fun ColumnScope.TimerValue(
 @Composable
 fun StepNameText(
     currentStep: Step,
-    timeMultiplier: Float = 1f,
     paddingHorizontal: Dp,
-    textComponent: @Composable (String) -> Unit,
+    timeMultiplier: Float = 1f,
+    textComponent: @Composable (String) -> Unit = {},
 ) {
     AnimatedContent(
         targetState = currentStep,
@@ -114,9 +114,9 @@ fun StepNameText(
 fun ColumnScope.TimeText(
     currentStep: Step,
     showMillis: Boolean,
-    modifier: Modifier = Modifier,
     animatedProgressValue: Float,
     paddingHorizontal: Dp,
+    modifier: Modifier = Modifier,
     textComponent: @Composable (String) -> Unit = {},
 ) {
     val durationInString =
