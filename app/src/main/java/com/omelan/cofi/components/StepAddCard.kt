@@ -54,6 +54,7 @@ fun StepAddCard(
     onPositionChange: (Int) -> Unit = {},
     recipeId: Int,
 ) {
+    val currentOnTypeSelect by rememberUpdatedState(onTypeSelect)
     var pickedType by remember(stepToEdit) { mutableStateOf(stepToEdit?.type) }
     val pickedTypeName = pickedType?.stringRes?.let { stringResource(id = it) } ?: ""
     var stepName by remember(stepToEdit, pickedTypeName) {
@@ -356,7 +357,7 @@ fun StepAddCard(
     }
     LaunchedEffect(key1 = isExpanded) {
         if (isExpanded) {
-            onTypeSelect()
+            currentOnTypeSelect()
             nameFocusRequester.requestFocusSafer()
         }
     }
@@ -364,11 +365,11 @@ fun StepAddCard(
 
 @Composable
 fun PillButton(
+    painter: Painter,
+    onClick: () -> Unit,
     modifier: Modifier = Modifier,
     text: String? = null,
     enabled: Boolean = true,
-    painter: Painter,
-    onClick: () -> Unit,
 ) {
     if (!text.isNullOrBlank()) {
         FilledTonalButton(
@@ -395,13 +396,13 @@ fun PillButton(
 
 @Composable
 @Preview
-fun StepAddCardPreview() {
+private fun StepAddCardPreview() {
     StepAddCard(save = {}, orderInRecipe = 0, recipeId = 0, isFirst = true)
 }
 
 @Composable
 @Preview
-fun StepAddCardPreviewExpanded() {
+private fun StepAddCardPreviewExpanded() {
     StepAddCard(
         save = {},
         orderInRecipe = 0,

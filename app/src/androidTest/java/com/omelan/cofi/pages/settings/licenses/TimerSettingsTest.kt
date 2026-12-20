@@ -85,9 +85,12 @@ class TimerSettingsTest {
     @Test
     fun checkWeightSettings() {
         renderTimerSettings()
-        composeTestRule.onNodeWithTag("settings_timer_list_item_weight")
-            .assertIsDisplayed().performClick()
-        composeTestRule.onAllNodesWithTag("settings_timer_list_item_weight_dialog")
+        composeTestRule
+            .onNodeWithTag("settings_timer_list_item_weight")
+            .assertIsDisplayed()
+            .performClick()
+        composeTestRule
+            .onAllNodesWithTag("settings_timer_list_item_weight_dialog")
             .assertAll(hasClickAction())
         // TODO:Test combine weight
     }

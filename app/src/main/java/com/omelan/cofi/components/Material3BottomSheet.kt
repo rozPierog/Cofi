@@ -17,6 +17,7 @@ import kotlinx.coroutines.launch
 
 @Composable
 fun Material3BottomSheet(
+    onDismissRequest: () -> Unit,
     sheetState: SheetState =
         rememberBottomSheetState(
             SheetValue.Hidden,
@@ -26,7 +27,6 @@ fun Material3BottomSheet(
                     SheetValue.Expanded,
                 ),
         ),
-    onDismissRequest: () -> Unit,
     content: (dismiss: () -> Unit) -> @Composable ColumnScope.() -> Unit,
 ) {
     val coroutineScope = rememberCoroutineScope()

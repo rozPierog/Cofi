@@ -13,14 +13,14 @@ import androidx.annotation.RequiresApi
 import java.io.IOException
 
 object ScreenshotsHelpers {
-
     @RequiresApi(Build.VERSION_CODES.Q)
     private fun getExistingImageUriOrNull(
         contentResolver: ContentResolver,
         searchedDisplayName: String,
     ): Uri? {
-        val selection = "${MediaStore.MediaColumns.RELATIVE_PATH}='Pictures/' AND " +
-            "${MediaStore.MediaColumns.DISPLAY_NAME}='$searchedDisplayName.png' "
+        val selection =
+            "${MediaStore.MediaColumns.RELATIVE_PATH}='Pictures/' AND " +
+                "${MediaStore.MediaColumns.DISPLAY_NAME}='$searchedDisplayName.png' "
         with(contentResolver) {
             query(
                 MediaStore.Images.Media.EXTERNAL_CONTENT_URI,
@@ -51,11 +51,12 @@ object ScreenshotsHelpers {
         mimeType: String,
         displayName: String,
     ): Uri {
-        val values = ContentValues().apply {
-            put(MediaStore.MediaColumns.DISPLAY_NAME, displayName)
-            put(MediaStore.MediaColumns.MIME_TYPE, mimeType)
-            put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_PICTURES)
-        }
+        val values =
+            ContentValues().apply {
+                put(MediaStore.MediaColumns.DISPLAY_NAME, displayName)
+                put(MediaStore.MediaColumns.MIME_TYPE, mimeType)
+                put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_PICTURES)
+            }
 
         var uri: Uri? = null
 

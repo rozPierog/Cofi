@@ -10,6 +10,8 @@ import androidx.compose.ui.text.input.KeyboardType
 
 @Composable
 fun OutlinedNumbersField(
+    value: String,
+    onValueChange: (String) -> Unit,
     modifier: Modifier = Modifier,
     allowFloat: Boolean = true,
     label: @Composable (() -> Unit)? = null,
@@ -19,8 +21,6 @@ fun OutlinedNumbersField(
     prefix: @Composable (() -> Unit)? = null,
     suffix: @Composable (() -> Unit)? = null,
     supportingText: @Composable (() -> Unit)? = null,
-    value: String,
-    onValueChange: (String) -> Unit,
     imeAction: ImeAction = ImeAction.Default,
     keyboardActions: KeyboardActions = KeyboardActions.Default,
 ) {
@@ -123,10 +123,11 @@ fun OutlinedNumbersField(
 
             onValueChange(newText)
         },
-        keyboardOptions = KeyboardOptions(
-            keyboardType = KeyboardType.Decimal,
-            imeAction = imeAction,
-        ),
+        keyboardOptions =
+            KeyboardOptions(
+                keyboardType = KeyboardType.Decimal,
+                imeAction = imeAction,
+            ),
         keyboardActions = keyboardActions,
         modifier = modifier,
     )

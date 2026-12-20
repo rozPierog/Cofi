@@ -51,9 +51,13 @@ fun NavGraphBuilder.recipeList(navController: NavHostController) {
 }
 
 @Composable
-fun RecipeList(goToDetails: (Recipe) -> Unit, openSettings: () -> Unit) {
-    val recipeViewModel: RecipeViewModel = viewModel()
-    val recipes by recipeViewModel.getAllRecipes()
+fun RecipeList(
+    goToDetails: (Recipe) -> Unit,
+    recipeViewModel: RecipeViewModel = viewModel(),
+    openSettings: () -> Unit,
+) {
+    val recipes by recipeViewModel
+        .getAllRecipes()
         .observeAsState(initial = listOf(null, null, null, null, null))
     RecipeList(recipes = recipes, goToDetails = goToDetails, openSettings = openSettings)
 }
@@ -94,12 +98,13 @@ fun RecipeList(
         },
     ) {
         ScalingLazyColumn(
-            modifier = Modifier
-                .fillMaxSize()
-                .rotaryScrollable(
-                    behavior = RotaryScrollableDefaults.behavior(lazyListState),
-                    focusRequester = focusRequester,
-                ),
+            modifier =
+                Modifier
+                    .fillMaxSize()
+                    .rotaryScrollable(
+                        behavior = RotaryScrollableDefaults.behavior(lazyListState),
+                        focusRequester = focusRequester,
+                    ),
             state = lazyListState,
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
@@ -122,7 +127,7 @@ fun RecipeList(
                         Row {
                             Icon(
                                 modifier = Modifier.size(24.dp),
-                                painter = painterResource(id = R.drawable.common_full_open_on_phone),
+                                painter = painterResource(R.drawable.common_full_open_on_phone),
                                 contentDescription = "",
                             )
                             Text(text = stringResource(R.string.wear_os_install_on_phone))
@@ -148,38 +153,39 @@ fun RecipeList(
 
 @Preview(device = WearDevices.SMALL_ROUND, showSystemUi = true)
 @Composable
-fun DefaultPreview() {
-    val recipes = listOf(
-        Recipe(
-            id = 1,
-            name = stringResource(R.string.prepopulate_v60_name),
-            description = stringResource(R.string.prepopulate_v60_description),
-            recipeIcon = RecipeIcon.V60,
-        ),
-        Recipe(
-            id = 2,
-            name = stringResource(R.string.prepopulate_frenchPress_name),
-            description = stringResource(R.string.prepopulate_frenchPress_description),
-            recipeIcon = RecipeIcon.FrenchPress,
-        ),
-        Recipe(
-            id = 3,
-            name = stringResource(R.string.prepopulate_chemex_name),
-            description = stringResource(R.string.prepopulate_chemex_description),
-            recipeIcon = RecipeIcon.Chemex,
-        ),
-        Recipe(
-            id = 4,
-            name = stringResource(R.string.prepopulate_aero_name),
-            description = stringResource(R.string.prepopulate_aero_description),
-            recipeIcon = RecipeIcon.AeroPress,
-        ),
-        Recipe(
-            id = 5,
-            name = stringResource(R.string.prepopulate_clever_dripper_name),
-            description = stringResource(R.string.prepopulate_clever_dripper_description),
-            recipeIcon = RecipeIcon.V60,
-        ),
-    )
+private fun DefaultPreview() {
+    val recipes =
+        listOf(
+            Recipe(
+                id = 1,
+                name = stringResource(R.string.prepopulate_v60_name),
+                description = stringResource(R.string.prepopulate_v60_description),
+                recipeIcon = RecipeIcon.V60,
+            ),
+            Recipe(
+                id = 2,
+                name = stringResource(R.string.prepopulate_frenchPress_name),
+                description = stringResource(R.string.prepopulate_frenchPress_description),
+                recipeIcon = RecipeIcon.FrenchPress,
+            ),
+            Recipe(
+                id = 3,
+                name = stringResource(R.string.prepopulate_chemex_name),
+                description = stringResource(R.string.prepopulate_chemex_description),
+                recipeIcon = RecipeIcon.Chemex,
+            ),
+            Recipe(
+                id = 4,
+                name = stringResource(R.string.prepopulate_aero_name),
+                description = stringResource(R.string.prepopulate_aero_description),
+                recipeIcon = RecipeIcon.AeroPress,
+            ),
+            Recipe(
+                id = 5,
+                name = stringResource(R.string.prepopulate_clever_dripper_name),
+                description = stringResource(R.string.prepopulate_clever_dripper_description),
+                recipeIcon = RecipeIcon.V60,
+            ),
+        )
     RecipeList(recipes)
 }

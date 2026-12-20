@@ -10,7 +10,10 @@ import androidx.wear.compose.material3.confirmationDialogCurvedText
 import com.omelan.cofi.wearos.R
 
 @Composable
-fun OpenOnPhoneConfirm(isVisible: Boolean, onTimeout: () -> Unit) {
+fun OpenOnPhoneConfirm(
+    isVisible: Boolean,
+    onTimeout: () -> Unit,
+) {
     val curvedTextStyle = ConfirmationDialogDefaults.curvedTextStyle
     val text = stringResource(R.string.common_open_on_phone)
     ConfirmationDialog(

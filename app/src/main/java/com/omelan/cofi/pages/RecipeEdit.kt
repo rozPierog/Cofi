@@ -30,8 +30,6 @@ import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.FocusRequester.Companion.FocusRequesterFactory.component1
-import androidx.compose.ui.focus.FocusRequester.Companion.FocusRequesterFactory.component2
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.input.nestedscroll.nestedScroll
@@ -101,9 +99,11 @@ fun NavGraphBuilder.recipeEdit(
         val context = LocalContext.current
         val recipeViewModel: RecipeViewModel = viewModel()
         val stepsViewModel: StepsViewModel = viewModel()
-        val recipe by recipeViewModel.getRecipe(recipeId)
+        val recipe by recipeViewModel
+            .getRecipe(recipeId)
             .observeAsState(Recipe(name = "", description = ""))
-        val steps by stepsViewModel.getAllStepsForRecipe(recipeId)
+        val steps by stepsViewModel
+            .getAllStepsForRecipe(recipeId)
             .observeAsState(listOf())
         RecipeEdit(
             goBack = goBack,
@@ -120,15 +120,17 @@ fun NavGraphBuilder.recipeEdit(
             },
             cloneRecipe = { newRecipe, newSteps ->
                 coroutineScope.launch {
-                    val idOfRecipe = db.recipeDao().insertRecipe(
-                        newRecipe.copy(
-                            id = 0,
-                            name = context.resources.getString(
-                                R.string.recipe_clone_suffix,
-                                recipe.name,
+                    val idOfRecipe =
+                        db.recipeDao().insertRecipe(
+                            newRecipe.copy(
+                                id = 0,
+                                name =
+                                    context.resources.getString(
+                                        R.string.recipe_clone_suffix,
+                                        recipe.name,
+                                    ),
                             ),
-                        ),
-                    )
+                        )
                     db.stepDao().insertAll(
                         newSteps.map {
                             it.copy(recipeId = idOfRecipe.toInt(), id = 0)
@@ -166,9 +168,10 @@ fun RecipeEdit(
     deleteRecipe: () -> Unit = {},
     cloneRecipe: (Recipe, List<Step>) -> Unit = { _, _ -> },
     isEditing: Boolean = false,
-    windowSizeClass: WindowSizeClass = WindowSizeClass.calculateFromSize(
-        DpSize(1920.dp, 1080.dp),
-    ),
+    windowSizeClass: WindowSizeClass =
+        WindowSizeClass.calculateFromSize(
+            DpSize(1920.dp, 1080.dp),
+        ),
 ) {
     val coroutineScope = rememberCoroutineScope()
     val configuration = LocalConfiguration.current
@@ -218,16 +221,17 @@ fun RecipeEdit(
     ) {
         derivedStateOf {
             windowSizeClass.widthSizeClass == WindowWidthSizeClass.Compact ||
-                    (localWindow.containerSize.height > localWindow.containerSize.width)
+                (localWindow.containerSize.height > localWindow.containerSize.width)
         }
     }
 
-    val canSafelyExit = !(
+    val canSafelyExit =
+        !(
             steps !== stepsToEdit ||
-                    name.text != recipeToEdit.name ||
-                    description.text != recipeToEdit.description ||
-                    pickedIcon != recipeToEdit.recipeIcon
-            )
+                name.text != recipeToEdit.name ||
+                description.text != recipeToEdit.description ||
+                pickedIcon != recipeToEdit.recipeIcon
+        )
 
     val safeGoBack: () -> Unit = {
         if (!canSafelyExit) {
@@ -260,12 +264,13 @@ fun RecipeEdit(
         item {
             Row(verticalAlignment = Alignment.Bottom) {
                 FilledIconButton(
-                    modifier = Modifier
-                        .padding(end = Spacing.normal)
-                        .defaultMinSize(
-                            minHeight = TextFieldDefaults.MinHeight,
-                            minWidth = TextFieldDefaults.MinHeight,
-                        ),
+                    modifier =
+                        Modifier
+                            .padding(end = Spacing.normal)
+                            .defaultMinSize(
+                                minHeight = TextFieldDefaults.MinHeight,
+                                minWidth = TextFieldDefaults.MinHeight,
+                            ),
                     onClick = {
                         keyboardController?.hide()
                         coroutineScope.launch {
@@ -283,16 +288,16 @@ fun RecipeEdit(
                     value = name,
                     onValueChange = { name = it },
                     isError = name.text.isBlank() && !nameHasFocus,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .focusRequester(nameFocusRequester)
-                        .onFocusChanged {
-                            nameHasFocus = it.isFocused
-                            if (it.isFocused) {
-                                collapse()
-                            }
-                        }
-                        .testTag("recipe_edit_name"),
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .focusRequester(nameFocusRequester)
+                            .onFocusChanged {
+                                nameHasFocus = it.isFocused
+                                if (it.isFocused) {
+                                    collapse()
+                                }
+                            }.testTag("recipe_edit_name"),
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(KeyboardCapitalization.Sentences),
                     label = { Text(stringResource(id = R.string.recipe_edit_name)) },
@@ -328,16 +333,16 @@ fun RecipeEdit(
                             )
                         },
                         onValueChange = { newDescription -> description = newDescription },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(bottom = Spacing.big)
-                            .onFocusChanged { focusState ->
-                                if (focusState.isFocused) {
-                                    collapse()
-                                }
-                            }
-                            .focusRequester(descriptionFocusRequester)
-                            .testTag("recipe_edit_description"),
+                        modifier =
+                            Modifier
+                                .fillMaxWidth()
+                                .padding(bottom = Spacing.big)
+                                .onFocusChanged { focusState ->
+                                    if (focusState.isFocused) {
+                                        collapse()
+                                    }
+                                }.focusRequester(descriptionFocusRequester)
+                                .testTag("recipe_edit_description"),
                         keyboardOptions = KeyboardOptions(KeyboardCapitalization.Sentences),
                         label = { Text(stringResource(id = R.string.recipe_edit_description)) },
                     )
@@ -360,25 +365,27 @@ fun RecipeEdit(
                 StepAddCard(
                     stepToEdit = step,
                     save = { stepToSave ->
-                        steps = if (stepToSave == null) {
-                            steps.minus(step)
-                        } else {
-                            steps.mapIndexed { mapIndex, step ->
-                                if (index == mapIndex) {
-                                    stepToSave
-                                } else {
-                                    step
+                        steps =
+                            if (stepToSave == null) {
+                                steps.minus(step)
+                            } else {
+                                steps.mapIndexed { mapIndex, step ->
+                                    if (index == mapIndex) {
+                                        stepToSave
+                                    } else {
+                                        step
+                                    }
                                 }
                             }
-                        }
                         stepWithOpenEditor = null
                     },
                     isFirst = index == 0,
                     isLast = index == steps.size - 1,
                     onPositionChange = { change ->
-                        steps = steps.toMutableList().apply {
-                            add(index + change, removeAt(index))
-                        }
+                        steps =
+                            steps.toMutableList().apply {
+                                add(index + change, removeAt(index))
+                            }
                     },
                     orderInRecipe = index,
                     recipeId = recipeToEdit.id,
@@ -390,12 +397,13 @@ fun RecipeEdit(
                 exit = shrinkVertically(),
             ) {
                 StepListItem(
-                    shape = when {
-                        steps.size <= 1 -> ItemShape.Only
-                        index == 0 -> ItemShape.First
-                        index == steps.lastIndex -> ItemShape.Last
-                        else -> ItemShape.Middle
-                    },
+                    shape =
+                        when {
+                            steps.size <= 1 -> ItemShape.Only
+                            index == 0 -> ItemShape.First
+                            index == steps.lastIndex -> ItemShape.Last
+                            else -> ItemShape.Middle
+                        },
                     step = step,
                     stepProgress = StepProgress.Upcoming,
                     onClick = {
@@ -410,9 +418,10 @@ fun RecipeEdit(
                 visible = stepWithOpenEditor == null,
                 enter = expandVertically(),
                 exit = shrinkVertically(),
-                modifier = Modifier
-                    .padding(top = Spacing.medium)
-                    .animateItem(),
+                modifier =
+                    Modifier
+                        .padding(top = Spacing.medium)
+                        .animateItem(),
             ) {
                 StepAddCard(
                     onTypeSelect = {
@@ -468,11 +477,12 @@ fun RecipeEdit(
                 },
                 title = {
                     Text(
-                        text = if (isEditing) {
-                            stringResource(id = R.string.recipe_edit_title)
-                        } else {
-                            stringResource(id = R.string.recipe_add_new_title)
-                        },
+                        text =
+                            if (isEditing) {
+                                stringResource(id = R.string.recipe_edit_title)
+                            } else {
+                                stringResource(id = R.string.recipe_add_new_title)
+                            },
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -546,32 +556,34 @@ private fun IconPickerBottomSheet(
     Material3BottomSheet(onDismissRequest = onDismiss) { hideSheet ->
         {
             FlowRow(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .waterfallPadding()
-                    .navigationBarsPadding(),
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .waterfallPadding()
+                        .navigationBarsPadding(),
                 horizontalArrangement = Arrangement.SpaceEvenly,
                 verticalArrangement = Arrangement.Bottom,
             ) {
                 RecipeIcon.entries.map {
                     val tooltipState = rememberTooltipState()
                     Box(
-                        modifier = Modifier
-                            .sizeIn(minWidth = 48.dp, maxWidth = 68.dp)
-                            .aspectRatio(1f)
-                            .clip(CircleShape)
-                            .combinedClickable(
-                                role = Role.Button,
-                                onClick = {
-                                    hideSheet()
-                                    setPickedIcon(it)
-                                },
-                                onLongClick = {
-                                    coroutineScope.launch {
-                                        tooltipState.show()
-                                    }
-                                },
-                            ),
+                        modifier =
+                            Modifier
+                                .sizeIn(minWidth = 48.dp, maxWidth = 68.dp)
+                                .aspectRatio(1f)
+                                .clip(CircleShape)
+                                .combinedClickable(
+                                    role = Role.Button,
+                                    onClick = {
+                                        hideSheet()
+                                        setPickedIcon(it)
+                                    },
+                                    onLongClick = {
+                                        coroutineScope.launch {
+                                            tooltipState.show()
+                                        }
+                                    },
+                                ),
                         contentAlignment = Alignment.Center,
                     ) {
                         TooltipBox(
@@ -580,9 +592,10 @@ private fun IconPickerBottomSheet(
                                     Text(stringResource(id = it.nameResId))
                                 }
                             },
-                            positionProvider = TooltipDefaults.rememberTooltipPositionProvider(
-                                TooltipAnchorPosition.Above,
-                            ),
+                            positionProvider =
+                                TooltipDefaults.rememberTooltipPositionProvider(
+                                    TooltipAnchorPosition.Above,
+                                ),
                             state = tooltipState,
                         ) {
                             Icon(
@@ -607,22 +620,25 @@ private fun PhoneLayout(
     renderSteps: LazyListScope.() -> Unit,
 ) {
     LazyColumn(
-        modifier = Modifier
-            .fillMaxSize()
-            .imePadding()
-            .background(color = MaterialTheme.colorScheme.background),
+        modifier =
+            Modifier
+                .fillMaxSize()
+                .imePadding()
+                .background(color = MaterialTheme.colorScheme.background),
         state = lazyListState,
-        contentPadding = getDefaultPadding(
-            paddingValues = paddingValues,
-        ),
+        contentPadding =
+            getDefaultPadding(
+                paddingValues = paddingValues,
+            ),
     ) {
         renderNameAndDescriptionEdit()
         renderSteps()
         item {
             Spacer(
-                modifier = Modifier
-                    .imePadding()
-                    .navigationBarsPadding(),
+                modifier =
+                    Modifier
+                        .imePadding()
+                        .navigationBarsPadding(),
             )
         }
     }
@@ -636,23 +652,26 @@ private fun TabletLayout(
     renderSteps: LazyListScope.() -> Unit,
 ) {
     Row(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(color = MaterialTheme.colorScheme.background)
-            .padding(getDefaultPadding()),
+        modifier =
+            Modifier
+                .fillMaxSize()
+                .background(color = MaterialTheme.colorScheme.background)
+                .padding(getDefaultPadding()),
         horizontalArrangement = Arrangement.spacedBy(Spacing.normal),
     ) {
         LazyColumn(
-            modifier = Modifier
-                .weight(1f, fill = true)
-                .padding(paddingValues),
+            modifier =
+                Modifier
+                    .weight(1f, fill = true)
+                    .padding(paddingValues),
         ) {
             renderNameAndDescriptionEdit()
         }
         LazyColumn(
-            modifier = Modifier
-                .weight(1f, fill = true)
-                .padding(paddingValues),
+            modifier =
+                Modifier
+                    .weight(1f, fill = true)
+                    .padding(paddingValues),
             state = lazyListState,
         ) {
             renderSteps()
@@ -661,7 +680,10 @@ private fun TabletLayout(
 }
 
 @Composable
-private fun DeleteDialog(onConfirm: () -> Unit, onDismiss: () -> Unit) {
+private fun DeleteDialog(
+    onConfirm: () -> Unit,
+    onDismiss: () -> Unit,
+) {
     AlertDialog(
         onDismissRequest = onDismiss,
         confirmButton = {
@@ -726,7 +748,10 @@ private fun SaveDialog(
 }
 
 @Composable
-private fun CloneDialog(onConfirm: () -> Unit, onDismiss: () -> Unit) {
+private fun CloneDialog(
+    onConfirm: () -> Unit,
+    onDismiss: () -> Unit,
+) {
     AlertDialog(
         onDismissRequest = onDismiss,
         confirmButton = {

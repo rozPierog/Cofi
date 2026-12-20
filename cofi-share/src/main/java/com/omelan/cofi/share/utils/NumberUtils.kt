@@ -14,37 +14,44 @@ fun Int.toStringDuration(
     val minutes = this / 1000 / 60
     val seconds = this / 1000 % 60
     val millis = this % 1000 / 10
-    val minutesString: String = if (padMinutes) {
-        minutes.toString().padStart(2, '0')
-    } else {
-        minutes.toString()
-    }
-    val secondsString: String = if (padSeconds) {
-        seconds.toString().padStart(2, '0')
-    } else {
-        seconds.toString()
-    }
-
-    val millisString: String = if (showMillis) {
-        if (padMillis) {
-            millis.toString().padStart(2, '0')
+    val minutesString: String =
+        if (padMinutes) {
+            minutes.toString().padStart(2, '0')
         } else {
-            millis.toString()
+            minutes.toString()
         }
-    } else {
-        ""
-    }
+    val secondsString: String =
+        if (padSeconds) {
+            seconds.toString().padStart(2, '0')
+        } else {
+            seconds.toString()
+        }
 
-    return "$minutesString:$secondsString" + if (millisString.isNotBlank()) {
-        ".$millisString"
-    } else {
-        ""
-    }
+    val millisString: String =
+        if (showMillis) {
+            if (padMillis) {
+                millis.toString().padStart(2, '0')
+            } else {
+                millis.toString()
+            }
+        } else {
+            ""
+        }
+
+    return "$minutesString:$secondsString" +
+        if (millisString.isNotBlank()) {
+            ".$millisString"
+        } else {
+            ""
+        }
 }
 
-fun String.safeToInt(): Int {
-    return when {
-        this.isBlank() -> 0
+fun String.safeToInt(): Int =
+    when {
+        this.isBlank() -> {
+            0
+        }
+
         else -> {
             try {
                 this.trim().toInt()
@@ -53,13 +60,17 @@ fun String.safeToInt(): Int {
             }
         }
     }
-}
 
 fun Float.toStringShort(): String = DecimalFormat("0.#").format(this)
+
 fun Float.toStringShortWithDecimals(): String = DecimalFormat("0.00").format(this)
-fun Float.roundToDecimals(scale: Int = 1) = try {
-    this.toBigDecimal()
-        .setScale(scale, RoundingMode.HALF_EVEN).toFloat()
-} catch (_: Exception) {
-    this
-}
+
+fun Float.roundToDecimals(scale: Int = 1) =
+    try {
+        this
+            .toBigDecimal()
+            .setScale(scale, RoundingMode.HALF_EVEN)
+            .toFloat()
+    } catch (_: Exception) {
+        this
+    }

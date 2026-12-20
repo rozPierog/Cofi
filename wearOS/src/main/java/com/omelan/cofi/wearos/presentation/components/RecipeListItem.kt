@@ -29,8 +29,10 @@ private fun RecipeListItemRaw(
         modifier = modifier.height(ButtonDefaults.Height),
         onClick = onClick,
     ) {
-        Row(modifier = Modifier.fillMaxSize(),
-            verticalAlignment = Alignment.CenterVertically) {
+        Row(
+            modifier = Modifier.fillMaxSize(),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
             Box {
                 if (iconRes != null) {
                     Icon(
@@ -51,10 +53,15 @@ private fun RecipeListItemRaw(
 }
 
 @Composable
-fun RecipeListItem(modifier: Modifier = Modifier, recipe: Recipe?, onClick: () -> Unit = {}) {
-    val placeholderState = rememberPlaceholderState(
-        recipe?.name == null,
-    )
+fun RecipeListItem(
+    recipe: Recipe?,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit = {},
+) {
+    val placeholderState =
+        rememberPlaceholderState(
+            recipe?.name == null,
+        )
     AnimatedContent(
         targetState = recipe,
         transitionSpec = {
@@ -77,13 +84,11 @@ fun RecipeListItem(modifier: Modifier = Modifier, recipe: Recipe?, onClick: () -
             )
         }
     }
-
-
 }
 
 @Preview(device = WearDevices.SMALL_ROUND)
 @Composable
-fun RecipeListItemPreview() {
+private fun RecipeListItemPreview() {
     Column {
         RecipeListItem(recipe = Recipe(id = 0, name = "test"))
         RecipeListItem(recipe = null)

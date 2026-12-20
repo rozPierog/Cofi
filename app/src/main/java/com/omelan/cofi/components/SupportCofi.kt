@@ -106,7 +106,7 @@ fun SupportCofi(onDismissRequest: () -> Unit) {
 
 @Composable
 @Preview
-fun PreviewSupportCofi() {
+private fun PreviewSupportCofi() {
     CofiTheme {
         SupportCofi {
         }

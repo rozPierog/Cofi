@@ -56,16 +56,22 @@ class RecipeEditTest {
                 }
             }
         }
-        composeTestRule.onNodeWithTag("recipe_edit_name")
+        composeTestRule
+            .onNodeWithTag("recipe_edit_name")
             .performTextInput(expectedRecipe.name)
         composeTestRule.onNodeWithTag("recipe_edit_description").assertDoesNotExist()
-        composeTestRule.onNodeWithTag("recipe_edit_description_button").assertExists()
+        composeTestRule
+            .onNodeWithTag("recipe_edit_description_button")
+            .assertExists()
             .performClick()
-        composeTestRule.onNodeWithTag("recipe_edit_description").assertExists()
+        composeTestRule
+            .onNodeWithTag("recipe_edit_description")
+            .assertExists()
             .performTextInput(expectedRecipe.description)
-        composeTestRule.onNodeWithTag(
-            "step_type_button_${expectedStep.type.name.lowercase(Locale.getDefault())}",
-        ).performClick()
+        composeTestRule
+            .onNodeWithTag(
+                "step_type_button_${expectedStep.type.name.lowercase(Locale.getDefault())}",
+            ).performClick()
         val stepNameNode = composeTestRule.onNodeWithTag("step_name")
         stepNameNode.assertExists().performTextClearance()
         stepNameNode.performTextInput(expectedStep.name)

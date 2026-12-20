@@ -29,8 +29,8 @@ import com.omelan.cofi.ui.shapes
 
 @Composable
 fun UpNext(
-    modifier: Modifier = Modifier,
     step: Step,
+    modifier: Modifier = Modifier,
     weightMultiplier: Float = 1f,
     timeMultiplier: Float = 1f,
 ) {
@@ -52,18 +52,20 @@ fun UpNext(
             )
             AnimatedContent(
                 targetState = step,
-                transitionSpec = slideUpDown { target, initial ->
-                    (target.orderInRecipe ?: 0) > (initial.orderInRecipe ?: 0)
-                },
+                transitionSpec =
+                    slideUpDown { target, initial ->
+                        (target.orderInRecipe ?: 0) > (initial.orderInRecipe ?: 0)
+                    },
                 label = "Next step",
             ) {
                 StepListItem(
                     step = it,
-                    modifier = Modifier
-                        .border(
-                            BorderStroke(1.dp, MaterialTheme.colorScheme.primary),
-                            ItemShape.Only.shape,
-                        ),
+                    modifier =
+                        Modifier
+                            .border(
+                                BorderStroke(1.dp, MaterialTheme.colorScheme.primary),
+                                ItemShape.Only.shape,
+                            ),
                     stepProgress = StepProgress.Upcoming,
                     weightMultiplier = weightMultiplier,
                     timeMultiplier = timeMultiplier,
@@ -75,15 +77,16 @@ fun UpNext(
 
 @Preview
 @Composable
-fun UpNextPreview() {
+private fun UpNextPreview() {
     UpNext(
-        step = Step(
-            id = 1,
-            name = "Add Water",
-            orderInRecipe = 1,
-            value = 0.5f,
-            type = StepType.WATER,
-        ),
+        step =
+            Step(
+                id = 1,
+                name = "Add Water",
+                orderInRecipe = 1,
+                value = 0.5f,
+                type = StepType.WATER,
+            ),
         weightMultiplier = 1f,
         timeMultiplier = 1f,
     )

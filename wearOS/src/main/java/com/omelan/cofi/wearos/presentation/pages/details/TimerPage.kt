@@ -46,7 +46,6 @@ fun TimerPage(
     weightMultiplier: Float,
     timeMultiplier: Float,
 ) {
-
     val (
         animationControllers,
         currentStep,
@@ -80,7 +79,9 @@ fun TimerPage(
                     }
                 }
             }
-        } else coroutineScope.launch { changeToNextStep(true) }
+        } else {
+            coroutineScope.launch { changeToNextStep(true) }
+        }
     }
     val animatedBackgroundRadius by animateFloatAsState(
         targetValue = if (isDone) 200f else 1f,
@@ -94,12 +95,14 @@ fun TimerPage(
                 KeyEvent.KEYCODE_STEM_1,
                 KeyEvent.KEYCODE_STEM_2,
                 KeyEvent.KEYCODE_STEM_3,
-                    -> {
+                -> {
                     startButtonOnClick()
                     true
                 }
 
-                else -> false
+                else -> {
+                    false
+                }
             }
         } else {
             false
@@ -131,20 +134,22 @@ fun TimerPage(
         val isAmbient = ambientStateUpdate.isAmbient
 
         Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(CircularProgressIndicatorDefaults.FullScreenPadding),
+            modifier =
+                Modifier
+                    .fillMaxSize()
+                    .padding(CircularProgressIndicatorDefaults.FullScreenPadding),
             contentAlignment = Alignment.Center,
         ) {
             Canvas(
                 modifier = Modifier,
                 onDraw = {
-                    val radialGradient = Brush.radialGradient(
-                        center = Offset(0f, 0f),
-                        radius = animatedBackgroundRadius,
-                        colors = listOf(Color.DarkGray, Color.Transparent),
-                        tileMode = TileMode.Clamp,
-                    )
+                    val radialGradient =
+                        Brush.radialGradient(
+                            center = Offset(0f, 0f),
+                            radius = animatedBackgroundRadius,
+                            colors = listOf(Color.DarkGray, Color.Transparent),
+                            tileMode = TileMode.Clamp,
+                        )
                     drawCircle(
                         center = Offset(0f, 0f),
                         radius = animatedBackgroundRadius,
@@ -153,22 +158,26 @@ fun TimerPage(
                 },
             )
             CircularProgressIndicator(
-                modifier = Modifier
-                    .fillMaxSize(),
+                modifier =
+                    Modifier
+                        .fillMaxSize(),
                 progress = { animatedProgressValue.value },
                 allowProgressOverflow = true,
-                colors = ProgressIndicatorDefaults.colors(
-                    indicatorColor = if (isAmbient) {
-                        Color.White
-                    } else {
-                        animatedProgressColor.value
-                    },
-                    trackColor = if (isAmbient) {
-                        MaterialTheme.colorScheme.onBackground.copy(alpha = 0.1f)
-                    } else {
-                        animatedProgressColor.value.copy(alpha = 0.2f)
-                    },
-                ),
+                colors =
+                    ProgressIndicatorDefaults.colors(
+                        indicatorColor =
+                            if (isAmbient) {
+                                Color.White
+                            } else {
+                                animatedProgressColor.value
+                            },
+                        trackColor =
+                            if (isAmbient) {
+                                MaterialTheme.colorScheme.onBackground.copy(alpha = 0.1f)
+                            } else {
+                                animatedProgressColor.value.copy(alpha = 0.2f)
+                            },
+                    ),
                 startAngle = 300f,
                 endAngle = 240f,
             )
@@ -178,16 +187,21 @@ fun TimerPage(
                 Alignment.CenterHorizontally,
             ) {
                 AnimatedContent(
-                    targetState = Pair(currentStep, isDone), label = "Timer Content",
+                    targetState = Pair(currentStep, isDone),
+                    label = "Timer Content",
                     transitionSpec = { fadeIn() togetherWith fadeOut() },
                     modifier = Modifier.animateContentSize(),
                 ) { (currentStep, isDone) ->
                     when {
                         isDone -> {
                             Column(
-                                modifier = Modifier
-                                    .animateContentSize()
-                                    .padding(top = CircularProgressIndicatorDefaults.largeStrokeWidth),
+                                modifier =
+                                    Modifier
+                                        .animateContentSize()
+                                        .padding(
+                                            top =
+                                                CircularProgressIndicatorDefaults.largeStrokeWidth,
+                                        ),
                                 verticalArrangement = Arrangement.Center,
                                 horizontalAlignment = Alignment.CenterHorizontally,
                             ) {
@@ -210,7 +224,10 @@ fun TimerPage(
                             Column {
                                 TimeText(
                                     currentStep = currentStep,
-                                    animatedProgressValue = (animatedProgressValue.value * timeMultiplier),
+                                    animatedProgressValue = (
+                                        animatedProgressValue.value *
+                                            timeMultiplier
+                                    ),
                                     paddingHorizontal = 2.dp,
                                     showMillis = false,
                                 ) {
@@ -222,31 +239,36 @@ fun TimerPage(
                                         style = MaterialTheme.typography.titleMedium,
                                         textAlign = TextAlign.Center,
                                         overflow = TextOverflow.Ellipsis,
-                                        modifier = Modifier
-                                            .testTag("timer_duration"),
+                                        modifier =
+                                            Modifier
+                                                .testTag("timer_duration"),
                                     )
                                 }
                                 AnimatedContent(currentStep, label = "Step label") {
-                                    val style = MaterialTheme.typography.titleSmall.copy(
-                                        textMotion = TextMotion.Animated,
-                                    )
+                                    val style =
+                                        MaterialTheme.typography.titleSmall.copy(
+                                            textMotion = TextMotion.Animated,
+                                        )
                                     var textStyle by remember { mutableStateOf(style) }
                                     var readyToDraw by remember { mutableStateOf(false) }
-                                    val maxLines = if (it.time != null && it.value != null) {
-                                        1
-                                    } else {
-                                        2
-                                    }
-                                    Text(
-                                        text = if (it.time != null) {
-                                            stringResource(
-                                                id = R.string.timer_step_name_time,
-                                                it.name,
-                                                ((it.time!! * timeMultiplier) / 1000).toStringShort(),
-                                            )
+                                    val maxLines =
+                                        if (it.time != null && it.value != null) {
+                                            1
                                         } else {
-                                            it.name
-                                        },
+                                            2
+                                        }
+                                    Text(
+                                        text =
+                                            if (it.time != null) {
+                                                stringResource(
+                                                    id = R.string.timer_step_name_time,
+                                                    it.name,
+                                                    ((it.time!! * timeMultiplier) / 1000)
+                                                        .toStringShort(),
+                                                )
+                                            } else {
+                                                it.name
+                                            },
                                         color = MaterialTheme.colorScheme.onSurface,
                                         style = textStyle,
                                         fontWeight = FontWeight.Light,
@@ -254,21 +276,23 @@ fun TimerPage(
                                             if (textLayoutResult.hasVisualOverflow ||
                                                 textLayoutResult.lineCount > maxLines
                                             ) {
-                                                textStyle = textStyle.copy(
-                                                    fontSize = textStyle.fontSize * 0.9,
-                                                )
+                                                textStyle =
+                                                    textStyle.copy(
+                                                        fontSize = textStyle.fontSize * 0.9,
+                                                    )
                                             } else {
                                                 readyToDraw = true
                                             }
                                         },
                                         textAlign = TextAlign.Center,
                                         overflow = TextOverflow.Visible,
-                                        modifier = Modifier
-                                            .testTag("timer_name")
-                                            .fillMaxWidth()
-                                            .drawWithContent {
-                                                if (readyToDraw) drawContent()
-                                            },
+                                        modifier =
+                                            Modifier
+                                                .testTag("timer_name")
+                                                .fillMaxWidth()
+                                                .drawWithContent {
+                                                    if (readyToDraw) drawContent()
+                                                },
                                     )
                                 }
                                 TimerValue(
@@ -284,12 +308,14 @@ fun TimerPage(
                                         overflow = TextOverflow.Ellipsis,
                                         textAlign = TextAlign.Center,
                                         fontWeight = FontWeight.Bold,
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .testTag("timer_value"),
-                                        style = MaterialTheme.typography.titleLarge.copy(
-                                            textMotion = TextMotion.Animated,
-                                        ),
+                                        modifier =
+                                            Modifier
+                                                .fillMaxWidth()
+                                                .testTag("timer_value"),
+                                        style =
+                                            MaterialTheme.typography.titleLarge.copy(
+                                                textMotion = TextMotion.Animated,
+                                            ),
                                     )
                                 }
                             }
@@ -306,26 +332,34 @@ fun TimerPage(
                                         color = MaterialTheme.colorScheme.onSurface,
                                         maxLines = if (recipe.description.isNotBlank()) 1 else 2,
                                         textAlign = TextAlign.Center,
-                                        style = if (recipe.description.isNotBlank())
-                                            MaterialTheme.typography.titleMedium else
-                                            MaterialTheme.typography.titleLarge,
+                                        style =
+                                            if (recipe.description.isNotBlank()) {
+                                                MaterialTheme.typography.titleMedium
+                                            } else {
+                                                MaterialTheme.typography.titleLarge
+                                            },
                                         overflow = TextOverflow.Ellipsis,
                                     )
                                     if (recipe.description.isNotBlank()) {
-                                        val sizeOfText = with(LocalDensity.current) {
-                                            val fontScale = this.fontScale
-                                            val textSize = 14 / fontScale
-                                            textSize.sp
-                                        }
+                                        val sizeOfText =
+                                            with(LocalDensity.current) {
+                                                val fontScale = this.fontScale
+                                                val textSize = 14 / fontScale
+                                                textSize.sp
+                                            }
                                         OutlinedButton(
                                             onClick = { showDescriptionDialog = true },
-                                            modifier = Modifier
-                                                .padding(top = 8.dp)
-                                                .height(ButtonDefaults.CompactButtonHeight)
-                                                .fillMaxWidth(),
+                                            modifier =
+                                                Modifier
+                                                    .padding(top = 8.dp)
+                                                    .height(ButtonDefaults.CompactButtonHeight)
+                                                    .fillMaxWidth(),
                                         ) {
                                             Text(
-                                                text = stringResource(id = R.string.recipe_details_read_description),
+                                                text =
+                                                    stringResource(
+                                                        R.string.recipe_details_read_description,
+                                                    ),
                                                 modifier = Modifier.padding(horizontal = 8.dp),
                                                 fontSize = sizeOfText,
                                             )
@@ -338,7 +372,9 @@ fun TimerPage(
                 }
                 AnimatedVisibility(
                     modifier = Modifier.size(ButtonDefaults.Height),
-                    visible = !isAmbient, enter = fadeIn(), exit = fadeOut(),
+                    visible = !isAmbient,
+                    enter = fadeIn(),
+                    exit = fadeOut(),
                 ) {
                     Box(Modifier.fillMaxSize()) {
                         StartFAB(isTimerRunning, startButtonOnClick)
@@ -348,4 +384,3 @@ fun TimerPage(
         }
     }
 }
-

@@ -24,7 +24,10 @@ import androidx.wear.tooling.preview.devices.WearDevices
 import com.omelan.cofi.wearos.R
 
 @Composable
-fun BoxScope.StartFAB(isTimerRunning: Boolean, onClick: () -> Unit) {
+fun BoxScope.StartFAB(
+    isTimerRunning: Boolean,
+    onClick: () -> Unit,
+) {
     val transition = updateTransition(targetState = isTimerRunning, label = "Fab change")
     val animatedFabRadii by transition.animateFloat(label = "Fab radii") {
         if (it) 28.0f else 100f
@@ -38,14 +41,16 @@ fun BoxScope.StartFAB(isTimerRunning: Boolean, onClick: () -> Unit) {
     val size by transition.animateDp(label = "Fab size") {
         if (it) ButtonDefaults.CompactButtonHeight else ButtonDefaults.Height
     }
-    val icon = remember(isTimerRunning) {
-        if (isTimerRunning) R.drawable.ic_pause else R.drawable.ic_play
-    }
+    val icon =
+        remember(isTimerRunning) {
+            if (isTimerRunning) R.drawable.ic_pause else R.drawable.ic_play
+        }
     Button(
-        modifier = Modifier
-            .testTag("start_button")
-            .align(Alignment.Center)
-            .size(size),
+        modifier =
+            Modifier
+                .testTag("start_button")
+                .align(Alignment.Center)
+                .size(size),
         onClick = onClick,
         colors = ButtonDefaults.buttonColors(backgroundColor, contentColor = iconColor),
         shape = RoundedCornerShape(animatedFabRadii),
@@ -56,16 +61,16 @@ fun BoxScope.StartFAB(isTimerRunning: Boolean, onClick: () -> Unit) {
 
 @Preview(WearDevices.SMALL_ROUND)
 @Composable
-fun StartFABPreview() {
+private fun StartFABPreview() {
     Box(Modifier.size(ButtonDefaults.Height)) {
         StartFAB(isTimerRunning = false) {}
     }
 }
+
 @Preview(WearDevices.SMALL_ROUND)
 @Composable
-fun StartFABPreview2() {
+private fun StartFABPreview2() {
     Box(Modifier.size(ButtonDefaults.Height)) {
         StartFAB(isTimerRunning = true) {}
     }
 }
-

@@ -23,12 +23,12 @@ class StepAddCardTest {
                 StepAddCard(save = {}, stepToEdit = null, orderInRecipe = 0, recipeId = 0)
             }
         }
-        composeTestRule.onNodeWithTag(
-            "step_type_button_${
-                StepType.WAIT.name.lowercase(Locale.getDefault())
-            }",
-        )
-            .assertExists()
+        composeTestRule
+            .onNodeWithTag(
+                "step_type_button_${
+                    StepType.WAIT.name.lowercase(Locale.getDefault())
+                }",
+            ).assertExists()
     }
 
     @Test
@@ -40,9 +40,11 @@ class StepAddCardTest {
         }
         composeTestRule.onNodeWithTag("step_name").assertDoesNotExist()
         StepType.entries.forEach { stepType ->
-            composeTestRule.onNodeWithTag(
-                "step_type_button_${stepType.name.lowercase(Locale.getDefault())}",
-            ).assertExists().performClick()
+            composeTestRule
+                .onNodeWithTag(
+                    "step_type_button_${stepType.name.lowercase(Locale.getDefault())}",
+                ).assertExists()
+                .performClick()
             val nameNode = composeTestRule.onNodeWithTag("step_name")
 
             nameNode.assertExists()
@@ -51,10 +53,13 @@ class StepAddCardTest {
 //
 //            nameNode.assertTextEquals(expectedName)
             when (stepType) {
-                StepType.WAIT ->
+                StepType.WAIT -> {
                     composeTestRule.onNodeWithTag("step_value").assertDoesNotExist()
-                StepType.ADD_COFFEE, StepType.OTHER, StepType.WATER ->
+                }
+
+                StepType.ADD_COFFEE, StepType.OTHER, StepType.WATER -> {
                     composeTestRule.onNodeWithTag("step_value").assertExists()
+                }
             }
         }
     }

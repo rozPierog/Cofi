@@ -72,11 +72,12 @@ fun RecipeList(
         derivedStateOf { width > 600.dp }
     }
     val lazyGridState = rememberLazyGridState()
-    val headerInfoBox = createRecipeListHeaderInfo(
-        animateToTop = {
-            lazyGridState.animateScrollToItem(0)
-        },
-    )
+    val headerInfoBox =
+        createRecipeListHeaderInfo(
+            animateToTop = {
+                lazyGridState.animateScrollToItem(0)
+            },
+        )
     Scaffold(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
@@ -109,16 +110,18 @@ fun RecipeList(
     ) {
         LazyVerticalGrid(
             contentPadding = getDefaultPadding(it, FabType.Normal),
-            verticalArrangement = Arrangement.spacedBy(
-                if (isMultiColumn) {
-                    Spacing.normal
-                } else {
-                    Spacing.small
-                },
-            ),
-            modifier = Modifier
-                .fillMaxSize()
-                .background(color = MaterialTheme.colorScheme.background),
+            verticalArrangement =
+                Arrangement.spacedBy(
+                    if (isMultiColumn) {
+                        Spacing.normal
+                    } else {
+                        Spacing.small
+                    },
+                ),
+            modifier =
+                Modifier
+                    .fillMaxSize()
+                    .background(color = MaterialTheme.colorScheme.background),
             columns = if (isMultiColumn) GridCells.Fixed(2) else GridCells.Fixed(1),
             horizontalArrangement = Arrangement.spacedBy(Spacing.normal),
             state = lazyGridState,
@@ -128,12 +131,13 @@ fun RecipeList(
                 RecipeItem(
                     recipe = recipe,
                     onPress = navigateToRecipe,
-                    shape = when {
-                        recipes.size == 1 || isMultiColumn -> ItemShape.Only
-                        index == 0 -> ItemShape.First
-                        index == recipes.lastIndex -> ItemShape.Last
-                        else -> ItemShape.Middle
-                    },
+                    shape =
+                        when {
+                            recipes.size == 1 || isMultiColumn -> ItemShape.Only
+                            index == 0 -> ItemShape.First
+                            index == recipes.lastIndex -> ItemShape.Last
+                            else -> ItemShape.Middle
+                        },
                     allSteps = stepsByRecipe[recipe.id] ?: emptyList(),
                 )
             }
@@ -143,7 +147,7 @@ fun RecipeList(
 
 @Preview
 @Composable
-fun RecipeListPreview() {
+private fun RecipeListPreview() {
     RecipeList(
         navigateToRecipe = {},
         addNewRecipe = {},

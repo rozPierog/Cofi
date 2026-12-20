@@ -57,50 +57,51 @@ fun AppSettings(
         wearNodesWithoutApp = it
     }
 
-    val settingsList = listOf(
-        AppSetting(
-            title = R.string.settings_timer_item,
-            icon = R.drawable.ic_timer,
-            onClick = goToTimerSettings,
-        ),
-        AppSetting(
-            title = R.string.settings_backup_item,
-            icon = R.drawable.ic_save,
-            onClick = goToBackupRestore,
-        ),
-        AppSetting(
-            title = R.string.settings_appearance_item,
-            imageVector = Icons.Rounded.Face,
-            onClick = gotToAppearance,
-        ),
-        AppSetting(
-            title = R.string.settings_about_item,
-            imageVector = Icons.Rounded.Info,
-            onClick = goToAbout,
-        ),
-        if (activity != null && wearNodesWithoutApp.isNotEmpty()) {
+    val settingsList =
+        listOf(
             AppSetting(
-                title = R.string.settings_wearOS_item,
-                icon = R.drawable.ic_watch,
-                onClick = {
-                    WearUtils.openPlayStoreOnWearDevicesWithoutApp(
-                        lifecycleOwner,
-                        activity,
-                        wearNodesWithoutApp,
-                    )
-                },
-            )
-        } else {
-            null
-        },
-        AppSetting(
-            title = R.string.settings_bug_item,
-            icon = R.drawable.ic_bug_report,
-            onClick = {
-                uriHandler.openUri("https://github.com/rozPierog/Cofi/issues")
+                title = R.string.settings_timer_item,
+                icon = R.drawable.ic_timer,
+                onClick = goToTimerSettings,
+            ),
+            AppSetting(
+                title = R.string.settings_backup_item,
+                icon = R.drawable.ic_save,
+                onClick = goToBackupRestore,
+            ),
+            AppSetting(
+                title = R.string.settings_appearance_item,
+                imageVector = Icons.Rounded.Face,
+                onClick = gotToAppearance,
+            ),
+            AppSetting(
+                title = R.string.settings_about_item,
+                imageVector = Icons.Rounded.Info,
+                onClick = goToAbout,
+            ),
+            if (activity != null && wearNodesWithoutApp.isNotEmpty()) {
+                AppSetting(
+                    title = R.string.settings_wearOS_item,
+                    icon = R.drawable.ic_watch,
+                    onClick = {
+                        WearUtils.openPlayStoreOnWearDevicesWithoutApp(
+                            lifecycleOwner,
+                            activity,
+                            wearNodesWithoutApp,
+                        )
+                    },
+                )
+            } else {
+                null
             },
-        ),
-    )
+            AppSetting(
+                title = R.string.settings_bug_item,
+                icon = R.drawable.ic_bug_report,
+                onClick = {
+                    uriHandler.openUri("https://github.com/rozPierog/Cofi/issues")
+                },
+            ),
+        )
 
     Scaffold(
         topBar = {
@@ -125,14 +126,16 @@ fun AppSettings(
         },
     ) {
         LazyColumn(
-            modifier = Modifier
-                .nestedScroll(appBarBehavior.nestedScrollConnection)
-                .fillMaxSize(),
-            contentPadding = getDefaultPadding(
-                paddingValues = it,
-                additionalStartPadding = 0.dp,
-                additionalEndPadding = 0.dp,
-            ),
+            modifier =
+                Modifier
+                    .nestedScroll(appBarBehavior.nestedScrollConnection)
+                    .fillMaxSize(),
+            contentPadding =
+                getDefaultPadding(
+                    paddingValues = it,
+                    additionalStartPadding = 0.dp,
+                    additionalEndPadding = 0.dp,
+                ),
         ) {
             itemsIndexed(
                 items = settingsList.filterNotNull(),
@@ -165,7 +168,7 @@ fun AppSettings(
 @ExperimentalMaterial3Api
 @Preview
 @Composable
-fun SettingsPagePreview() {
+private fun SettingsPagePreview() {
     AppSettings(
         goBack = { },
         goToAbout = { },

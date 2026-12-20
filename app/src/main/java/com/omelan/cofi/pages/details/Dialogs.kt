@@ -11,20 +11,23 @@ import androidx.compose.ui.platform.toClipEntry
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
+import com.omelan.cofi.APP_DEEP_LINK
 import com.omelan.cofi.R
-import com.omelan.cofi.appDeepLinkUrl
 import com.omelan.cofi.share.model.Recipe
 import kotlinx.coroutines.launch
 
 @Composable
-fun rememberCopyAutomateLink(snackbarState: SnackbarHostState, recipe: Recipe): () -> Unit {
+fun rememberCopyAutomateLink(
+    snackbarState: SnackbarHostState,
+    recipe: Recipe,
+): () -> Unit {
     val clipboard = LocalClipboard.current
     val coroutineScope = rememberCoroutineScope()
     val snackbarMessage = stringResource(id = R.string.snackbar_copied)
 
     return {
         coroutineScope.launch {
-            val clipData = ClipData.newPlainText(recipe.name, "$appDeepLinkUrl/recipe/${recipe.id}")
+            val clipData = ClipData.newPlainText(recipe.name, "$APP_DEEP_LINK/recipe/${recipe.id}")
             clipboard.setClipEntry(clipData.toClipEntry())
             snackbarState.showSnackbar(message = snackbarMessage)
         }
@@ -32,7 +35,10 @@ fun rememberCopyAutomateLink(snackbarState: SnackbarHostState, recipe: Recipe): 
 }
 
 @Composable
-fun DirectLinkDialog(dismiss: () -> Unit, onConfirm: () -> Unit) {
+fun DirectLinkDialog(
+    dismiss: () -> Unit,
+    onConfirm: () -> Unit,
+) {
     AlertDialog(
         onDismissRequest = dismiss,
         confirmButton = {
@@ -61,7 +67,10 @@ fun DirectLinkDialog(dismiss: () -> Unit, onConfirm: () -> Unit) {
 }
 
 @Composable
-fun NotificationPermissionDialog(dismiss: () -> Unit, onConfirm: () -> Unit) {
+fun NotificationPermissionDialog(
+    dismiss: () -> Unit,
+    onConfirm: () -> Unit,
+) {
     AlertDialog(
         onDismissRequest = dismiss,
         confirmButton = {
@@ -91,12 +100,12 @@ fun NotificationPermissionDialog(dismiss: () -> Unit, onConfirm: () -> Unit) {
 
 @Preview
 @Composable
-fun NotificationPermissionDialogPreview() {
+private fun NotificationPermissionDialogPreview() {
     NotificationPermissionDialog(dismiss = { }, onConfirm = { })
 }
 
 @Preview
 @Composable
-fun DirectLinkDialogDialogPreview() {
+private fun DirectLinkDialogDialogPreview() {
     DirectLinkDialog(dismiss = { }, onConfirm = { })
 }

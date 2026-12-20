@@ -20,7 +20,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.omelan.cofi.ui.*
 
-enum class ItemShape(val shape: RoundedCornerShape) {
+enum class ItemShape(
+    val shape: RoundedCornerShape,
+) {
     First(firstItem),
     Middle(middleItem),
     Last(lastItem),
@@ -29,10 +31,10 @@ enum class ItemShape(val shape: RoundedCornerShape) {
 
 @Composable
 fun ListItemBackground(
-    modifier: Modifier = Modifier,
-    contentPadding: PaddingValues = PaddingValues(0.dp),
     onClick: () -> Unit,
     shape: ItemShape,
+    modifier: Modifier = Modifier,
+    contentPadding: PaddingValues = PaddingValues(0.dp),
     content: @Composable ColumnScope.() -> Unit,
 ) {
     ElevatedCard(
@@ -40,12 +42,11 @@ fun ListItemBackground(
         shape = shape.shape,
     ) {
         Column(
-            modifier
+            Modifier
                 .clickable(
                     onClick = onClick,
                     role = Role.Button,
-                )
-                .padding(contentPadding),
+                ).padding(contentPadding),
             content = content,
         )
     }
@@ -53,13 +54,13 @@ fun ListItemBackground(
 
 @Composable
 fun ListItem(
-    modifier: Modifier = Modifier,
     title: String,
+    onPress: () -> Unit,
+    modifier: Modifier = Modifier,
     subTitle: String? = null,
     shape: ItemShape = ItemShape.Middle,
     @DrawableRes iconResource: Int? = null,
     iconVector: ImageVector? = null,
-    onPress: () -> Unit,
     extraContent: (@Composable ColumnScope.() -> Unit)? = null,
 ) {
     ListItemBackground(
@@ -68,36 +69,39 @@ fun ListItem(
         onClick = { onPress() },
     ) {
         Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = Spacing.medium),
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = Spacing.medium),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            val modifier = Modifier
-                .clip(RoundedCornerShape(100))
-                .background(MaterialTheme.colorScheme.primaryContainer)
-                .padding(Spacing.normal)
-                .size(28.dp)
+            val iconModifier =
+                Modifier
+                    .clip(RoundedCornerShape(100))
+                    .background(MaterialTheme.colorScheme.primaryContainer)
+                    .padding(Spacing.normal)
+                    .size(28.dp)
             if (iconVector != null) {
                 Icon(
                     imageVector = iconVector,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onPrimaryContainer,
-                    modifier = modifier,
+                    modifier = iconModifier,
                 )
             } else if (iconResource != null) {
                 Icon(
                     painter = painterResource(id = iconResource),
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onPrimaryContainer,
-                    modifier = modifier,
+                    modifier = iconModifier,
                 )
             }
             Column(
-                modifier = Modifier.padding(
-                    vertical = Spacing.big,
-                    horizontal = Spacing.medium,
-                ),
+                modifier =
+                    Modifier.padding(
+                        vertical = Spacing.big,
+                        horizontal = Spacing.medium,
+                    ),
                 verticalArrangement = Arrangement.Center,
             ) {
                 Text(

@@ -23,9 +23,9 @@ import com.omelan.cofi.share.utils.roundToDecimals
 import com.omelan.cofi.wearos.R
 import kotlin.math.roundToInt
 
-const val step = 0.1f
+const val STEP = 0.1f
 val range = 0f..3f
-val steps = (range.endInclusive / step).roundToInt() + 1
+val steps = (range.endInclusive / STEP).roundToInt() + 1
 
 @OptIn(ExperimentalHorologistApi::class)
 @Composable
@@ -38,25 +38,29 @@ fun MultiplierPage(
     val focusRequester = remember { FocusRequester() }
 
     Stepper(
-        modifier = Modifier
-            .onRotaryScrollEvent { event ->
-                when {
-                    event.horizontalScrollPixels > 0f -> changeMultiplier(
-                        (multiplier + step)
-                            .roundToDecimals()
-                            .coerceIn(range),
-                    )
+        modifier =
+            Modifier
+                .onRotaryScrollEvent { event ->
+                    when {
+                        event.horizontalScrollPixels > 0f -> {
+                            changeMultiplier(
+                                (multiplier + STEP)
+                                    .roundToDecimals()
+                                    .coerceIn(range),
+                            )
+                        }
 
-                    event.horizontalScrollPixels < 0f -> changeMultiplier(
-                        (multiplier - step)
-                            .roundToDecimals()
-                            .coerceIn(range),
-                    )
-                }
-                true
-            }
-            .focusRequester(focusRequester)
-            .focusable(),
+                        event.horizontalScrollPixels < 0f -> {
+                            changeMultiplier(
+                                (multiplier - STEP)
+                                    .roundToDecimals()
+                                    .coerceIn(range),
+                            )
+                        }
+                    }
+                    true
+                }.focusRequester(focusRequester)
+                .focusable(),
         value = multiplier,
         onValueChange = {
             changeMultiplier(it.roundToDecimals())
@@ -81,10 +85,10 @@ fun MultiplierPage(
             transitionSpec = {
                 if (targetState > initialState) {
                     slideInVertically { height -> -height } + fadeIn() togetherWith
-                            slideOutVertically { height -> height } + fadeOut()
+                        slideOutVertically { height -> height } + fadeOut()
                 } else {
                     slideInVertically { height -> height } + fadeIn() togetherWith
-                            slideOutVertically { height -> -height } + fadeOut()
+                        slideOutVertically { height -> -height } + fadeOut()
                 }.using(
                     SizeTransform(clip = false),
                 )
@@ -107,7 +111,10 @@ fun MultiplierPage(
 }
 
 @Composable
-fun ParamWithIcon(@DrawableRes iconRes: Int, value: String) {
+fun ParamWithIcon(
+    @DrawableRes iconRes: Int,
+    value: String,
+) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(4.dp),
@@ -120,10 +127,9 @@ fun ParamWithIcon(@DrawableRes iconRes: Int, value: String) {
     }
 }
 
-
 @Preview(widthDp = 200, heightDp = 200)
 @Composable
-fun MultiplierPagePreview() {
+private fun MultiplierPagePreview() {
     var multi by remember {
         mutableFloatStateOf(1f)
     }

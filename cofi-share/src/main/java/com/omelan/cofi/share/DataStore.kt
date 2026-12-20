@@ -6,26 +6,32 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.flow.map
 
-open class DataStore(private val context: Context) {
+open class DataStore(
+    private val context: Context,
+) {
     companion object {
         val Context.dataStore by preferencesDataStore(name = "settings")
     }
 
-    fun getWeightSetting() = context.dataStore.data.map { preferences ->
-        preferences[COMBINE_WEIGHT] ?: COMBINE_WEIGHT_DEFAULT_VALUE
-    }
+    fun getWeightSetting() =
+        context.dataStore.data.map { preferences ->
+            preferences[COMBINE_WEIGHT] ?: COMBINE_WEIGHT_DEFAULT_VALUE
+        }
 
-    fun getStepChangeSoundSetting() = context.dataStore.data.map { preferences ->
-        preferences[STEP_SOUND_ENABLED] ?: STEP_SOUND_DEFAULT_VALUE
-    }
+    fun getStepChangeSoundSetting() =
+        context.dataStore.data.map { preferences ->
+            preferences[STEP_SOUND_ENABLED] ?: STEP_SOUND_DEFAULT_VALUE
+        }
 
-    fun getStepChangeVibrationSetting() = context.dataStore.data.map { preferences ->
-        preferences[STEP_VIBRATION_ENABLED] ?: STEP_VIBRATION_DEFAULT_VALUE
-    }
+    fun getStepChangeVibrationSetting() =
+        context.dataStore.data.map { preferences ->
+            preferences[STEP_VIBRATION_ENABLED] ?: STEP_VIBRATION_DEFAULT_VALUE
+        }
 
-    fun getBackgroundTimerSetting() = context.dataStore.data.map { preferences: Preferences ->
-        preferences[BACKGROUND_TIMER_ENABLED] == true
-    }
+    fun getBackgroundTimerSetting() =
+        context.dataStore.data.map { preferences: Preferences ->
+            preferences[BACKGROUND_TIMER_ENABLED] == true
+        }
 
     suspend fun setStepChangeSound(value: Boolean) {
         context.dataStore.edit {
@@ -52,7 +58,6 @@ open class DataStore(private val context: Context) {
             it[BACKGROUND_TIMER_ENABLED] = newValue
         }
     }
-
 
     suspend fun toggleStepChangeSound() {
         context.dataStore.edit {

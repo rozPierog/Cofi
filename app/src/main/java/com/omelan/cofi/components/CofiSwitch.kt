@@ -10,9 +10,9 @@ import androidx.compose.ui.Modifier
 
 @Composable
 fun CofiSwitch(
-    modifier: Modifier = Modifier,
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,
+    modifier: Modifier = Modifier,
     enabled: Boolean = true,
 ) {
     androidx.compose.material3.Switch(

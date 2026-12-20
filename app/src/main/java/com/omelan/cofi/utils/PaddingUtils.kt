@@ -7,7 +7,12 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.omelan.cofi.ui.Spacing
 
-enum class FabType(val padding: Dp) { Big(Spacing.bigFab), Normal(Spacing.fab) }
+enum class FabType(
+    val padding: Dp,
+) {
+    Big(Spacing.bigFab),
+    Normal(Spacing.fab),
+}
 
 @Composable
 fun getDefaultPadding(
@@ -20,23 +25,28 @@ fun getDefaultPadding(
     additionalEndPadding: Dp = Spacing.big,
 ): PaddingValues {
     val layoutDirection = LocalLayoutDirection.current
-    val navigationBarPadding = if (!skipNavigationBarPadding) {
-        WindowInsets.navigationBars.asPaddingValues()
-    } else {
-        PaddingValues(0.dp)
-    }
+    val navigationBarPadding =
+        if (!skipNavigationBarPadding) {
+            WindowInsets.navigationBars.asPaddingValues()
+        } else {
+            PaddingValues(0.dp)
+        }
     val fabPadding = fabType?.padding ?: 0.dp
     return PaddingValues(
-        start = navigationBarPadding.calculateStartPadding(layoutDirection) +
-            paddingValues.calculateStartPadding(layoutDirection) +
-            additionalStartPadding,
-        top = navigationBarPadding.calculateTopPadding() +
-            paddingValues.calculateTopPadding() + additionalTopPadding,
-        bottom = navigationBarPadding.calculateBottomPadding() +
-            paddingValues.calculateBottomPadding() + fabPadding +
-            additionalBottomPadding,
-        end = navigationBarPadding.calculateEndPadding(layoutDirection) +
-            paddingValues.calculateEndPadding(layoutDirection) +
-            additionalEndPadding,
+        start =
+            navigationBarPadding.calculateStartPadding(layoutDirection) +
+                paddingValues.calculateStartPadding(layoutDirection) +
+                additionalStartPadding,
+        top =
+            navigationBarPadding.calculateTopPadding() +
+                paddingValues.calculateTopPadding() + additionalTopPadding,
+        bottom =
+            navigationBarPadding.calculateBottomPadding() +
+                paddingValues.calculateBottomPadding() + fabPadding +
+                additionalBottomPadding,
+        end =
+            navigationBarPadding.calculateEndPadding(layoutDirection) +
+                paddingValues.calculateEndPadding(layoutDirection) +
+                additionalEndPadding,
     )
 }

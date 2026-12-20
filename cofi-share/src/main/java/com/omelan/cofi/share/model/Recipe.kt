@@ -10,8 +10,10 @@ import com.omelan.cofi.share.R
 import org.json.JSONArray
 import org.json.JSONObject
 
-
-enum class RecipeIcon(@DrawableRes val icon: Int, @StringRes val nameResId: Int) {
+enum class RecipeIcon(
+    @DrawableRes val icon: Int,
+    @StringRes val nameResId: Int,
+) {
     Grinder(R.drawable.recipe_icon_coffee_grinder, R.string.name_grinder),
     Cup(R.drawable.recipe_icon_cup, R.string.name_cup),
     V60(R.drawable.recipe_icon_drip, R.string.name_drip),
@@ -40,7 +42,6 @@ open class RecipeIconTypeConverter {
 
 @Dao
 abstract class RecipeDao {
-
     @Query("SELECT * FROM recipe ORDER BY last_finished DESC")
     abstract fun getAll(): LiveData<List<Recipe>>
 
@@ -72,7 +73,9 @@ abstract class RecipeDao {
     }
 }
 
-class RecipeViewModel(application: Application) : AndroidViewModel(application) {
+class RecipeViewModel(
+    application: Application,
+) : AndroidViewModel(application) {
     private val db = AppDatabase.getInstance(application)
     private val dao = db.recipeDao()
 
@@ -81,12 +84,12 @@ class RecipeViewModel(application: Application) : AndroidViewModel(application) 
     fun getAllRecipes() = dao.getAll()
 }
 
-private const val jsonName = "name"
-private const val jsonId = "id"
-private const val jsonDescription = "description"
-private const val jsonRecipeIcon = "recipeIcon"
-private const val jsonLastFinished = "lastFinished"
-const val jsonSteps = "steps"
+private const val JSON_NAME = "name"
+private const val JSON_ID = "id"
+private const val JSON_DESCRIPTION = "description"
+private const val JSON_RECIPE_ICON = "recipeIcon"
+private const val JSON_LAST_FINISHED = "lastFinished"
+const val JSON_STEPS = "steps"
 
 @Entity
 data class Recipe(
@@ -97,37 +100,41 @@ data class Recipe(
     @ColumnInfo(name = "icon") val recipeIcon: RecipeIcon = RecipeIcon.Grinder,
 ) : SharedData {
     override fun serialize(): JSONObject = serialize(null, true)
-    fun serialize(steps: List<Step>?, withLastFinished: Boolean = false): JSONObject =
+
+    fun serialize(
+        steps: List<Step>?,
+        withLastFinished: Boolean = false,
+    ): JSONObject =
         JSONObject().run {
-            put(jsonId, id)
-            put(jsonName, name)
-            put(jsonDescription, description)
-            put(jsonRecipeIcon, recipeIcon.name)
-            put(jsonRecipeIcon, recipeIcon.name)
+            put(JSON_ID, id)
+            put(JSON_NAME, name)
+            put(JSON_DESCRIPTION, description)
+            put(JSON_RECIPE_ICON, recipeIcon.name)
+            put(JSON_RECIPE_ICON, recipeIcon.name)
             if (withLastFinished) {
-                put(jsonLastFinished, lastFinished)
+                put(JSON_LAST_FINISHED, lastFinished)
             }
-            put(jsonSteps, steps?.serialize())
+            put(JSON_STEPS, steps?.serialize())
         }
 }
 
-
-fun JSONObject.toRecipe(withId: Boolean = false) = if (withId) {
-    Recipe(
-        id = getInt(jsonId),
-        name = getString(jsonName),
-        description = getString(jsonDescription),
-        lastFinished = optLong(jsonLastFinished, 0L),
-        recipeIcon = RecipeIconTypeConverter().stringToRecipeIcon(getString(jsonRecipeIcon)),
-    )
-} else {
-    Recipe(
-        name = getString(jsonName),
-        description = getString(jsonDescription),
-        lastFinished = optLong(jsonLastFinished, 0L),
-        recipeIcon = RecipeIconTypeConverter().stringToRecipeIcon(getString(jsonRecipeIcon)),
-    )
-}
+fun JSONObject.toRecipe(withId: Boolean = false) =
+    if (withId) {
+        Recipe(
+            id = getInt(JSON_ID),
+            name = getString(JSON_NAME),
+            description = getString(JSON_DESCRIPTION),
+            lastFinished = optLong(JSON_LAST_FINISHED, 0L),
+            recipeIcon = RecipeIconTypeConverter().stringToRecipeIcon(getString(JSON_RECIPE_ICON)),
+        )
+    } else {
+        Recipe(
+            name = getString(JSON_NAME),
+            description = getString(JSON_DESCRIPTION),
+            lastFinished = optLong(JSON_LAST_FINISHED, 0L),
+            recipeIcon = RecipeIconTypeConverter().stringToRecipeIcon(getString(JSON_RECIPE_ICON)),
+        )
+    }
 
 fun JSONArray.toRecipes(withId: Boolean = false): List<Recipe> {
     var recipies = listOf<Recipe>()

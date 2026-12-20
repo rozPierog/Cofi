@@ -43,7 +43,7 @@ val LocalPiPState =
         error("AmbientPiPState value not available.")
     }
 
-const val appDeepLinkUrl = "https://rozpierog.github.io"
+const val APP_DEEP_LINK = "https://rozpierog.github.io"
 
 @ExperimentalMaterial3WindowSizeClassApi
 class MainActivity : AppCompatActivity() {
@@ -131,11 +131,11 @@ class MainActivity : AppCompatActivity() {
                             slideOut(AnimatedContentTransitionScope.SlideDirection.End)
                     },
                     predictivePopEnterTransition = { _ ->
-                        scaleIn(initialScale = 1.1f, animationSpec = tween(tweenDuration)) +
+                        scaleIn(initialScale = 1.1f, animationSpec = tween(TWEEN_DURATION)) +
                             slideIn(AnimatedContentTransitionScope.SlideDirection.Start)
                     },
                     predictivePopExitTransition = { _ ->
-                        scaleOut(targetScale = 0.9f, animationSpec = tween(tweenDuration)) +
+                        scaleOut(targetScale = 0.9f, animationSpec = tween(TWEEN_DURATION)) +
                             slideOut(AnimatedContentTransitionScope.SlideDirection.End)
                     },
                 ) {

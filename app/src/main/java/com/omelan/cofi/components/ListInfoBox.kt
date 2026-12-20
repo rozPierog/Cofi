@@ -16,11 +16,11 @@ import com.omelan.cofi.ui.Spacing
 
 @Composable
 fun RecipeListInfoBox(
-    modifier: Modifier = Modifier,
     onClick: () -> Unit,
     onDismiss: () -> Unit,
     title: @Composable () -> Unit,
     text: @Composable () -> Unit,
+    modifier: Modifier = Modifier,
     icon: (@Composable () -> Unit)? = null,
 ) {
     val dismissState = rememberSwipeToDismissBoxState()
@@ -34,7 +34,7 @@ fun RecipeListInfoBox(
         onDismiss = { onDismiss() },
     ) {
         ListItemBackground(
-            modifier.padding(bottom = Spacing.small),
+            modifier = Modifier.padding(bottom = Spacing.small),
             contentPadding = PaddingValues(start = Spacing.big, bottom = Spacing.big),
             shape = ItemShape.Only,
             onClick = onClick,
@@ -70,7 +70,7 @@ fun RecipeListInfoBox(
 
 @Preview
 @Composable
-fun RecipeListInfoBoxPreview() {
+private fun RecipeListInfoBoxPreview() {
     var isVisible by remember { mutableStateOf(true) }
     Column {
         if (isVisible) {

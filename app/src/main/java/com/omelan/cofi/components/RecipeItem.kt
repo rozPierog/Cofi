@@ -37,46 +37,48 @@ fun LazyGridItemScope.RecipeItem(
 
 @Preview
 @Composable
-fun PreviewRecipeItem() {
+private fun PreviewRecipeItem() {
     LazyVerticalGrid(columns = GridCells.Fixed(1)) {
         item {
             RecipeItem(
                 shape = ItemShape.Middle,
-                recipe = Recipe(
-                    id = 0,
-                    name = "Ultimate V60",
-                    description = "Recipe by Hoffman",
-                ),
-                allSteps = listOf(
-                    Step(
-                        name = stringResource(R.string.prepopulate_step_coffee),
-                        value = 30f,
-                        time = 5.toMillis(),
-                        type = StepType.ADD_COFFEE,
+                recipe =
+                    Recipe(
+                        id = 0,
+                        name = "Ultimate V60",
+                        description = "Recipe by Hoffman",
                     ),
-                    Step(
-                        name = stringResource(R.string.prepopulate_step_water),
-                        value = 60f,
-                        time = 5.toMillis(),
-                        type = StepType.WATER,
+                allSteps =
+                    listOf(
+                        Step(
+                            name = stringResource(R.string.prepopulate_step_coffee),
+                            value = 30f,
+                            time = 5.toMillis(),
+                            type = StepType.ADD_COFFEE,
+                        ),
+                        Step(
+                            name = stringResource(R.string.prepopulate_step_water),
+                            value = 60f,
+                            time = 5.toMillis(),
+                            type = StepType.WATER,
+                        ),
+                        Step(
+                            name = stringResource(R.string.prepopulate_step_swirl),
+                            time = 5.toMillis(),
+                            type = StepType.OTHER,
+                        ),
+                        Step(
+                            name = stringResource(R.string.prepopulate_step_wait),
+                            time = 35.toMillis(),
+                            type = StepType.WAIT,
+                        ),
+                        Step(
+                            name = stringResource(R.string.prepopulate_step_water),
+                            time = 30.toMillis(),
+                            type = StepType.WATER,
+                            value = 240f,
+                        ),
                     ),
-                    Step(
-                        name = stringResource(R.string.prepopulate_step_swirl),
-                        time = 5.toMillis(),
-                        type = StepType.OTHER,
-                    ),
-                    Step(
-                        name = stringResource(R.string.prepopulate_step_wait),
-                        time = 35.toMillis(),
-                        type = StepType.WAIT,
-                    ),
-                    Step(
-                        name = stringResource(R.string.prepopulate_step_water),
-                        time = 30.toMillis(),
-                        type = StepType.WATER,
-                        value = 240f,
-                    ),
-                ),
                 onPress = {},
             )
         }

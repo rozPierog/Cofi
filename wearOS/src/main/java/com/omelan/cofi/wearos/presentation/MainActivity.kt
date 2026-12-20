@@ -28,11 +28,13 @@ import com.omelan.cofi.wearos.presentation.utils.screenName
 
 class MainActivity : FragmentActivity() {
     private val keyEventHandlers = mutableListOf<KeyEventHandler>()
-    override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
-        return keyEventHandlers.reversed().any { it(keyCode, event) } ||
-                super.onKeyDown(keyCode, event)
-    }
 
+    override fun onKeyDown(
+        keyCode: Int,
+        event: KeyEvent,
+    ): Boolean =
+        keyEventHandlers.reversed().any { it(keyCode, event) } ||
+            super.onKeyDown(keyCode, event)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -46,38 +48,39 @@ class MainActivity : FragmentActivity() {
             CompositionLocalProvider(LocalKeyEventHandlers provides keyEventHandlers) {
                 CofiTheme {
                     AppScaffold(
-                        modifier = Modifier.background(Color.Black)
+                        modifier = Modifier.background(Color.Black),
                     ) {
-                            SwipeDismissableNavHost(
-                                navController = navController,
-                                state = swipeDismissableNavHostState,
-                                startDestination = Screen.List.screenName(),
+                        SwipeDismissableNavHost(
+                            navController = navController,
+                            state = swipeDismissableNavHostState,
+                            startDestination = Screen.List.screenName(),
+                        ) {
+                            recipeList(navController)
+                            recipeDetails(edgeSwipeToDismissBoxState, window)
+                            navigation(
+                                Screen.SettingsApp.screenName(),
+                                route = Screen.Settings.screenName(),
                             ) {
-                                recipeList(navController)
-                                recipeDetails(edgeSwipeToDismissBoxState, window)
-                                navigation(
-                                    Screen.SettingsApp.screenName(),
-                                    route = Screen.Settings.screenName(),
-                                ) {
-                                    composable(Screen.SettingsApp.screenName()) {
-                                        Settings(
-                                            navigateToLicenses = {
-                                                navController.navigate(Screen.Licenses.screenName())
-                                            },
-                                        )
-                                    }
-                                    composable(Screen.Licenses.screenName()) {
-                                        LicensesList()
-                                    }
+                                composable(Screen.SettingsApp.screenName()) {
+                                    Settings(
+                                        navigateToLicenses = {
+                                            navController.navigate(Screen.Licenses.screenName())
+                                        },
+                                    )
+                                }
+                                composable(Screen.Licenses.screenName()) {
+                                    LicensesList()
                                 }
                             }
                         }
+                    }
                 }
             }
         }
     }
 }
 
-val LocalKeyEventHandlers = compositionLocalOf<MutableList<KeyEventHandler>?> {
-    null
-}
+val LocalKeyEventHandlers =
+    compositionLocalOf<MutableList<KeyEventHandler>?> {
+        null
+    }

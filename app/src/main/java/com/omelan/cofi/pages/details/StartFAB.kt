@@ -27,7 +27,10 @@ import androidx.compose.ui.unit.dp
 import com.omelan.cofi.R
 
 @Composable
-fun StartFAB(isTimerRunning: Boolean, onClick: () -> Unit) {
+fun StartFAB(
+    isTimerRunning: Boolean,
+    onClick: () -> Unit,
+) {
     val icon = AnimatedImageVector.animatedVectorResource(R.drawable.play_anim)
     val background by animateColorAsState(
         if (isTimerRunning) {
@@ -46,16 +49,17 @@ fun StartFAB(isTimerRunning: Boolean, onClick: () -> Unit) {
         shape = RoundedCornerShape(animatedFabRadii.dp),
         onClick = onClick,
         containerColor = background,
-        modifier = Modifier
-            .navigationBarsPadding()
-            .semantics {
-                this.toggleableState = if (isTimerRunning) {
-                    ToggleableState.On
-                } else {
-                    ToggleableState.Off
-                }
-            }
-            .testTag("recipe_start"),
+        modifier =
+            Modifier
+                .navigationBarsPadding()
+                .semantics {
+                    this.toggleableState =
+                        if (isTimerRunning) {
+                            ToggleableState.On
+                        } else {
+                            ToggleableState.Off
+                        }
+                }.testTag("recipe_start"),
     ) {
         Icon(
             painter = rememberAnimatedVectorPainter(icon, isTimerRunning),

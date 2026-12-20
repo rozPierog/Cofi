@@ -35,7 +35,6 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 object WearUtils {
-
     private lateinit var recipesLiveData: LiveData<List<Recipe>>
     private lateinit var stepsLiveData: LiveData<List<Step>>
 
@@ -45,11 +44,12 @@ object WearUtils {
         activity: AppCompatActivity,
     ) {
         CoroutineScope(Dispatchers.IO + Job()).launch {
-            val nodes = try {
-                Wearable.getNodeClient(activity).connectedNodes.await()
-            } catch (e: Exception) {
-                return@launch
-            }
+            val nodes =
+                try {
+                    Wearable.getNodeClient(activity).connectedNodes.await()
+                } catch (e: Exception) {
+                    return@launch
+                }
             nodes.forEach { node ->
                 val channel = openChannel(node.id, "cofi/$channelName").await()
                 val outputStreamTask = Wearable.getChannelClient(activity).getOutputStream(channel)
@@ -70,11 +70,12 @@ object WearUtils {
         activity: AppCompatActivity,
     ) {
         CoroutineScope(Dispatchers.IO + Job()).launch {
-            val nodes = try {
-                Wearable.getNodeClient(activity).connectedNodes.await()
-            } catch (e: Exception) {
-                return@launch
-            }
+            val nodes =
+                try {
+                    Wearable.getNodeClient(activity).connectedNodes.await()
+                } catch (e: Exception) {
+                    return@launch
+                }
             nodes.forEach { node ->
                 val channel = openChannel(node.id, "cofi/settings").await()
                 val outputStreamTask = Wearable.getChannelClient(activity).getOutputStream(channel)
@@ -139,37 +140,42 @@ object WearUtils {
 
     @Composable
     fun ObserveIfWearAppInstalled(onChange: (nodesWithoutApp: List<String>) -> Unit) {
+        val currentOnChange by rememberUpdatedState(onChange)
         val mainActivity = LocalContext.current.getActivity() ?: return
         val nodeClient = Wearable.getNodeClient(mainActivity)
         val coroutineScope = rememberCoroutineScope()
         DisposableEffect(LocalLifecycleOwner.current) {
             val capabilityClient = Wearable.getCapabilityClient(mainActivity)
-            val listener = CapabilityClient.OnCapabilityChangedListener { capabilityInfo ->
-                coroutineScope.launch {
-                    val connectedNodes = try {
-                        nodeClient.connectedNodes.await()
-                    } catch (e: Exception) {
-                        return@launch
+            val listener =
+                CapabilityClient.OnCapabilityChangedListener { capabilityInfo ->
+                    coroutineScope.launch {
+                        val connectedNodes =
+                            try {
+                                nodeClient.connectedNodes.await()
+                            } catch (e: Exception) {
+                                return@launch
+                            }
+                        currentOnChange((connectedNodes - capabilityInfo.nodes).map { it.id })
                     }
-                    onChange((connectedNodes - capabilityInfo.nodes).map { it.id })
                 }
-            }
             capabilityClient.addListener(listener, verify_cofi_wear_app)
             onDispose {
                 capabilityClient.removeListener(listener, verify_cofi_wear_app)
             }
         }
         LaunchedEffect(Unit) {
-            val connectedNodes = try {
-                nodeClient.connectedNodes.await()
-            } catch (e: Exception) {
-                return@LaunchedEffect
-            }
+            val connectedNodes =
+                try {
+                    nodeClient.connectedNodes.await()
+                } catch (e: Exception) {
+                    return@LaunchedEffect
+                }
             val capabilityClient = Wearable.getCapabilityClient(mainActivity)
             val capabilityInfo =
-                capabilityClient.getCapability(verify_cofi_wear_app, CapabilityClient.FILTER_ALL)
+                capabilityClient
+                    .getCapability(verify_cofi_wear_app, CapabilityClient.FILTER_ALL)
                     .await()
-            onChange((connectedNodes - capabilityInfo.nodes).map { it.id })
+            currentOnChange((connectedNodes - capabilityInfo.nodes).map { it.id })
         }
     }
 
@@ -181,16 +187,19 @@ object WearUtils {
         activity: Activity,
         nodesIdWithoutApp: List<String>,
     ) {
-        val intent = Intent(Intent.ACTION_VIEW).addCategory(Intent.CATEGORY_BROWSABLE)
-            .setData(Uri.parse(COFI_PLAY_STORE_LINK))
+        val intent =
+            Intent(Intent.ACTION_VIEW)
+                .addCategory(Intent.CATEGORY_BROWSABLE)
+                .setData(Uri.parse(COFI_PLAY_STORE_LINK))
         val remoteActivityHelper = RemoteActivityHelper(activity)
         nodesIdWithoutApp.forEach { id ->
             lifecycleOwner.lifecycleScope.launch {
                 try {
-                    remoteActivityHelper.startRemoteActivity(
-                        targetIntent = intent,
-                        targetNodeId = id,
-                    ).await()
+                    remoteActivityHelper
+                        .startRemoteActivity(
+                            targetIntent = intent,
+                            targetNodeId = id,
+                        ).await()
                 } catch (cancellationException: CancellationException) {
                     // Request was cancelled normally
                 }

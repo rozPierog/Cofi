@@ -35,32 +35,42 @@ class CofiWearableListenerService : WearableListenerService() {
     ) {
         CoroutineScope(Dispatchers.IO + Job()).launch {
             channelClient.getInputStream(channel).await().use {
-                val jsonArray = try {
-                    val jsonString = String(it.readBytes(), StandardCharsets.UTF_8)
-                    JSONArray(jsonString)
-                } catch (e: JSONException) {
-                    // Ignore the issue, it will retry again later anyway
-                    return@use
-                }
+                val jsonArray =
+                    try {
+                        val jsonString = String(it.readBytes(), StandardCharsets.UTF_8)
+                        JSONArray(jsonString)
+                    } catch (e: JSONException) {
+                        // Ignore the issue, it will retry again later anyway
+                        return@use
+                    }
                 when (channel.path) {
-                    "cofi/recipes", "cofi/steps" -> saveDBDataFromChannel(jsonArray, channel.path)
+                    "cofi/recipes", "cofi/steps" -> {
+                        saveDBDataFromChannel(jsonArray, channel.path)
+                    }
+
                     "cofi/settings" -> {
                         if (
                             DataStore(this@CofiWearableListenerService)
-                                .getSyncSettingsFromPhoneSetting().first()
+                                .getSyncSettingsFromPhoneSetting()
+                                .first()
                         ) {
                             saveSettingsFromChannel(jsonArray)
                         }
                     }
 
-                    else -> throw Exception("UNEXPECTED PATH ${channel.path}")
+                    else -> {
+                        throw Exception("UNEXPECTED PATH ${channel.path}")
+                    }
                 }
             }
             channelClient.close(channel)
         }
     }
 
-    private suspend fun saveDBDataFromChannel(jsonArray: JSONArray, channelPath: String) {
+    private suspend fun saveDBDataFromChannel(
+        jsonArray: JSONArray,
+        channelPath: String,
+    ) {
         val db = AppDatabase.getInstance(this, false)
         when (channelPath) {
             "cofi/steps" -> db.stepDao().deleteAndCreate(jsonArray.toSteps(true))
@@ -74,18 +84,21 @@ class CofiWearableListenerService : WearableListenerService() {
             val jsonSetting = jsonArray.get(i) as JSONObject
             jsonSetting.keys().forEach { key ->
                 when (key) {
-                    COMBINE_WEIGHT.name -> dataStore.selectCombineMethod(
-                        stringToCombineWeight(jsonSetting.get(key) as String),
-                    )
+                    COMBINE_WEIGHT.name -> {
+                        dataStore.selectCombineMethod(
+                            stringToCombineWeight(jsonSetting.get(key) as String),
+                        )
+                    }
 
-                    STEP_VIBRATION_ENABLED.name ->
+                    STEP_VIBRATION_ENABLED.name -> {
                         dataStore.setStepChangeVibration(jsonSetting.get(key) as Boolean)
+                    }
 
-                    STEP_SOUND_ENABLED.name ->
+                    STEP_SOUND_ENABLED.name -> {
                         dataStore.setStepChangeSound(jsonSetting.get(key) as Boolean)
+                    }
                 }
             }
         }
-
     }
 }

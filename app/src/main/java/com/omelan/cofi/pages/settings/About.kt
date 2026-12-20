@@ -26,7 +26,10 @@ import com.omelan.cofi.utils.getDefaultPadding
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun AppSettingsAbout(goBack: () -> Unit, openLicenses: () -> Unit) {
+fun AppSettingsAbout(
+    goBack: () -> Unit,
+    openLicenses: () -> Unit,
+) {
     val uriHandler = LocalUriHandler.current
     val appBarBehavior = createAppBarBehavior()
     var showSupportCofi by remember {
@@ -55,14 +58,16 @@ fun AppSettingsAbout(goBack: () -> Unit, openLicenses: () -> Unit) {
         },
     ) {
         LazyColumn(
-            modifier = Modifier
-                .nestedScroll(appBarBehavior.nestedScrollConnection)
-                .fillMaxSize(),
-            contentPadding = getDefaultPadding(
-                paddingValues = it,
-                additionalStartPadding = 0.dp,
-                additionalEndPadding = 0.dp,
-            ),
+            modifier =
+                Modifier
+                    .nestedScroll(appBarBehavior.nestedScrollConnection)
+                    .fillMaxSize(),
+            contentPadding =
+                getDefaultPadding(
+                    paddingValues = it,
+                    additionalStartPadding = 0.dp,
+                    additionalEndPadding = 0.dp,
+                ),
         ) {
             item {
                 ListItem(
@@ -75,11 +80,12 @@ fun AppSettingsAbout(goBack: () -> Unit, openLicenses: () -> Unit) {
                             contentDescription = null,
                         )
                     },
-                    modifier = Modifier.settingsItemModifier(
-                        onClick = {
-                            uriHandler.openUri("https://github.com/rozPierog/Cofi/")
-                        },
-                    ),
+                    modifier =
+                        Modifier.settingsItemModifier(
+                            onClick = {
+                                uriHandler.openUri("https://github.com/rozPierog/Cofi/")
+                            },
+                        ),
                 )
             }
             item {
@@ -113,13 +119,14 @@ fun AppSettingsAbout(goBack: () -> Unit, openLicenses: () -> Unit) {
                     leadingContent = {
                         Icon(painterResource(id = R.drawable.ic_coffee), contentDescription = null)
                     },
-                    modifier = Modifier.settingsItemModifier(
-                        onClick = {
-                            uriHandler.openUri(
-                                "https://www.youtube.com/channel/UCMb0O2CdPBNi-QqPk5T3gsQ",
-                            )
-                        },
-                    ),
+                    modifier =
+                        Modifier.settingsItemModifier(
+                            onClick = {
+                                uriHandler.openUri(
+                                    "https://www.youtube.com/channel/UCMb0O2CdPBNi-QqPk5T3gsQ",
+                                )
+                            },
+                        ),
                 )
             }
             item {
@@ -145,13 +152,14 @@ fun AppSettingsAbout(goBack: () -> Unit, openLicenses: () -> Unit) {
                             contentDescription = null,
                         )
                     },
-                    modifier = Modifier.settingsItemModifier(
-                        onClick = {
-                            uriHandler.openUri(
-                                "https://dribbble.com/hubert-tereszkiewicz",
-                            )
-                        },
-                    ),
+                    modifier =
+                        Modifier.settingsItemModifier(
+                            onClick = {
+                                uriHandler.openUri(
+                                    "https://dribbble.com/hubert-tereszkiewicz",
+                                )
+                            },
+                        ),
                 )
             }
             item {
@@ -169,9 +177,10 @@ fun AppSettingsAbout(goBack: () -> Unit, openLicenses: () -> Unit) {
                             contentDescription = null,
                         )
                     },
-                    modifier = Modifier.settingsItemModifier(
-                        onClick = { showSupportCofi = true },
-                    ),
+                    modifier =
+                        Modifier.settingsItemModifier(
+                            onClick = { showSupportCofi = true },
+                        ),
                 )
             }
             item {
@@ -189,11 +198,12 @@ fun AppSettingsAbout(goBack: () -> Unit, openLicenses: () -> Unit) {
                             contentDescription = null,
                         )
                     },
-                    modifier = Modifier.settingsItemModifier(
-                        onClick = {
-                            uriHandler.openUri("https://hosted.weblate.org/engage/cofi/")
-                        },
-                    ),
+                    modifier =
+                        Modifier.settingsItemModifier(
+                            onClick = {
+                                uriHandler.openUri("https://hosted.weblate.org/engage/cofi/")
+                            },
+                        ),
                 )
             }
             item {
@@ -214,13 +224,14 @@ fun AppSettingsAbout(goBack: () -> Unit, openLicenses: () -> Unit) {
                         )
                     },
                     leadingContent = { Icon(Icons.Rounded.Build, contentDescription = null) },
-                    modifier = Modifier.settingsItemModifier(
-                        onClick = {
-                            uriHandler.openUri(
-                                "https://github.com/rozPierog/Cofi/blob/main/docs/Changelog.md",
-                            )
-                        },
-                    ),
+                    modifier =
+                        Modifier.settingsItemModifier(
+                            onClick = {
+                                uriHandler.openUri(
+                                    "https://github.com/rozPierog/Cofi/blob/main/docs/Changelog.md",
+                                )
+                            },
+                        ),
                 )
             }
         }
@@ -233,6 +244,6 @@ fun AppSettingsAbout(goBack: () -> Unit, openLicenses: () -> Unit) {
 @ExperimentalMaterial3Api
 @Preview
 @Composable
-fun AboutAppSettingsPreview() {
+private fun AboutAppSettingsPreview() {
     AppSettingsAbout(goBack = {}, openLicenses = {})
 }

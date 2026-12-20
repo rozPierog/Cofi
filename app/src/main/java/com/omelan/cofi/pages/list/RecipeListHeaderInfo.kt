@@ -94,7 +94,10 @@ fun createRecipeListHeaderInfo(animateToTop: suspend () -> Unit): (LazyGridScope
 }
 
 @Composable
-fun LazyGridItemScope.WatchOsNotice(wearNodesWithoutApp: List<String>, onDismiss: () -> Unit) {
+fun LazyGridItemScope.WatchOsNotice(
+    wearNodesWithoutApp: List<String>,
+    onDismiss: () -> Unit,
+) {
     val activity = LocalActivity.current
     val lifecycleOwner = LocalLifecycleOwner.current
     if (activity == null) {
