@@ -41,6 +41,6 @@ jobs:
         with:
           api-level: ${{ matrix.api-level }}
           # target: ${{ matrix.target }}
-          arch: aarch64
+          arch: arm64-v8a
 #           emulator-build: 7075546
           script: './gradlew connectedFullDebugAndroidTest'
