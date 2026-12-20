@@ -4,10 +4,7 @@ import android.app.Activity
 import android.content.Intent
 import android.net.Uri
 import androidx.appcompat.app.AppCompatActivity
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.*
 import androidx.compose.ui.platform.LocalContext
 import androidx.concurrent.futures.await
 import androidx.lifecycle.LifecycleOwner
@@ -26,8 +23,8 @@ import com.omelan.cofi.share.model.AppDatabase
 import com.omelan.cofi.share.model.Recipe
 import com.omelan.cofi.share.model.SharedData
 import com.omelan.cofi.share.model.Step
+import com.omelan.cofi.share.utils.VERIFY_COFI_WEAR_APP
 import com.omelan.cofi.share.utils.getActivity
-import com.omelan.cofi.share.utils.verify_cofi_wear_app
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.tasks.await
@@ -158,9 +155,9 @@ object WearUtils {
                         currentOnChange((connectedNodes - capabilityInfo.nodes).map { it.id })
                     }
                 }
-            capabilityClient.addListener(listener, verify_cofi_wear_app)
+            capabilityClient.addListener(listener, VERIFY_COFI_WEAR_APP)
             onDispose {
-                capabilityClient.removeListener(listener, verify_cofi_wear_app)
+                capabilityClient.removeListener(listener, VERIFY_COFI_WEAR_APP)
             }
         }
         LaunchedEffect(Unit) {
@@ -173,7 +170,7 @@ object WearUtils {
             val capabilityClient = Wearable.getCapabilityClient(mainActivity)
             val capabilityInfo =
                 capabilityClient
-                    .getCapability(verify_cofi_wear_app, CapabilityClient.FILTER_ALL)
+                    .getCapability(VERIFY_COFI_WEAR_APP, CapabilityClient.FILTER_ALL)
                     .await()
             currentOnChange((connectedNodes - capabilityInfo.nodes).map { it.id })
         }
