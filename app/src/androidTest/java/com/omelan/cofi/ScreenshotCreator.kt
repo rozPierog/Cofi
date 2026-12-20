@@ -37,7 +37,6 @@ class ScreenshotCreator {
     private lateinit var context: Context
 
     @SuppressLint("ComposableNaming")
-    @Suppress("ktlint:compose:naming-check")
     @Composable
     private fun setNavigationBarColor(darkMode: Boolean) {
         rememberSystemUiController().setNavigationBarColor(

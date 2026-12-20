@@ -38,7 +38,6 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 
-@Suppress("ktlint:compose:compositionlocal-allowlist")
 val LocalPiPState =
     staticCompositionLocalOf<Boolean> {
         error("AmbientPiPState value not available.")
