@@ -40,4 +40,4 @@ jobs:
         path: ./wearOS/build/outputs/apk/debug/wearOS-debug.apk
     - name: KTLint
       if: always()
-      run: ./gradlew ktlintCheck
+      run: ./gradlew lintKotlin
