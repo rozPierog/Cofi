@@ -7,10 +7,14 @@ sealed interface Screen {
     data object List : Screen
 
     @Serializable
-    data class Details(val id: Int) : Screen
+    data class Details(
+        val id: Int,
+    ) : Screen
 
     @Serializable
-    data class Edit(val id: Int) : Screen
+    data class Edit(
+        val id: Int,
+    ) : Screen
 
     @Serializable
     data object Add : Screen

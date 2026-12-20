@@ -28,7 +28,6 @@ import com.omelan.cofi.wearos.presentation.model.SYNC_SETTINGS_FROM_PHONE_DEFAUL
 import com.omelan.cofi.wearos.presentation.utils.WearUtils
 import kotlinx.coroutines.launch
 
-
 @Composable
 fun Settings(navigateToLicenses: () -> Unit) {
     val activity = LocalActivity.current as ComponentActivity
@@ -37,13 +36,17 @@ fun Settings(navigateToLicenses: () -> Unit) {
     val focusRequester = remember { FocusRequester() }
 
     val coroutineScope = rememberCoroutineScope()
-    val getSettingsFromPhone by dataStore.getSyncSettingsFromPhoneSetting()
+    val getSettingsFromPhone by dataStore
+        .getSyncSettingsFromPhoneSetting()
         .collectAsState(initial = SYNC_SETTINGS_FROM_PHONE_DEFAULT_VALUE)
-    val stepChangeSound by dataStore.getStepChangeSoundSetting()
+    val stepChangeSound by dataStore
+        .getStepChangeSoundSetting()
         .collectAsState(initial = STEP_SOUND_DEFAULT_VALUE)
-    val stepChangeVibration by dataStore.getStepChangeVibrationSetting()
+    val stepChangeVibration by dataStore
+        .getStepChangeVibrationSetting()
         .collectAsState(initial = STEP_VIBRATION_DEFAULT_VALUE)
-    val weightSettings by dataStore.getWeightSetting()
+    val weightSettings by dataStore
+        .getWeightSetting()
         .collectAsState(initial = COMBINE_WEIGHT_DEFAULT_VALUE)
 //    val backgroundTimer by dataStore.getBackgroundTimerSetting()
 //        .collectAsState(initial = false)
@@ -51,9 +54,10 @@ fun Settings(navigateToLicenses: () -> Unit) {
         mutableStateOf(false)
     }
     val context = LocalContext.current
-    val versionName = remember {
-        context.packageManager.getPackageInfo(context.packageName, 0).versionName
-    }
+    val versionName =
+        remember {
+            context.packageManager.getPackageInfo(context.packageName, 0).versionName
+        }
     ScreenScaffold(
         scrollState = lazyListState,
         scrollIndicator = {
@@ -62,11 +66,12 @@ fun Settings(navigateToLicenses: () -> Unit) {
     ) {
         ScalingLazyColumn(
             state = lazyListState,
-            modifier = Modifier
-                .rotaryScrollable(
-                    behavior = RotaryScrollableDefaults.behavior(lazyListState),
-                    focusRequester = focusRequester,
-                ),
+            modifier =
+                Modifier
+                    .rotaryScrollable(
+                        behavior = RotaryScrollableDefaults.behavior(lazyListState),
+                        focusRequester = focusRequester,
+                    ),
         ) {
             item {
                 Text(
@@ -147,7 +152,6 @@ fun Settings(navigateToLicenses: () -> Unit) {
                             text = stringResource(id = R.string.settings_step_vibrate_item),
                             overflow = TextOverflow.Ellipsis,
                         )
-
                     },
                 )
             }
@@ -218,6 +222,5 @@ fun Settings(navigateToLicenses: () -> Unit) {
 
 @Preview
 @Composable
-fun SettingsPreview() {
-
+private fun SettingsPreview() {
 }

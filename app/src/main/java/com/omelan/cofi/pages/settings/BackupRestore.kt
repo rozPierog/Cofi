@@ -192,7 +192,7 @@ fun RestoreListItem(afterRestore: (numberOfRestored: Int) -> Unit) {
                         val jsonObject = jsonArray.getJSONObject(i)
                         val recipe = jsonObject.toRecipe()
                         val recipeId = db.recipeDao().insertRecipe(recipe)
-                        val steps = jsonObject.getJSONArray(jsonSteps).toSteps(recipeId = recipeId)
+                        val steps = jsonObject.getJSONArray(JSON_STEPS).toSteps(recipeId = recipeId)
                         db.stepDao().insertAll(steps)
                     }
                     afterRestore(jsonArray.length())

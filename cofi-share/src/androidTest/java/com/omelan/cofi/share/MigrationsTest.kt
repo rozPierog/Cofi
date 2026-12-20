@@ -1,7 +1,7 @@
 package com.omelan.cofi.share
 
 import androidx.room.Room
-import androidx.room.testing.MigrationTestHelper
+import androidx.room3.testing.MigrationTestHelper
 import androidx.sqlite.db.framework.FrameworkSQLiteOpenHelperFactory
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -17,11 +17,12 @@ class MigrationsTest {
     private val testDBName = "migration-test"
 
     @get:Rule
-    val helper: MigrationTestHelper = MigrationTestHelper(
-        InstrumentationRegistry.getInstrumentation(),
-        AppDatabase::class.java.canonicalName,
-        FrameworkSQLiteOpenHelperFactory(),
-    )
+    val helper: MigrationTestHelper =
+        MigrationTestHelper(
+            InstrumentationRegistry.getInstrumentation(),
+            AppDatabase::class.java.canonicalName,
+            FrameworkSQLiteOpenHelperFactory(),
+        )
 
     @Test
     @Throws(IOException::class)
@@ -29,13 +30,16 @@ class MigrationsTest {
         helper.createDatabase(testDBName, 1).apply {
             close()
         }
-        Room.databaseBuilder(
-            InstrumentationRegistry.getInstrumentation().targetContext,
-            AppDatabase::class.java,
-            testDBName,
-        ).addMigrations(*ALL_MIGRATIONS).build().apply {
-            openHelper.writableDatabase
-            close()
-        }
+        Room
+            .databaseBuilder(
+                InstrumentationRegistry.getInstrumentation().targetContext,
+                AppDatabase::class.java,
+                testDBName,
+            ).addMigrations(*ALL_MIGRATIONS)
+            .build()
+            .apply {
+                openHelper.writableDatabase
+                close()
+            }
     }
 }

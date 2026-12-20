@@ -34,15 +34,20 @@ import com.omelan.cofi.wearos.presentation.utils.WearUtils.openLinkOnPhone
 @Composable
 fun LicensesList() {
     val context = LocalContext.current
-    val dependencyList = context.assets.open("open_source_licenses.json").bufferedReader().use {
-        it.readText()
-    }.parseJsonToDependencyList()
+    val dependencyList =
+        context.assets
+            .open("open_source_licenses.json")
+            .bufferedReader()
+            .use {
+                it.readText()
+            }.parseJsonToDependencyList()
     var showConfirmation by remember { mutableStateOf(false) }
 
     val scalingLazyListState = rememberScalingLazyListState(0, 0)
-    val focusRequester = remember {
-        FocusRequester()
-    }
+    val focusRequester =
+        remember {
+            FocusRequester()
+        }
 
     ScreenScaffold(
         scrollState = scalingLazyListState,
@@ -51,11 +56,12 @@ fun LicensesList() {
         },
     ) {
         ScalingLazyColumn(
-            modifier = Modifier
-                .rotaryScrollable(
-                    behavior = RotaryScrollableDefaults.behavior(scalingLazyListState),
-                    focusRequester = focusRequester,
-                ),
+            modifier =
+                Modifier
+                    .rotaryScrollable(
+                        behavior = RotaryScrollableDefaults.behavior(scalingLazyListState),
+                        focusRequester = focusRequester,
+                    ),
             state = scalingLazyListState,
             autoCentering = AutoCenteringParams(0, 0),
         ) {
@@ -71,7 +77,10 @@ fun LicensesList() {
 }
 
 @Composable
-fun DependencyItem(dependency: Dependency, afterOpen: () -> Unit = {}) {
+fun DependencyItem(
+    dependency: Dependency,
+    afterOpen: () -> Unit = {},
+) {
     val activity = LocalActivity.current as ComponentActivity
 
     Card(
@@ -93,38 +102,38 @@ fun DependencyItem(dependency: Dependency, afterOpen: () -> Unit = {}) {
             }
         }
     }
-
 }
-
 
 @Preview
 @Composable
-fun DependencyItemPreview() {
+private fun DependencyItemPreview() {
     DependencyItem(
-        dependency = Dependency(
-            project = "Nice package",
-            description = "Contains Guava\\u0027s " +
-                    "com.google.common.util.concurrent.ListenableFuture" +
-                    " class,\\n    without any of its other classes -- but is also available in " +
-                    "a second\\n    \\\"version\\\" that omits the class to avoid conflicts with " +
-                    "the copy in Guava\\n    itself. The idea is:\\n\\n    - If users want only " +
-                    "ListenableFuture, they depend on listenablefuture-1.0.\\n\\n    " +
-                    "- If users want all of Guava, they depend on guava, which, as of Guava\\n   " +
-                    " 27.0, depends on\\n   " +
-                    " listenablefuture-9999.0-empty-to-avoid-conflict-with-guava. " +
-                    "The 9999.0-...\\n    version number is enough for some build systems" +
-                    " (notably, Gradle) to select\\n    that empty artifact over the " +
-                    "\\\"real\\\" listenablefuture-1.0 -- avoiding a\\n    " +
-                    "conflict with the copy of ListenableFuture in guava itself. If users are\\n " +
-                    "   using an older version of Guava or a build system other than Gradle," +
-                    " they\\n    may see class conflicts. If so, they can solve them by manually" +
-                    " excluding\\n    the listenablefuture artifact or manually forcing their " +
-                    "build systems to\\n    use 9999.0-....\",\n",
-            version = "3.2.1",
-            developers = listOf("Leon Omelan"),
-            url = "jsonObject.getString( url )",
-            year = "null",
-            licenses = listOf(License(license = "WTFPL", license_url = "http://www.wtfpl.net/")),
-        ),
+        dependency =
+            Dependency(
+                project = "Nice package",
+                description =
+                    "Contains Guava\\u0027s " +
+                        "com.google.common.util.concurrent.ListenableFuture" +
+                        " class,\\n    without any of its other classes -- but is also available in " +
+                        "a second\\n    \\\"version\\\" that omits the class to avoid conflicts with " +
+                        "the copy in Guava\\n    itself. The idea is:\\n\\n    - If users want only " +
+                        "ListenableFuture, they depend on listenablefuture-1.0.\\n\\n    " +
+                        "- If users want all of Guava, they depend on guava, which, as of Guava\\n   " +
+                        " 27.0, depends on\\n   " +
+                        " listenablefuture-9999.0-empty-to-avoid-conflict-with-guava. " +
+                        "The 9999.0-...\\n    version number is enough for some build systems" +
+                        " (notably, Gradle) to select\\n    that empty artifact over the " +
+                        "\\\"real\\\" listenablefuture-1.0 -- avoiding a\\n    " +
+                        "conflict with the copy of ListenableFuture in guava itself. If users are\\n " +
+                        "   using an older version of Guava or a build system other than Gradle," +
+                        " they\\n    may see class conflicts. If so, they can solve them by manually" +
+                        " excluding\\n    the listenablefuture artifact or manually forcing their " +
+                        "build systems to\\n    use 9999.0-....\",\n",
+                version = "3.2.1",
+                developers = listOf("Leon Omelan"),
+                url = "jsonObject.getString( url )",
+                year = "null",
+                licenses = listOf(License(license = "WTFPL", license_url = "http://www.wtfpl.net/")),
+            ),
     )
 }

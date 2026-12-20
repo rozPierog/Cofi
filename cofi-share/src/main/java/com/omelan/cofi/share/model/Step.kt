@@ -48,10 +48,13 @@ abstract class StepDao {
     }
 }
 
-class StepsViewModel(application: Application) : AndroidViewModel(application) {
+class StepsViewModel(
+    application: Application,
+) : AndroidViewModel(application) {
     private val db = AppDatabase.getInstance(application)
 
     fun getAllStepsForRecipe(recipeId: Int) = db.stepDao().getStepsForRecipe(recipeId)
+
     fun getAllSteps() = db.stepDao().getAll()
 }
 
@@ -92,29 +95,26 @@ enum class StepType(
 
 open class StepTypeConverter {
     @TypeConverter
-    open fun stepTypeToString(type: StepType): String {
-        return type.name
-    }
+    open fun stepTypeToString(type: StepType): String = type.name
 
     @TypeConverter
-    open fun stringToStepType(type: String): StepType {
-        return when (type) {
+    open fun stringToStepType(type: String): StepType =
+        when (type) {
             StepType.ADD_COFFEE.name -> StepType.ADD_COFFEE
             StepType.WATER.name -> StepType.WATER
             StepType.WAIT.name -> StepType.WAIT
             StepType.OTHER.name -> StepType.OTHER
             else -> StepType.OTHER
         }
-    }
 }
 
-private const val jsonName = "name"
-private const val jsonTime = "time"
-private const val jsonType = "type"
-private const val jsonOrderInRecipe = "orderInRecipe"
-private const val jsonValue = "value"
-private const val jsonId = "id"
-private const val jsonRecipeId = "recipeId"
+private const val JSON_STEP_NAME = "name"
+private const val JSON_TIME = "time"
+private const val JSON_TYPE = "type"
+private const val JSON_ORDER_IN_RECIPE = "orderInRecipe"
+private const val JSON_VALUE = "value"
+private const val JSON_STEP_ID = "id"
+private const val JSON_RECIPE_ID = "recipeId"
 
 @Entity
 data class Step(
@@ -126,60 +126,70 @@ data class Step(
     val type: StepType,
     val value: Float? = null,
 ) : SharedData {
-    override fun serialize(): JSONObject = JSONObject().let {
-        it.put(jsonId, id)
-        it.put(jsonRecipeId, recipeId)
-        it.put(jsonName, name)
-        it.put(jsonTime, time)
-        it.put(jsonValue, value)
-        it.put(jsonOrderInRecipe, orderInRecipe)
-        it.put(jsonType, type.name)
-        it
-    }
+    override fun serialize(): JSONObject =
+        JSONObject().let {
+            it.put(JSON_STEP_ID, id)
+            it.put(JSON_RECIPE_ID, recipeId)
+            it.put(JSON_STEP_NAME, name)
+            it.put(JSON_TIME, time)
+            it.put(JSON_VALUE, value)
+            it.put(JSON_ORDER_IN_RECIPE, orderInRecipe)
+            it.put(JSON_TYPE, type.name)
+            it
+        }
 
     val isUserInputRequired
         get() = time == null
 }
 
-fun List<Step>.serialize() = JSONArray().let {
-    forEach { step -> it.put(step.serialize()) }
-    it
-}
+fun List<Step>.serialize() =
+    JSONArray().let {
+        forEach { step -> it.put(step.serialize()) }
+        it
+    }
 
-fun JSONObject.getIntOrNull(key: String) = try {
-    getInt(key)
-} catch (e: Exception) {
-    null
-}
+fun JSONObject.getIntOrNull(key: String) =
+    try {
+        getInt(key)
+    } catch (e: Exception) {
+        null
+    }
 
-fun JSONObject.getFloatOrNull(key: String) = try {
-    getDouble(key).toFloat()
-} catch (e: Exception) {
-    null
-}
+fun JSONObject.getFloatOrNull(key: String) =
+    try {
+        getDouble(key).toFloat()
+    } catch (e: Exception) {
+        null
+    }
 
-fun JSONObject.toStep(withId: Boolean = false, recipeId: Long? = null) = if (withId) {
+fun JSONObject.toStep(
+    withId: Boolean = false,
+    recipeId: Long? = null,
+) = if (withId) {
     Step(
-        id = getInt(jsonId),
-        name = getString(jsonName),
-        recipeId = recipeId?.toInt() ?: getInt(jsonRecipeId),
-        time = getIntOrNull(jsonTime),
-        value = getFloatOrNull(jsonValue),
-        orderInRecipe = getIntOrNull(jsonOrderInRecipe),
-        type = StepTypeConverter().stringToStepType(getString(jsonType)),
+        id = getInt(JSON_STEP_ID),
+        name = getString(JSON_STEP_NAME),
+        recipeId = recipeId?.toInt() ?: getInt(JSON_RECIPE_ID),
+        time = getIntOrNull(JSON_TIME),
+        value = getFloatOrNull(JSON_VALUE),
+        orderInRecipe = getIntOrNull(JSON_ORDER_IN_RECIPE),
+        type = StepTypeConverter().stringToStepType(getString(JSON_TYPE)),
     )
 } else {
     Step(
-        name = getString(jsonName),
-        recipeId = recipeId?.toInt() ?: getInt(jsonRecipeId),
-        time = getIntOrNull(jsonTime),
-        value = getFloatOrNull(jsonValue),
-        orderInRecipe = getIntOrNull(jsonOrderInRecipe),
-        type = StepTypeConverter().stringToStepType(getString(jsonType)),
+        name = getString(JSON_STEP_NAME),
+        recipeId = recipeId?.toInt() ?: getInt(JSON_RECIPE_ID),
+        time = getIntOrNull(JSON_TIME),
+        value = getFloatOrNull(JSON_VALUE),
+        orderInRecipe = getIntOrNull(JSON_ORDER_IN_RECIPE),
+        type = StepTypeConverter().stringToStepType(getString(JSON_TYPE)),
     )
 }
 
-fun JSONArray.toSteps(withId: Boolean = false, recipeId: Long? = null): List<Step> {
+fun JSONArray.toSteps(
+    withId: Boolean = false,
+    recipeId: Long? = null,
+): List<Step> {
     var steps = listOf<Step>()
     for (i in 0 until length()) {
         steps = steps.plus(getJSONObject(i).toStep(withId, recipeId))

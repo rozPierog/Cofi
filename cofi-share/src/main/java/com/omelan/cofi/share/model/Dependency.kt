@@ -1,6 +1,9 @@
 package com.omelan.cofi.share.model
 
-data class License(val license: String, val license_url: String)
+data class License(
+    val license: String,
+    val license_url: String,
+)
 
 data class Dependency(
     val project: String,

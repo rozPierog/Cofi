@@ -21,13 +21,15 @@ import kotlin.math.roundToInt
 import kotlin.time.Duration.Companion.minutes
 
 const val TIMER_CHANNEL_ID = "cofi_timer_notification"
+
 fun Context.createChannel() {
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-        val channel = NotificationChannel(
-            TIMER_CHANNEL_ID,
-            resources.getString(R.string.notification_channel_timer_name),
-            NotificationManager.IMPORTANCE_HIGH,
-        )
+        val channel =
+            NotificationChannel(
+                TIMER_CHANNEL_ID,
+                resources.getString(R.string.notification_channel_timer_name),
+                NotificationManager.IMPORTANCE_HIGH,
+            )
         NotificationManagerCompat.from(this).createNotificationChannel(channel)
     }
 }
@@ -40,50 +42,55 @@ fun createContentText(
     timeMultiplier: Float,
     alreadyDoneWeight: Float,
 ): String? {
-    val valueText = step.value?.let {
-        val currentValueFromProgress = (it * currentProgress)
+    val valueText =
+        step.value?.let {
+            val currentValueFromProgress = (it * currentProgress)
 
-        val currentValueWithMultiplier =
-            (currentValueFromProgress * weightMultiplier) + alreadyDoneWeight
+            val currentValueWithMultiplier =
+                (currentValueFromProgress * weightMultiplier) + alreadyDoneWeight
 
-        val currentTargetValue = (it * weightMultiplier) + alreadyDoneWeight
-        val targetString = currentTargetValue.toStringShort()
-        val shouldShowDecimals = targetString.contains(".")
-        val currentValueString: Number = if (shouldShowDecimals) {
-            currentValueWithMultiplier.roundToDecimals()
-        } else {
-            currentValueWithMultiplier.roundToInt()
-        }
-        context.getString(
-            R.string.timer_progress_weight,
-            currentValueString,
-            targetString,
-        )
-    } ?: ""
+            val currentTargetValue = (it * weightMultiplier) + alreadyDoneWeight
+            val targetString = currentTargetValue.toStringShort()
+            val shouldShowDecimals = targetString.contains(".")
+            val currentValueString: Number =
+                if (shouldShowDecimals) {
+                    currentValueWithMultiplier.roundToDecimals()
+                } else {
+                    currentValueWithMultiplier.roundToInt()
+                }
+            context.getString(
+                R.string.timer_progress_weight,
+                currentValueString,
+                targetString,
+            )
+        } ?: ""
 
     val timeText =
         step.time?.let { " (${(it * timeMultiplier).roundToInt().toStringDuration()})" } ?: ""
     return "$valueText$timeText".trim().ifBlank { null }
 }
 
-fun createDoneNotification(recipe: Recipe, context: Context) =
-    NotificationCompat.Builder(context, TIMER_CHANNEL_ID).apply {
-        setContentTitle(context.getString(R.string.timer_enjoy))
-        setSubText(recipe.name)
-        setSmallIcon(R.drawable.ic_monochrome)
-        setVisibility(VISIBILITY_PUBLIC)
-        setOnlyAlertOnce(false)
-        setAutoCancel(true)
-        setOngoing(false)
-        setVibrate(longArrayOf(300))
-        setTimeoutAfter(10.minutes.inWholeMilliseconds)
-        color = ResourcesCompat.getColor(
+fun createDoneNotification(
+    recipe: Recipe,
+    context: Context,
+) = NotificationCompat.Builder(context, TIMER_CHANNEL_ID).apply {
+    setContentTitle(context.getString(R.string.timer_enjoy))
+    setSubText(recipe.name)
+    setSmallIcon(R.drawable.ic_monochrome)
+    setVisibility(VISIBILITY_PUBLIC)
+    setOnlyAlertOnce(false)
+    setAutoCancel(true)
+    setOngoing(false)
+    setVibrate(longArrayOf(300))
+    setTimeoutAfter(10.minutes.inWholeMilliseconds)
+    color =
+        ResourcesCompat.getColor(
             context.resources,
             R.color.ic_launcher_background,
             null,
         )
-        setColorized(false)
-    }
+    setColorized(false)
+}
 
 fun Step.toNotificationBuilder(
     context: Context,
@@ -118,11 +125,12 @@ fun Step.toNotificationBuilder(
         // https://developer.android.com/training/wearables/notifications/bridger
         setOngoing(true)
         setVibrate(longArrayOf(300))
-        color = ResourcesCompat.getColor(
-            context.resources,
-            R.color.ic_launcher_background,
-            null,
-        )
+        color =
+            ResourcesCompat.getColor(
+                context.resources,
+                R.color.ic_launcher_background,
+                null,
+            )
         setColorized(true)
         if (step.time != null) {
             setProgress(

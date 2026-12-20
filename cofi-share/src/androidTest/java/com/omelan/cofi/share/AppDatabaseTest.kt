@@ -25,10 +25,12 @@ class AppDatabaseTest {
     @Before
     fun createDb() {
         val context = ApplicationProvider.getApplicationContext<Context>()
-        db = Room.inMemoryDatabaseBuilder(
-            context,
-            AppDatabase::class.java,
-        ).build()
+        db =
+            Room
+                .inMemoryDatabaseBuilder(
+                    context,
+                    AppDatabase::class.java,
+                ).build()
         recipeDao = db.recipeDao()
         stepDao = db.stepDao()
     }
@@ -59,24 +61,26 @@ class AppDatabaseTest {
         val allRecipes = recipeDao.getAll()
         val firstRecipe = allRecipes.getOrAwaitValue().first()
         val lastRecipe = allRecipes.getOrAwaitValue().last()
-        val stepsForFirst = StepType.entries.toTypedArray().mapIndexed { index, type ->
-            Step(
-                name = "$index",
-                recipeId = firstRecipe.id,
-                time = 5000,
-                type = type,
-                orderInRecipe = index,
-            )
-        }
-        val stepsForSecond = StepType.entries.toTypedArray().mapIndexed { index, type ->
-            Step(
-                name = "$index",
-                recipeId = lastRecipe.id,
-                time = 5000,
-                type = type,
-                orderInRecipe = index,
-            )
-        }
+        val stepsForFirst =
+            StepType.entries.toTypedArray().mapIndexed { index, type ->
+                Step(
+                    name = "$index",
+                    recipeId = firstRecipe.id,
+                    time = 5000,
+                    type = type,
+                    orderInRecipe = index,
+                )
+            }
+        val stepsForSecond =
+            StepType.entries.toTypedArray().mapIndexed { index, type ->
+                Step(
+                    name = "$index",
+                    recipeId = lastRecipe.id,
+                    time = 5000,
+                    type = type,
+                    orderInRecipe = index,
+                )
+            }
         runBlocking {
             stepDao.insertAll(stepsForFirst + stepsForSecond)
         }

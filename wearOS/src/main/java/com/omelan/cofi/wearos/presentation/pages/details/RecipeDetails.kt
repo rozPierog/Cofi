@@ -2,7 +2,6 @@
 
 package com.omelan.cofi.wearos.presentation.pages.details
 
-
 import android.view.Window
 import android.view.WindowManager
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -43,13 +42,15 @@ fun NavGraphBuilder.recipeDetails(
         arguments = listOf(navArgument("recipeId") { type = NavType.IntType }),
     ) {
         var edgeSwipeWidth by remember { mutableStateOf(0.dp) }
-        val id = it.arguments?.getInt("recipeId")
-            ?: throw Exception("Expected recipe id, got Null")
+        val id =
+            it.arguments?.getInt("recipeId")
+                ?: throw Exception("Expected recipe id, got Null")
         RecipeDetails(
-            modifier = Modifier.edgeSwipeToDismiss(
-                edgeSwipeToDismissBoxState,
-                edgeSwipeWidth,
-            ),
+            modifier =
+                Modifier.edgeSwipeToDismiss(
+                    edgeSwipeToDismissBoxState,
+                    edgeSwipeWidth,
+                ),
             recipeId = id,
             onTimerRunning = { isTimerRunning ->
                 val flag = WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON
@@ -75,11 +76,13 @@ const val PAGE_COUNT = 3
 
 @Composable
 fun RecipeDetails(
-    modifier: Modifier = Modifier, recipeId: Int,
-    onTimerRunning: (Boolean) -> Unit, canSwipeToClose: (Boolean) -> Unit,
+    modifier: Modifier = Modifier,
+    recipeId: Int,
+    onTimerRunning: (
+        Boolean,
+    ) -> Unit, recipeViewModel: RecipeViewModel = viewModel(), stepsViewModel: StepsViewModel = viewModel(),
+    canSwipeToClose: (Boolean) -> Unit,
 ) {
-    val recipeViewModel: RecipeViewModel = viewModel()
-    val stepsViewModel: StepsViewModel = viewModel()
     val recipe by recipeViewModel.getRecipe(recipeId).observeAsState(initial = Recipe(name = ""))
     val steps by stepsViewModel.getAllStepsForRecipe(recipeId).observeAsState(listOf())
     RecipeDetails(
@@ -131,13 +134,14 @@ fun RecipeDetails(
     val pagerState =
         rememberPagerState(pageCount = { PAGE_COUNT })
 
-    val timerControllers = Timer.createTimerControllers(
-        recipe = recipe,
-        steps = steps,
-        onRecipeEnd = { },
-        dataStore = dataStore,
-        doneTrackColor = MaterialTheme.colorScheme.primary,
-    )
+    val timerControllers =
+        Timer.createTimerControllers(
+            recipe = recipe,
+            steps = steps,
+            onRecipeEnd = { },
+            dataStore = dataStore,
+            doneTrackColor = MaterialTheme.colorScheme.primary,
+        )
 //    val context = LocalContext.current
 
     LaunchedEffect(timerControllers.isTimerRunning) {
@@ -171,41 +175,47 @@ fun RecipeDetails(
         ) {
             HorizontalPager(modifier = modifier, state = pagerState) { page ->
                 when (page) {
-                    0 -> TimerPage(
-                        timerControllers = timerControllers,
-                        recipe = recipe,
-                        weightMultiplier = timerControllers.multiplierControllers.weightMultiplier,
-                        timeMultiplier = timerControllers.multiplierControllers.timeMultiplier,
-                    )
+                    0 -> {
+                        TimerPage(
+                            timerControllers = timerControllers,
+                            recipe = recipe,
+                            weightMultiplier = timerControllers.multiplierControllers.weightMultiplier,
+                            timeMultiplier = timerControllers.multiplierControllers.timeMultiplier,
+                        )
+                    }
 
-                    1 -> Row {
-                        MultiplierPage(
-                            multiplier = timerControllers.multiplierControllers.weightMultiplier,
-                            changeMultiplier = timerControllers.multiplierControllers.changeWeightMultiplier,
-                            requestFocus = pagerState.currentPage == 1,
-                        ) {
-                            Text(text = "x$it")
-                            ParamWithIcon(
-                                iconRes = R.drawable.ic_water,
-                                value = "${(combinedWaterWeight * it).roundToInt()}g",
-                            )
-                            ParamWithIcon(
-                                iconRes = R.drawable.ic_coffee,
-                                value = "${(combinedCoffeeWeight * it).roundToInt()}g",
-                            )
+                    1 -> {
+                        Row {
+                            MultiplierPage(
+                                multiplier = timerControllers.multiplierControllers.weightMultiplier,
+                                changeMultiplier = timerControllers.multiplierControllers.changeWeightMultiplier,
+                                requestFocus = pagerState.currentPage == 1,
+                            ) {
+                                Text(text = "x$it")
+                                ParamWithIcon(
+                                    iconRes = R.drawable.ic_water,
+                                    value = "${(combinedWaterWeight * it).roundToInt()}g",
+                                )
+                                ParamWithIcon(
+                                    iconRes = R.drawable.ic_coffee,
+                                    value = "${(combinedCoffeeWeight * it).roundToInt()}g",
+                                )
+                            }
                         }
                     }
 
-                    2 -> MultiplierPage(
-                        multiplier = timerControllers.multiplierControllers.timeMultiplier,
-                        changeMultiplier = timerControllers.multiplierControllers.changeTimeMultiplier,
-                        requestFocus = pagerState.currentPage == 2,
-                    ) {
-                        Text(text = "x$it")
-                        ParamWithIcon(
-                            iconRes = R.drawable.ic_timer,
-                            value = (combinedTime * it).roundToInt().toStringDuration(),
-                        )
+                    2 -> {
+                        MultiplierPage(
+                            multiplier = timerControllers.multiplierControllers.timeMultiplier,
+                            changeMultiplier = timerControllers.multiplierControllers.changeTimeMultiplier,
+                            requestFocus = pagerState.currentPage == 2,
+                        ) {
+                            Text(text = "x$it")
+                            ParamWithIcon(
+                                iconRes = R.drawable.ic_timer,
+                                value = (combinedTime * it).roundToInt().toStringDuration(),
+                            )
+                        }
                     }
                 }
             }

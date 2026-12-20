@@ -22,9 +22,9 @@ import kotlin.math.roundToInt
 
 @Composable
 fun ColumnScope.TimerValue(
-    modifier: Modifier = Modifier,
     currentStep: Step,
     animatedProgressValue: Float,
+    modifier: Modifier = Modifier,
     weightMultiplier: Float = 1f,
     alreadyDoneWeight: Float = 0f,
     textComponent: @Composable (text: String) -> Unit,
@@ -33,18 +33,21 @@ fun ColumnScope.TimerValue(
         AnimatedContent(
             targetState = currentStep,
             contentAlignment = Alignment.Center,
-            transitionSpec = slideUpDown { target, initial ->
-                (target.orderInRecipe ?: 0) > (initial.orderInRecipe ?: 0)
-            },
+            transitionSpec =
+                slideUpDown { target, initial ->
+                    (target.orderInRecipe ?: 0) > (initial.orderInRecipe ?: 0)
+                },
             label = "animated_timer_value",
         ) {
             val currentStepValue = it.value ?: return@AnimatedContent
-            val currentValueFromProgress = remember(currentStepValue, animatedProgressValue) {
-                (currentStepValue * animatedProgressValue)
-            }
-            val currentValueWithMultiplier = remember(currentValueFromProgress, weightMultiplier) {
-                (currentValueFromProgress * weightMultiplier) + alreadyDoneWeight
-            }
+            val currentValueFromProgress =
+                remember(currentStepValue, animatedProgressValue) {
+                    (currentStepValue * animatedProgressValue)
+                }
+            val currentValueWithMultiplier =
+                remember(currentValueFromProgress, weightMultiplier) {
+                    (currentValueFromProgress * weightMultiplier) + alreadyDoneWeight
+                }
             val currentTargetValue by remember(currentStepValue, weightMultiplier) {
                 derivedStateOf {
                     (currentStepValue * weightMultiplier) + alreadyDoneWeight
@@ -56,16 +59,19 @@ fun ColumnScope.TimerValue(
                     targetString.contains(".")
                 }
             }
-            val currentValueString: Number = if (shouldShowDecimals) {
-                currentValueWithMultiplier.roundToDecimals()
-            } else {
-                currentValueWithMultiplier.roundToInt()
-            }
-            textComponent(stringResource(
-                id = R.string.timer_progress_weight,
-                currentValueString,
-                targetString,
-            ))
+            val currentValueString: Number =
+                if (shouldShowDecimals) {
+                    currentValueWithMultiplier.roundToDecimals()
+                } else {
+                    currentValueWithMultiplier.roundToInt()
+                }
+            textComponent(
+                stringResource(
+                    id = R.string.timer_progress_weight,
+                    currentValueString,
+                    targetString,
+                ),
+            )
         }
     }
 }
@@ -80,12 +86,14 @@ fun StepNameText(
     AnimatedContent(
         targetState = currentStep,
         contentAlignment = Alignment.Center,
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = paddingHorizontal),
-        transitionSpec = slideUpDown { target, initial ->
-            (target.orderInRecipe ?: 0) > (initial.orderInRecipe ?: 0)
-        },
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .padding(horizontal = paddingHorizontal),
+        transitionSpec =
+            slideUpDown { target, initial ->
+                (target.orderInRecipe ?: 0) > (initial.orderInRecipe ?: 0)
+            },
         label = "animated_timer_text",
     ) {
         textComponent(
@@ -100,33 +108,35 @@ fun StepNameText(
             },
         )
     }
-
 }
 
 @Composable
 fun ColumnScope.TimeText(
-    modifier: Modifier = Modifier,
-    currentStep: Step, animatedProgressValue: Float,
-    paddingHorizontal: Dp,
+    currentStep: Step,
     showMillis: Boolean,
-    textComponent: @Composable (String) -> Unit,
+    modifier: Modifier = Modifier,
+    animatedProgressValue: Float,
+    paddingHorizontal: Dp,
+    textComponent: @Composable (String) -> Unit = {},
 ) {
-    val durationInString = if (currentStep.time == null) {
-        stringResource(id = R.string.recipe_details_noTime)
-    } else {
-        val duration = (currentStep.time * animatedProgressValue).toInt()
-        duration.toStringDuration(
-            padMillis = true,
-            padMinutes = true,
-            padSeconds = true,
-            showMillis = showMillis,
-        )
-    }
+    val durationInString =
+        if (currentStep.time == null) {
+            stringResource(id = R.string.recipe_details_noTime)
+        } else {
+            val duration = (currentStep.time * animatedProgressValue).toInt()
+            duration.toStringDuration(
+                padMillis = true,
+                padMinutes = true,
+                padSeconds = true,
+                showMillis = showMillis,
+            )
+        }
     Box(
         contentAlignment = Alignment.BottomCenter,
-        modifier = modifier
-            .align(Alignment.CenterHorizontally)
-            .padding(horizontal = paddingHorizontal),
+        modifier =
+            modifier
+                .align(Alignment.CenterHorizontally)
+                .padding(horizontal = paddingHorizontal),
     ) {
         textComponent(
             durationInString,

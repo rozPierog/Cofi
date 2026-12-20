@@ -82,5 +82,4 @@ class ScreenshotCreator {
         saveScreenshot("3_en-US")
         saveScreenshot("6_en-US")
     }
-
 }

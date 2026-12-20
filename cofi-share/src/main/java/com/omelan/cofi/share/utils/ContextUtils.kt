@@ -14,12 +14,12 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import com.omelan.cofi.share.timer.notification.TIMER_CHANNEL_ID
 
-
-fun Context.getActivity(): ComponentActivity? = when (this) {
-    is ComponentActivity -> this
-    is ContextWrapper -> baseContext.getActivity()
-    else -> null
-}
+fun Context.getActivity(): ComponentActivity? =
+    when (this) {
+        is ComponentActivity -> this
+        is ContextWrapper -> baseContext.getActivity()
+        else -> null
+    }
 
 fun Context.askForPermission(permissions: String) {
     if (ActivityCompat.checkSelfPermission(
@@ -37,7 +37,9 @@ fun Context.askForPermission(permissions: String) {
 
 fun Context.askForNotificationPermission() =
     when {
-        Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU -> askForPermission(Manifest.permission.POST_NOTIFICATIONS)
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU -> {
+            askForPermission(Manifest.permission.POST_NOTIFICATIONS)
+        }
 
         !hasNotificationPermission() -> {
             val intent = Intent()
@@ -55,12 +57,12 @@ fun Context.askForNotificationPermission() =
 fun Context.hasNotificationPermission(): Boolean {
     val notificationManagerCompat = NotificationManagerCompat.from(this)
     val allNotificationSwitch = notificationManagerCompat.areNotificationsEnabled()
-    val channelNotificationSwitch = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-        notificationManagerCompat.getNotificationChannel(TIMER_CHANNEL_ID)?.importance !=
+    val channelNotificationSwitch =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            notificationManagerCompat.getNotificationChannel(TIMER_CHANNEL_ID)?.importance !=
                 NotificationManager.IMPORTANCE_NONE
-    } else {
-        true
-    }
+        } else {
+            true
+        }
     return allNotificationSwitch && channelNotificationSwitch
 }
-
