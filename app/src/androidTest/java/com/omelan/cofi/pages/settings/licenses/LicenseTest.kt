@@ -62,7 +62,9 @@ class LicenseTest {
             DependencyItem(dependency = dependencies.first())
         }
 
-        composeTestRule.onNodeWithTag("dependency_column").assertIsEnabled()
+        composeTestRule
+            .onNodeWithTag("dependency_column")
+            .assertIsEnabled()
             .assertHasClickAction()
             .assertTextContains("Utilities for Jetpack Compose")
             .assertTextContains("Copyright © 20XX Google")

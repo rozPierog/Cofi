@@ -47,7 +47,11 @@ class ScreenshotCreator {
 
     private fun saveScreenshot(name: String) {
         val screenShot =
-            composeTestRule.onAllNodes(isRoot(), false).onFirst().captureToImage().asAndroidBitmap()
+            composeTestRule
+                .onAllNodes(isRoot(), false)
+                .onFirst()
+                .captureToImage()
+                .asAndroidBitmap()
         ScreenshotsHelpers.saveBitmap(
             context = context,
             bitmap = screenShot,

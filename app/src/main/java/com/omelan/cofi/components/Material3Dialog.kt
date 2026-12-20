@@ -68,9 +68,10 @@ fun Material3Dialog(
                 }
                 content()
                 Row(
-                    modifier = Modifier
-                        .align(Alignment.End)
-                        .padding(horizontal = Spacing.big),
+                    modifier =
+                        Modifier
+                            .align(Alignment.End)
+                            .padding(horizontal = Spacing.big),
                 ) {
                     if (onCancel != null) {
                         TextButton(onClick = onCancel, enabled = !isBusy) {
@@ -90,7 +91,7 @@ fun Material3Dialog(
 
 @Composable
 @Preview
-fun DialogPreview() {
+private fun DialogPreview() {
     CofiTheme {
         Material3Dialog(
             onDismissRequest = { },
@@ -102,9 +103,10 @@ fun DialogPreview() {
             CombineWeight.entries.forEach {
                 Text(
                     it.name,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(25.dp),
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .height(25.dp),
                 )
             }
         }
@@ -113,7 +115,7 @@ fun DialogPreview() {
 
 @Composable
 @Preview
-fun PreviewSupportCofi2() {
+private fun PreviewSupportCofi2() {
     CofiTheme {
         SupportCofi {
         }

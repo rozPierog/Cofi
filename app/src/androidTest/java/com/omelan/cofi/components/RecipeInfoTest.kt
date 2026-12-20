@@ -28,14 +28,15 @@ class RecipeInfoTest {
             CofiTheme {
                 RecipeInfo(
                     compactStyle = compactStyle.value,
-                    steps = listOf(
-                        Step(
-                            name = stringResource(R.string.prepopulate_step_coffee),
-                            value = 30f,
-                            time = 5.toMillis(),
-                            type = StepType.ADD_COFFEE,
+                    steps =
+                        listOf(
+                            Step(
+                                name = stringResource(R.string.prepopulate_step_coffee),
+                                value = 30f,
+                                time = 5.toMillis(),
+                                type = StepType.ADD_COFFEE,
+                            ),
                         ),
-                    ),
                 )
             }
         }
@@ -56,25 +57,26 @@ class RecipeInfoTest {
             CofiTheme {
                 RecipeInfo(
                     compactStyle = compactStyle.value,
-                    steps = listOf(
-                        Step(
-                            name = stringResource(R.string.prepopulate_step_coffee),
-                            value = 30f,
-                            time = 5.toMillis(),
-                            type = StepType.ADD_COFFEE,
+                    steps =
+                        listOf(
+                            Step(
+                                name = stringResource(R.string.prepopulate_step_coffee),
+                                value = 30f,
+                                time = 5.toMillis(),
+                                type = StepType.ADD_COFFEE,
+                            ),
+                            Step(
+                                name = stringResource(R.string.prepopulate_step_water),
+                                value = 60f,
+                                time = 5.toMillis(),
+                                type = StepType.WATER,
+                            ),
+                            Step(
+                                name = stringResource(R.string.prepopulate_step_swirl),
+                                time = 5.toMillis(),
+                                type = StepType.OTHER,
+                            ),
                         ),
-                        Step(
-                            name = stringResource(R.string.prepopulate_step_water),
-                            value = 60f,
-                            time = 5.toMillis(),
-                            type = StepType.WATER,
-                        ),
-                        Step(
-                            name = stringResource(R.string.prepopulate_step_swirl),
-                            time = 5.toMillis(),
-                            type = StepType.OTHER,
-                        ),
-                    ),
                 )
             }
         }
@@ -95,25 +97,26 @@ class RecipeInfoTest {
             CofiTheme {
                 RecipeInfo(
                     compactStyle = compactStyle.value,
-                    steps = listOf(
-                        Step(
-                            name = stringResource(R.string.prepopulate_step_coffee),
-                            value = null,
-                            time = null,
-                            type = StepType.ADD_COFFEE,
+                    steps =
+                        listOf(
+                            Step(
+                                name = stringResource(R.string.prepopulate_step_coffee),
+                                value = null,
+                                time = null,
+                                type = StepType.ADD_COFFEE,
+                            ),
+                            Step(
+                                name = stringResource(R.string.prepopulate_step_water),
+                                value = null,
+                                time = null,
+                                type = StepType.WATER,
+                            ),
+                            Step(
+                                name = stringResource(R.string.prepopulate_step_swirl),
+                                time = null,
+                                type = StepType.OTHER,
+                            ),
                         ),
-                        Step(
-                            name = stringResource(R.string.prepopulate_step_water),
-                            value = null,
-                            time = null,
-                            type = StepType.WATER,
-                        ),
-                        Step(
-                            name = stringResource(R.string.prepopulate_step_swirl),
-                            time = null,
-                            type = StepType.OTHER,
-                        ),
-                    ),
                 )
             }
         }
@@ -134,25 +137,26 @@ class RecipeInfoTest {
             CofiTheme {
                 RecipeInfo(
                     compactStyle = compactStyle.value,
-                    steps = listOf(
-                        Step(
-                            name = stringResource(R.string.prepopulate_step_coffee),
-                            value = 0f,
-                            time = 0.toMillis(),
-                            type = StepType.ADD_COFFEE,
+                    steps =
+                        listOf(
+                            Step(
+                                name = stringResource(R.string.prepopulate_step_coffee),
+                                value = 0f,
+                                time = 0.toMillis(),
+                                type = StepType.ADD_COFFEE,
+                            ),
+                            Step(
+                                name = stringResource(R.string.prepopulate_step_water),
+                                value = 0f,
+                                time = 0.toMillis(),
+                                type = StepType.WATER,
+                            ),
+                            Step(
+                                name = stringResource(R.string.prepopulate_step_swirl),
+                                time = 0.toMillis(),
+                                type = StepType.OTHER,
+                            ),
                         ),
-                        Step(
-                            name = stringResource(R.string.prepopulate_step_water),
-                            value = 0f,
-                            time = 0.toMillis(),
-                            type = StepType.WATER,
-                        ),
-                        Step(
-                            name = stringResource(R.string.prepopulate_step_swirl),
-                            time = 0.toMillis(),
-                            type = StepType.OTHER,
-                        ),
-                    ),
                 )
             }
         }
@@ -172,14 +176,15 @@ class RecipeInfoTest {
             CofiTheme {
                 RecipeInfo(
                     compactStyle = compactStyle.value,
-                    steps = listOf(
-                        Step(
-                            name = stringResource(R.string.prepopulate_step_coffee),
-                            value = null,
-                            time = 5.toMillis(),
-                            type = StepType.ADD_COFFEE,
+                    steps =
+                        listOf(
+                            Step(
+                                name = stringResource(R.string.prepopulate_step_coffee),
+                                value = null,
+                                time = 5.toMillis(),
+                                type = StepType.ADD_COFFEE,
+                            ),
                         ),
-                    ),
                 )
             }
         }
@@ -199,14 +204,15 @@ class RecipeInfoTest {
             CofiTheme {
                 RecipeInfo(
                     compactStyle = compactStyle.value,
-                    steps = listOf(
-                        Step(
-                            name = stringResource(R.string.prepopulate_step_coffee),
-                            value = 0f,
-                            time = 300.toMillis(),
-                            type = StepType.ADD_COFFEE,
+                    steps =
+                        listOf(
+                            Step(
+                                name = stringResource(R.string.prepopulate_step_coffee),
+                                value = 0f,
+                                time = 300.toMillis(),
+                                type = StepType.ADD_COFFEE,
+                            ),
                         ),
-                    ),
                 )
             }
         }
@@ -226,14 +232,15 @@ class RecipeInfoTest {
             CofiTheme {
                 RecipeInfo(
                     compactStyle = compactStyle.value,
-                    steps = listOf(
-                        Step(
-                            name = stringResource(R.string.prepopulate_step_water),
-                            value = null,
-                            time = 5.toMillis(),
-                            type = StepType.WATER,
+                    steps =
+                        listOf(
+                            Step(
+                                name = stringResource(R.string.prepopulate_step_water),
+                                value = null,
+                                time = 5.toMillis(),
+                                type = StepType.WATER,
+                            ),
                         ),
-                    ),
                 )
             }
         }
@@ -253,14 +260,15 @@ class RecipeInfoTest {
             CofiTheme {
                 RecipeInfo(
                     compactStyle = compactStyle.value,
-                    steps = listOf(
-                        Step(
-                            name = stringResource(R.string.prepopulate_step_water),
-                            value = 0f,
-                            time = 5.toMillis(),
-                            type = StepType.WATER,
+                    steps =
+                        listOf(
+                            Step(
+                                name = stringResource(R.string.prepopulate_step_water),
+                                value = 0f,
+                                time = 5.toMillis(),
+                                type = StepType.WATER,
+                            ),
                         ),
-                    ),
                 )
             }
         }
@@ -280,14 +288,15 @@ class RecipeInfoTest {
             CofiTheme {
                 RecipeInfo(
                     compactStyle = compactStyle.value,
-                    steps = listOf(
-                        Step(
-                            name = stringResource(R.string.prepopulate_step_water),
-                            value = 5f,
-                            time = null,
-                            type = StepType.WATER,
+                    steps =
+                        listOf(
+                            Step(
+                                name = stringResource(R.string.prepopulate_step_water),
+                                value = 5f,
+                                time = null,
+                                type = StepType.WATER,
+                            ),
                         ),
-                    ),
                 )
             }
         }
@@ -307,14 +316,15 @@ class RecipeInfoTest {
             CofiTheme {
                 RecipeInfo(
                     compactStyle = compactStyle.value,
-                    steps = listOf(
-                        Step(
-                            name = stringResource(R.string.prepopulate_step_water),
-                            value = 5f,
-                            time = 0,
-                            type = StepType.WATER,
+                    steps =
+                        listOf(
+                            Step(
+                                name = stringResource(R.string.prepopulate_step_water),
+                                value = 5f,
+                                time = 0,
+                                type = StepType.WATER,
+                            ),
                         ),
-                    ),
                 )
             }
         }
@@ -334,14 +344,15 @@ class RecipeInfoTest {
             CofiTheme {
                 RecipeInfo(
                     compactStyle = compactStyle.value,
-                    steps = listOf(
-                        Step(
-                            name = stringResource(R.string.prepopulate_step_coffee),
-                            value = 5f,
-                            time = null,
-                            type = StepType.ADD_COFFEE,
+                    steps =
+                        listOf(
+                            Step(
+                                name = stringResource(R.string.prepopulate_step_coffee),
+                                value = 5f,
+                                time = null,
+                                type = StepType.ADD_COFFEE,
+                            ),
                         ),
-                    ),
                 )
             }
         }
@@ -361,14 +372,15 @@ class RecipeInfoTest {
             CofiTheme {
                 RecipeInfo(
                     compactStyle = compactStyle.value,
-                    steps = listOf(
-                        Step(
-                            name = stringResource(R.string.prepopulate_step_coffee),
-                            value = 5f,
-                            time = 0.toMillis(),
-                            type = StepType.ADD_COFFEE,
+                    steps =
+                        listOf(
+                            Step(
+                                name = stringResource(R.string.prepopulate_step_coffee),
+                                value = 5f,
+                                time = 0.toMillis(),
+                                type = StepType.ADD_COFFEE,
+                            ),
                         ),
-                    ),
                 )
             }
         }
@@ -388,19 +400,20 @@ class RecipeInfoTest {
             CofiTheme {
                 RecipeInfo(
                     compactStyle = compactStyle.value,
-                    steps = listOf(
-                        Step(
-                            name = stringResource(R.string.prepopulate_step_coffee),
-                            value = 5f,
-                            time = 0.toMillis(),
-                            type = StepType.ADD_COFFEE,
+                    steps =
+                        listOf(
+                            Step(
+                                name = stringResource(R.string.prepopulate_step_coffee),
+                                value = 5f,
+                                time = 0.toMillis(),
+                                type = StepType.ADD_COFFEE,
+                            ),
+                            Step(
+                                name = stringResource(R.string.prepopulate_step_wait),
+                                time = 35.toMillis(),
+                                type = StepType.WAIT,
+                            ),
                         ),
-                        Step(
-                            name = stringResource(R.string.prepopulate_step_wait),
-                            time = 35.toMillis(),
-                            type = StepType.WAIT,
-                        ),
-                    ),
                 )
             }
         }
@@ -415,13 +428,16 @@ class RecipeInfoTest {
         val value2 = 12f
         val time1 = 6
         val time2 = 13
+
         fun checkAsserts() {
-            composeTestRule.onNodeWithTag("recipe_info_time")
+            composeTestRule
+                .onNodeWithTag("recipe_info_time")
                 .assertIsDisplayed()
                 .onChildren()
                 .filterToOne(hasTestTag("recipe_info_text"))
                 .assertTextEquals((time1 + time2 + time2).toMillis().toStringDuration())
-            composeTestRule.onNodeWithTag("recipe_info_coffee")
+            composeTestRule
+                .onNodeWithTag("recipe_info_coffee")
                 .assertIsDisplayed()
                 .onChildren()
                 .filterToOne(hasTestTag("recipe_info_text"))
@@ -433,25 +449,26 @@ class RecipeInfoTest {
             CofiTheme {
                 RecipeInfo(
                     compactStyle = compactStyle.value,
-                    steps = listOf(
-                        Step(
-                            name = stringResource(R.string.prepopulate_step_coffee),
-                            value = value1,
-                            time = time1.toMillis(),
-                            type = StepType.ADD_COFFEE,
+                    steps =
+                        listOf(
+                            Step(
+                                name = stringResource(R.string.prepopulate_step_coffee),
+                                value = value1,
+                                time = time1.toMillis(),
+                                type = StepType.ADD_COFFEE,
+                            ),
+                            Step(
+                                name = stringResource(R.string.prepopulate_step_coffee),
+                                value = value2,
+                                time = time2.toMillis(),
+                                type = StepType.ADD_COFFEE,
+                            ),
+                            Step(
+                                name = stringResource(R.string.prepopulate_step_swirl),
+                                time = time2.toMillis(),
+                                type = StepType.OTHER,
+                            ),
                         ),
-                        Step(
-                            name = stringResource(R.string.prepopulate_step_coffee),
-                            value = value2,
-                            time = time2.toMillis(),
-                            type = StepType.ADD_COFFEE,
-                        ),
-                        Step(
-                            name = stringResource(R.string.prepopulate_step_swirl),
-                            time = time2.toMillis(),
-                            type = StepType.OTHER,
-                        ),
-                    ),
                 )
             }
         }
@@ -466,13 +483,16 @@ class RecipeInfoTest {
         val value2 = 6f
         val time1 = 7
         val time2 = 8
+
         fun checkAsserts() {
-            composeTestRule.onNodeWithTag("recipe_info_time")
+            composeTestRule
+                .onNodeWithTag("recipe_info_time")
                 .assertIsDisplayed()
                 .onChildren()
                 .filterToOne(hasTestTag("recipe_info_text"))
                 .assertTextEquals((time1 + time2 + time2).toMillis().toStringDuration())
-            composeTestRule.onNodeWithTag("recipe_info_water")
+            composeTestRule
+                .onNodeWithTag("recipe_info_water")
                 .assertIsDisplayed()
                 .onChildren()
                 .filterToOne(hasTestTag("recipe_info_text"))
@@ -484,25 +504,26 @@ class RecipeInfoTest {
             CofiTheme {
                 RecipeInfo(
                     compactStyle = compactStyle.value,
-                    steps = listOf(
-                        Step(
-                            name = stringResource(R.string.prepopulate_step_water),
-                            value = value1,
-                            time = time1.toMillis(),
-                            type = StepType.WATER,
+                    steps =
+                        listOf(
+                            Step(
+                                name = stringResource(R.string.prepopulate_step_water),
+                                value = value1,
+                                time = time1.toMillis(),
+                                type = StepType.WATER,
+                            ),
+                            Step(
+                                name = stringResource(R.string.prepopulate_step_water),
+                                value = value2,
+                                time = time2.toMillis(),
+                                type = StepType.WATER,
+                            ),
+                            Step(
+                                name = stringResource(R.string.prepopulate_step_swirl),
+                                time = time2.toMillis(),
+                                type = StepType.OTHER,
+                            ),
                         ),
-                        Step(
-                            name = stringResource(R.string.prepopulate_step_water),
-                            value = value2,
-                            time = time2.toMillis(),
-                            type = StepType.WATER,
-                        ),
-                        Step(
-                            name = stringResource(R.string.prepopulate_step_swirl),
-                            time = time2.toMillis(),
-                            type = StepType.OTHER,
-                        ),
-                    ),
                 )
             }
         }

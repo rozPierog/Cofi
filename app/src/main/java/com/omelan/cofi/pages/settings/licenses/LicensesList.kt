@@ -25,9 +25,13 @@ fun LicensesList(goBack: () -> Unit) {
     val context = LocalContext.current
     val appBarBehavior = createAppBarBehavior()
 
-    val dependencyList = context.assets.open("open_source_licenses.json").bufferedReader().use {
-        it.readText()
-    }.parseJsonToDependencyList()
+    val dependencyList =
+        context.assets
+            .open("open_source_licenses.json")
+            .bufferedReader()
+            .use {
+                it.readText()
+            }.parseJsonToDependencyList()
     Scaffold(
         topBar = {
             PiPAwareAppBar(
@@ -51,14 +55,16 @@ fun LicensesList(goBack: () -> Unit) {
         },
     ) {
         LazyColumn(
-            modifier = Modifier
-                .nestedScroll(appBarBehavior.nestedScrollConnection)
-                .fillMaxSize(),
-            contentPadding = getDefaultPadding(
-                paddingValues = it,
-                additionalStartPadding = 0.dp,
-                additionalEndPadding = 0.dp,
-            ),
+            modifier =
+                Modifier
+                    .nestedScroll(appBarBehavior.nestedScrollConnection)
+                    .fillMaxSize(),
+            contentPadding =
+                getDefaultPadding(
+                    paddingValues = it,
+                    additionalStartPadding = 0.dp,
+                    additionalEndPadding = 0.dp,
+                ),
         ) {
             items(dependencyList) { dependency ->
                 DependencyItem(dependency)

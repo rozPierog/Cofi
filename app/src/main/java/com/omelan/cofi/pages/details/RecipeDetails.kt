@@ -74,11 +74,12 @@ fun NavGraphBuilder.recipeDetails(
     },
 ) {
     composable<Screen.Details>(
-        deepLinks = listOf(
-            navDeepLink<Screen.Details>(
-                basePath = "$appDeepLinkUrl/recipe/",
+        deepLinks =
+            listOf(
+                navDeepLink<Screen.Details>(
+                    basePath = "$appDeepLinkUrl/recipe/",
+                ),
             ),
-        ),
     ) { backStackEntry ->
         val recipeId = backStackEntry.toRoute<Screen.Details>().id
         val isInPiP = LocalPiPState.current
@@ -99,14 +100,16 @@ fun NavGraphBuilder.recipeDetails(
                     db.recipeDao().updateRecipe(recipe.copy(lastFinished = Date().time))
                 }
                 coroutineScope.launch {
-                    val deepLinkIntent = Intent(
-                        Intent.ACTION_VIEW,
-                        "$appDeepLinkUrl/recipe/$recipeId".toUri(),
-                        context,
-                        MainActivity::class.java,
-                    )
+                    val deepLinkIntent =
+                        Intent(
+                            Intent.ACTION_VIEW,
+                            "$appDeepLinkUrl/recipe/$recipeId".toUri(),
+                            context,
+                            MainActivity::class.java,
+                        )
                     val shortcut =
-                        ShortcutInfoCompat.Builder(context, recipeId.toString())
+                        ShortcutInfoCompat
+                            .Builder(context, recipeId.toString())
                             .setShortLabel(recipe.name.ifEmpty { recipeId.toString() })
                             .setLongLabel(recipe.name.ifEmpty { recipeId.toString() })
                             .setIcon(
@@ -114,8 +117,7 @@ fun NavGraphBuilder.recipeDetails(
                                     context,
                                     recipe.recipeIcon.icon,
                                 ),
-                            )
-                            .setIntent(deepLinkIntent)
+                            ).setIntent(deepLinkIntent)
                             .build()
                     ShortcutManagerCompat.pushDynamicShortcut(context, shortcut)
                 }
@@ -148,7 +150,8 @@ fun RecipeDetails(
     windowSizeClass: WindowSizeClass = WindowSizeClass.calculateFromSize(DpSize(1920.dp, 1080.dp)),
 ) {
     val steps by stepsViewModel.getAllStepsForRecipe(recipeId).observeAsState(listOf())
-    val recipe by recipeViewModel.getRecipe(recipeId)
+    val recipe by recipeViewModel
+        .getRecipe(recipeId)
         .observeAsState(Recipe(name = "", description = ""))
     RecipeDetails(
         recipe,
@@ -187,10 +190,12 @@ fun RecipeDetails(
 
     val dataStore = DataStore(LocalContext.current)
 
-    val isNextStepEnabled by dataStore.getNextStepSetting()
+    val isNextStepEnabled by dataStore
+        .getNextStepSetting()
         .collectAsState(initial = NEXT_STEP_ENABLED_DEFAULT_VALUE)
 
-    val isBackgroundTimerEnabled by dataStore.getBackgroundTimerSetting()
+    val isBackgroundTimerEnabled by dataStore
+        .getBackgroundTimerSetting()
         .collectAsState(initial = false)
 
     var showAutomateLinkDialog by remember { mutableStateOf(false) }
@@ -217,13 +222,14 @@ fun RecipeDetails(
         isTimerRunning,
         alreadyDoneWeight,
         multiplierControllers,
-    ) = Timer.createTimerControllers(
-        recipe = recipe,
-        steps = steps,
-        onRecipeEnd = { onRecipeEnd(recipe) },
-        dataStore = dataStore,
-        doneTrackColor = MaterialTheme.colorScheme.primary,
-    )
+    ) =
+        Timer.createTimerControllers(
+            recipe = recipe,
+            steps = steps,
+            onRecipeEnd = { onRecipeEnd(recipe) },
+            dataStore = dataStore,
+            doneTrackColor = MaterialTheme.colorScheme.primary,
+        )
 
     val (
         animatedProgressValue,
@@ -233,13 +239,16 @@ fun RecipeDetails(
         resumeAnimations,
     ) = animationControllers
 
-    val nextStep = remember(indexOfCurrentStep, steps) {
-        if (steps.isEmpty() || indexOfCurrentStep == -1 || indexOfCurrentStep == steps.lastIndex) {
-            null
-        } else {
-            steps[indexOfCurrentStep + 1]
+    val nextStep =
+        remember(indexOfCurrentStep, steps) {
+            if (steps.isEmpty() || indexOfCurrentStep == -1 ||
+                indexOfCurrentStep == steps.lastIndex
+            ) {
+                null
+            } else {
+                steps[indexOfCurrentStep + 1]
+            }
         }
-    }
 
     LaunchedEffect(currentStep) {
         progressAnimation(Unit)
@@ -262,15 +271,16 @@ fun RecipeDetails(
         }
     }
 
-    fun startRecipe() = coroutineScope.launch {
-        collapse()
-        launch {
-            lazyListState.animateScrollToItem(if (recipe.description.isNotBlank()) 1 else 0)
+    fun startRecipe() =
+        coroutineScope.launch {
+            collapse()
+            launch {
+                lazyListState.animateScrollToItem(if (recipe.description.isNotBlank()) 1 else 0)
+            }
+            launch {
+                changeToNextStep(true)
+            }
         }
-        launch {
-            changeToNextStep(true)
-        }
-    }
 
     val isPhoneLayout = rememberIsPhoneLayout(windowSizeClass)
 
@@ -278,9 +288,10 @@ fun RecipeDetails(
         if (recipe.description.isNotBlank()) {
             {
                 Description(
-                    modifier = it
-                        .fillMaxWidth()
-                        .testTag("recipe_description"),
+                    modifier =
+                        it
+                            .fillMaxWidth()
+                            .testTag("recipe_description"),
                     descriptionText = recipe.description,
                 )
                 Spacer(modifier = Modifier.height(Spacing.big))
@@ -292,22 +303,23 @@ fun RecipeDetails(
     val renderTimer: @Composable (Modifier) -> Unit = {
         val activity = LocalContext.current.getActivity()
         Timer(
-            modifier = it
-                .testTag("recipe_timer")
-                .onGloballyPositioned { coordinates ->
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                        coroutineScope.launch(Dispatchers.IO) {
-                            setPiPSettings(
-                                activity,
-                                isTimerRunning,
-                                coordinates
-                                    .boundsInWindow()
-                                    .roundToIntRect()
-                                    .toAndroidRect(),
-                            )
+            modifier =
+                it
+                    .testTag("recipe_timer")
+                    .onGloballyPositioned { coordinates ->
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                            coroutineScope.launch(Dispatchers.IO) {
+                                setPiPSettings(
+                                    activity,
+                                    isTimerRunning,
+                                    coordinates
+                                        .boundsInWindow()
+                                        .roundToIntRect()
+                                        .toAndroidRect(),
+                                )
+                            }
                         }
-                    }
-                },
+                    },
             currentStep = currentStep,
             allSteps = steps,
             animatedProgressValue = animatedProgressValue,
@@ -330,10 +342,11 @@ fun RecipeDetails(
                 exit = fadeOut() + scaleOut(),
             ) {
                 UpNext(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .animateItem()
-                        .padding(bottom = Spacing.normal),
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .animateItem()
+                            .padding(bottom = Spacing.normal),
                     step = nextStep ?: Step(name = "", type = StepType.WAIT),
                     weightMultiplier = multiplierControllers.weightMultiplier,
                     timeMultiplier = multiplierControllers.timeMultiplier,
@@ -346,20 +359,23 @@ fun RecipeDetails(
     val renderSteps: LazyListScope.() -> Unit = {
         itemsIndexed(items = steps, key = { _, step -> step.id }) { index, step ->
             StepListItem(
-                modifier = Modifier
-                    .testTag("recipe_step"),
+                modifier =
+                    Modifier
+                        .testTag("recipe_step"),
                 step = step,
-                stepProgress = when {
-                    index < indexOfCurrentStep -> StepProgress.Done
-                    indexOfCurrentStep == index -> StepProgress.Current
-                    else -> StepProgress.Upcoming
-                },
-                shape = when {
-                    steps.size <= 1 -> ItemShape.Only
-                    index == 0 -> ItemShape.First
-                    index == steps.lastIndex -> ItemShape.Last
-                    else -> ItemShape.Middle
-                },
+                stepProgress =
+                    when {
+                        index < indexOfCurrentStep -> StepProgress.Done
+                        indexOfCurrentStep == index -> StepProgress.Current
+                        else -> StepProgress.Upcoming
+                    },
+                shape =
+                    when {
+                        steps.size <= 1 -> ItemShape.Only
+                        index == 0 -> ItemShape.First
+                        index == steps.lastIndex -> ItemShape.Last
+                        else -> ItemShape.Middle
+                    },
                 onLongClick = { newStep: Step ->
                     coroutineScope.launch {
                         if (newStep == currentStep) {
@@ -399,11 +415,12 @@ fun RecipeDetails(
                         Icon(
                             painter = painterResource(id = recipe.recipeIcon.icon),
                             contentDescription = null,
-                            modifier = Modifier
-                                .padding(end = Spacing.small)
-                                .size(
-                                    textStyle.fontSize.value.dp,
-                                ),
+                            modifier =
+                                Modifier
+                                    .padding(end = Spacing.small)
+                                    .size(
+                                        textStyle.fontSize.value.dp,
+                                    ),
                         )
                         Text(
                             text = recipe.name,
@@ -464,11 +481,12 @@ fun RecipeDetails(
                 )
             }
         },
-        floatingActionButtonPosition = if (isPhoneLayout) {
-            FabPosition.Center
-        } else {
-            FabPosition.End
-        },
+        floatingActionButtonPosition =
+            if (isPhoneLayout) {
+                FabPosition.Center
+            } else {
+                FabPosition.End
+            },
     ) {
         if (ratioSheetIsVisible) {
             RatioBottomSheet(
@@ -521,7 +539,7 @@ fun RecipeDetails(
 
 @Preview(showBackground = true)
 @Composable
-fun RecipeDetailsPreview() {
+private fun RecipeDetailsPreview() {
     RecipeDetails(
         recipeId = 1,
         isInPiP = false,
@@ -530,7 +548,7 @@ fun RecipeDetailsPreview() {
 
 @Preview(showBackground = true)
 @Composable
-fun RecipeDetailsPreviewPip() {
+private fun RecipeDetailsPreviewPip() {
     RecipeDetails(
         recipeId = 1,
         isInPiP = true,

@@ -32,10 +32,16 @@ private data class CoffeeWaterTime(
     val waterWeight: Float = 0f,
     val duration: Int = 0,
 ) {
-    fun addCoffee(weight: Float?, time: Int?): CoffeeWaterTime =
+    fun addCoffee(
+        weight: Float?,
+        time: Int?,
+    ): CoffeeWaterTime =
         this.copy(coffeeWeight = coffeeWeight + (weight ?: 0f), duration = duration + (time ?: 0))
 
-    fun addWater(weight: Float?, time: Int?): CoffeeWaterTime =
+    fun addWater(
+        weight: Float?,
+        time: Int?,
+    ): CoffeeWaterTime =
         this.copy(waterWeight = waterWeight + (weight ?: 0f), duration = duration + (time ?: 0))
 
     fun addTime(time: Int?): CoffeeWaterTime = this.copy(duration = duration + (time ?: 0))
@@ -66,18 +72,19 @@ fun RecipeInfo(
     val localDensity = LocalDensity.current
     var isSmall by remember { mutableStateOf(false) }
     Box(
-        modifier = modifier
-            .onGloballyPositioned { coordinates ->
-                val width = with(localDensity) { coordinates.size.width.toDp() }
-                isSmall = width < 225.0.dp
-            }
-            .testTag("recipe_info_box"),
+        modifier =
+            modifier
+                .onGloballyPositioned { coordinates ->
+                    val width = with(localDensity) { coordinates.size.width.toDp() }
+                    isSmall = width < 225.0.dp
+                }.testTag("recipe_info_box"),
         contentAlignment = Alignment.Center,
     ) {
         LazyRow(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(Spacing.normal),
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .padding(Spacing.normal),
             horizontalArrangement = Arrangement.SpaceEvenly,
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -133,7 +140,12 @@ fun RecipeInfo(
 }
 
 @Composable
-fun Param(modifier: Modifier = Modifier, icon: Painter, text: String, compactStyle: Boolean) {
+fun Param(
+    modifier: Modifier = Modifier,
+    icon: Painter,
+    text: String,
+    compactStyle: Boolean,
+) {
     Container(
         modifier = modifier.animateContentSize(),
         compactStyle = compactStyle,
@@ -147,11 +159,12 @@ fun Param(modifier: Modifier = Modifier, icon: Painter, text: String, compactSty
         Text(
             modifier = Modifier.testTag("recipe_info_text"),
             text = text,
-            style = if (compactStyle) {
-                MaterialTheme.typography.bodyMedium
-            } else {
-                MaterialTheme.typography.headlineSmall
-            },
+            style =
+                if (compactStyle) {
+                    MaterialTheme.typography.bodyMedium
+                } else {
+                    MaterialTheme.typography.headlineSmall
+                },
         )
     }
 }
@@ -183,97 +196,99 @@ fun Container(
 
 @Composable
 @Preview
-fun RecipeInfoPreview() {
+private fun RecipeInfoPreview() {
     RecipeInfo(
-        steps = listOf(
-            Step(
-                name = stringResource(R.string.prepopulate_step_coffee),
-                value = 30.0f,
-                time = 5.toMillis(),
-                type = StepType.ADD_COFFEE,
+        steps =
+            listOf(
+                Step(
+                    name = stringResource(R.string.prepopulate_step_coffee),
+                    value = 30.0f,
+                    time = 5.toMillis(),
+                    type = StepType.ADD_COFFEE,
+                ),
+                Step(
+                    name = stringResource(R.string.prepopulate_step_water),
+                    value = 60.0f,
+                    time = 5.toMillis(),
+                    type = StepType.WATER,
+                ),
+                Step(
+                    name = stringResource(R.string.prepopulate_step_swirl),
+                    time = 5.toMillis(),
+                    type = StepType.OTHER,
+                ),
+                Step(
+                    name = stringResource(R.string.prepopulate_step_wait),
+                    time = 35.toMillis(),
+                    type = StepType.WAIT,
+                ),
+                Step(
+                    name = stringResource(R.string.prepopulate_step_water),
+                    time = 30.toMillis(),
+                    type = StepType.WATER,
+                    value = 240.0f,
+                ),
+                Step(
+                    name = stringResource(R.string.prepopulate_step_water),
+                    time = 30.toMillis(),
+                    type = StepType.WATER,
+                    value = 200.0f,
+                ),
+                Step(
+                    name = stringResource(R.string.prepopulate_step_swirl),
+                    time = 5.toMillis(),
+                    type = StepType.OTHER,
+                ),
             ),
-            Step(
-                name = stringResource(R.string.prepopulate_step_water),
-                value = 60.0f,
-                time = 5.toMillis(),
-                type = StepType.WATER,
-            ),
-            Step(
-                name = stringResource(R.string.prepopulate_step_swirl),
-                time = 5.toMillis(),
-                type = StepType.OTHER,
-            ),
-            Step(
-                name = stringResource(R.string.prepopulate_step_wait),
-                time = 35.toMillis(),
-                type = StepType.WAIT,
-            ),
-            Step(
-                name = stringResource(R.string.prepopulate_step_water),
-                time = 30.toMillis(),
-                type = StepType.WATER,
-                value = 240.0f,
-            ),
-            Step(
-                name = stringResource(R.string.prepopulate_step_water),
-                time = 30.toMillis(),
-                type = StepType.WATER,
-                value = 200.0f,
-            ),
-            Step(
-                name = stringResource(R.string.prepopulate_step_swirl),
-                time = 5.toMillis(),
-                type = StepType.OTHER,
-            ),
-        ),
     )
 }
 
 @Composable
 @Preview
-fun RecipeInfoCompactPreview() {
+private fun RecipeInfoCompactPreview() {
     RecipeInfo(
         compactStyle = true,
-        steps = listOf(
-            Step(
-                name = stringResource(R.string.prepopulate_step_coffee),
-                value = 30.0f,
-                time = 5.toMillis(),
-                type = StepType.ADD_COFFEE,
+        steps =
+            listOf(
+                Step(
+                    name = stringResource(R.string.prepopulate_step_coffee),
+                    value = 30.0f,
+                    time = 5.toMillis(),
+                    type = StepType.ADD_COFFEE,
+                ),
+                Step(
+                    name = stringResource(R.string.prepopulate_step_water),
+                    value = 60.0f,
+                    time = 5.toMillis(),
+                    type = StepType.WATER,
+                ),
+                Step(
+                    name = stringResource(R.string.prepopulate_step_swirl),
+                    time = 5.toMillis(),
+                    type = StepType.OTHER,
+                ),
+                Step(
+                    name = stringResource(R.string.prepopulate_step_wait),
+                    time = 35.toMillis(),
+                    type = StepType.WAIT,
+                ),
+                Step(
+                    name = stringResource(R.string.prepopulate_step_water),
+                    time = 30.toMillis(),
+                    type = StepType.WATER,
+                    value = 240.0f,
+                ),
+                Step(
+                    name = stringResource(R.string.prepopulate_step_water),
+                    time = 30.toMillis(),
+                    type = StepType.WATER,
+                    value = 200.0f,
+                ),
+                Step(
+                    name = stringResource(R.string.prepopulate_step_swirl),
+                    time = 5.toMillis(),
+                    type = StepType.OTHER,
+                ),
             ),
-            Step(
-                name = stringResource(R.string.prepopulate_step_water),
-                value = 60.0f,
-                time = 5.toMillis(),
-                type = StepType.WATER,
-            ),
-            Step(
-                name = stringResource(R.string.prepopulate_step_swirl),
-                time = 5.toMillis(),
-                type = StepType.OTHER,
-            ),
-            Step(
-                name = stringResource(R.string.prepopulate_step_wait),
-                time = 35.toMillis(),
-                type = StepType.WAIT,
-            ),
-            Step(
-                name = stringResource(R.string.prepopulate_step_water),
-                time = 30.toMillis(),
-                type = StepType.WATER,
-                value = 240.0f,
-            ),
-            Step(
-                name = stringResource(R.string.prepopulate_step_water),
-                time = 30.toMillis(),
-                type = StepType.WATER,
-                value = 200.0f,
-            ),
-            Step(
-                name = stringResource(R.string.prepopulate_step_swirl),
-                time = 5.toMillis(),
-                type = StepType.OTHER,
-            ),
-        ),
     )
 }

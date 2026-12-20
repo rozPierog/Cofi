@@ -109,21 +109,23 @@ fun InsetAwareTopAppBar(
     Surface(
         color = Color.Transparent,
         shadowElevation = elevation * scrollFraction,
-        modifier = modifier.drawBehind {
-            drawRect(appBarContainerColor)
-        },
+        modifier =
+            modifier.drawBehind {
+                drawRect(appBarContainerColor)
+            },
     ) {
         LargeFlexibleTopAppBar(
             title = title,
             navigationIcon = navigationIcon,
             actions = actions,
-            modifier = Modifier
-                .statusBarsPadding()
-                .padding(
-                    WindowInsets.navigationBars
-                        .only(WindowInsetsSides.End + WindowInsetsSides.Start)
-                        .asPaddingValues(),
-                ),
+            modifier =
+                Modifier
+                    .statusBarsPadding()
+                    .padding(
+                        WindowInsets.navigationBars
+                            .only(WindowInsetsSides.End + WindowInsetsSides.Start)
+                            .asPaddingValues(),
+                    ),
             scrollBehavior = scrollBehavior,
         )
     }
@@ -131,6 +133,6 @@ fun InsetAwareTopAppBar(
 
 @Composable
 @Preview
-fun PiPAwareAppBarPreview() {
+private fun PiPAwareAppBarPreview() {
     InsetAwareTopAppBar(title = { Text(text = "test") })
 }

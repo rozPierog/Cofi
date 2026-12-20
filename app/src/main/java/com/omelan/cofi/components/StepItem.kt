@@ -54,44 +54,44 @@ fun StepListItem(
     val context = LocalContext.current
     val icon = AnimatedImageVector.animatedVectorResource(R.drawable.step_done_anim)
     var atEnd by remember { mutableStateOf(false) }
-    val painter = when (stepProgress) {
-        StepProgress.Current, StepProgress.Done -> rememberAnimatedVectorPainter(icon, atEnd)
-        StepProgress.Upcoming -> painterResource(id = step.type.iconRes)
-    }
+    val painter =
+        when (stepProgress) {
+            StepProgress.Current, StepProgress.Done -> rememberAnimatedVectorPainter(icon, atEnd)
+            StepProgress.Upcoming -> painterResource(id = step.type.iconRes)
+        }
     LaunchedEffect(stepProgress) {
         atEnd = stepProgress == StepProgress.Done
     }
     Row(
-        modifier = modifier
-            .clip(shape.shape)
-            .combinedClickable(
-                onClick = {
-                    if (onClick == null) {
-                        onLongClick?.let {
-                            Toast
-                                .makeText(
-                                    context,
-                                    R.string.recipe_details_change_step_toast,
-                                    Toast.LENGTH_SHORT,
-                                )
-                                .show()
+        modifier =
+            modifier
+                .clip(shape.shape)
+                .combinedClickable(
+                    onClick = {
+                        if (onClick == null) {
+                            onLongClick?.let {
+                                Toast
+                                    .makeText(
+                                        context,
+                                        R.string.recipe_details_change_step_toast,
+                                        Toast.LENGTH_SHORT,
+                                    ).show()
+                            }
+                        } else {
+                            onClick(step)
                         }
-                    } else {
-                        onClick(step)
-                    }
-                },
-                onLongClick = { onLongClick?.let { it(step) } },
-                indication = ripple(),
-                hapticFeedbackEnabled = true,
-                enabled = onLongClick != null || onClick != null,
-                role = Role.Button,
-                interactionSource = remember { MutableInteractionSource() },
-            )
-            .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.surfaceContainer)
-            .padding(horizontal = Spacing.medium, vertical = Spacing.small)
-            .heightIn(min = 42.dp)
-            .padding(vertical = Spacing.small),
+                    },
+                    onLongClick = { onLongClick?.let { it(step) } },
+                    indication = ripple(),
+                    hapticFeedbackEnabled = true,
+                    enabled = onLongClick != null || onClick != null,
+                    role = Role.Button,
+                    interactionSource = remember { MutableInteractionSource() },
+                ).fillMaxWidth()
+                .background(MaterialTheme.colorScheme.surfaceContainer)
+                .padding(horizontal = Spacing.medium, vertical = Spacing.small)
+                .heightIn(min = 42.dp)
+                .padding(vertical = Spacing.small),
         Arrangement.Center,
         Alignment.CenterVertically,
     ) {
@@ -105,9 +105,10 @@ fun StepListItem(
             text = step.name,
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurface,
-            modifier = Modifier
-                .weight(1f, true)
-                .padding(horizontal = Spacing.small),
+            modifier =
+                Modifier
+                    .weight(1f, true)
+                    .padding(horizontal = Spacing.small),
         )
         if (step.value != null) {
             Text(
@@ -116,7 +117,6 @@ fun StepListItem(
                 color = MaterialTheme.colorScheme.onSurface,
                 fontWeight = FontWeight.SemiBold,
                 modifier = Modifier.padding(horizontal = Spacing.small),
-
             )
         }
         if (step.time != null) {
@@ -133,33 +133,36 @@ fun StepListItem(
 
 @Preview
 @Composable
-fun StepListItemPreview() {
+private fun StepListItemPreview() {
     StepListItem(
-        step = Step(
-            id = 0,
-            name = "Somebody once told me the world is gonna roll me I ain't the sharpest " +
-                "tool in the shed She was looking kind of dumb with her finger and her thumb " +
-                "In the shape of an \"L\" on her forehead",
-            time = 35.toMillis(),
-            type = StepType.WATER,
-            value = 60.0f,
-            orderInRecipe = 0,
-        ),
+        step =
+            Step(
+                id = 0,
+                name =
+                    "Somebody once told me the world is gonna roll me I ain't the sharpest " +
+                        "tool in the shed She was looking kind of dumb with her finger and her thumb " +
+                        "In the shape of an \"L\" on her forehead",
+                time = 35.toMillis(),
+                type = StepType.WATER,
+                value = 60.0f,
+                orderInRecipe = 0,
+            ),
         stepProgress = StepProgress.Current,
     )
 }
 
 @Preview
 @Composable
-fun StepListItemPreviewShort() {
+private fun StepListItemPreviewShort() {
     StepListItem(
-        step = Step(
-            id = 0,
-            name = "Somebody once told",
-            time = 35.toMillis(),
-            type = StepType.WAIT,
-            orderInRecipe = 0,
-        ),
+        step =
+            Step(
+                id = 0,
+                name = "Somebody once told",
+                time = 35.toMillis(),
+                type = StepType.WAIT,
+                orderInRecipe = 0,
+            ),
         onLongClick = {},
         stepProgress = StepProgress.Current,
     )

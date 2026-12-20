@@ -6,7 +6,6 @@ import com.omelan.cofi.share.utils.toStringDuration
 import junit.framework.TestCase
 
 class NumberUtilsKtTest : TestCase() {
-
     fun testToMillis() {
         val testInt = 4
         val expectedMillis = 4000

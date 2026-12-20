@@ -20,7 +20,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.omelan.cofi.ui.*
 
-enum class ItemShape(val shape: RoundedCornerShape) {
+enum class ItemShape(
+    val shape: RoundedCornerShape,
+) {
     First(firstItem),
     Middle(middleItem),
     Last(lastItem),
@@ -44,8 +46,7 @@ fun ListItemBackground(
                 .clickable(
                     onClick = onClick,
                     role = Role.Button,
-                )
-                .padding(contentPadding),
+                ).padding(contentPadding),
             content = content,
         )
     }
@@ -68,16 +69,18 @@ fun ListItem(
         onClick = { onPress() },
     ) {
         Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = Spacing.medium),
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = Spacing.medium),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            val modifier = Modifier
-                .clip(RoundedCornerShape(100))
-                .background(MaterialTheme.colorScheme.primaryContainer)
-                .padding(Spacing.normal)
-                .size(28.dp)
+            val modifier =
+                Modifier
+                    .clip(RoundedCornerShape(100))
+                    .background(MaterialTheme.colorScheme.primaryContainer)
+                    .padding(Spacing.normal)
+                    .size(28.dp)
             if (iconVector != null) {
                 Icon(
                     imageVector = iconVector,
@@ -94,10 +97,11 @@ fun ListItem(
                 )
             }
             Column(
-                modifier = Modifier.padding(
-                    vertical = Spacing.big,
-                    horizontal = Spacing.medium,
-                ),
+                modifier =
+                    Modifier.padding(
+                        vertical = Spacing.big,
+                        horizontal = Spacing.medium,
+                    ),
                 verticalArrangement = Arrangement.Center,
             ) {
                 Text(

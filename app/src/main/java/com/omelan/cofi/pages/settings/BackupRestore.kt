@@ -41,7 +41,10 @@ import java.util.Calendar
 import java.util.Locale
 
 @Composable
-fun BackupRestoreSettings(goBack: () -> Unit, goToRoot: () -> Unit) {
+fun BackupRestoreSettings(
+    goBack: () -> Unit,
+    goToRoot: () -> Unit,
+) {
     val context = LocalContext.current
     val snackbarState = remember { SnackbarHostState() }
     var showDefaultRecipeDialog by remember { mutableStateOf(false) }
@@ -89,14 +92,16 @@ fun BackupRestoreSettings(goBack: () -> Unit, goToRoot: () -> Unit) {
         },
     ) {
         LazyColumn(
-            modifier = Modifier
-                .nestedScroll(appBarBehavior.nestedScrollConnection)
-                .fillMaxSize(),
-            contentPadding = getDefaultPadding(
-                paddingValues = it,
-                additionalStartPadding = 0.dp,
-                additionalEndPadding = 0.dp,
-            ),
+            modifier =
+                Modifier
+                    .nestedScroll(appBarBehavior.nestedScrollConnection)
+                    .fillMaxSize(),
+            contentPadding =
+                getDefaultPadding(
+                    paddingValues = it,
+                    additionalStartPadding = 0.dp,
+                    additionalEndPadding = 0.dp,
+                ),
         ) {
             item {
                 ListItem(
@@ -104,9 +109,10 @@ fun BackupRestoreSettings(goBack: () -> Unit, goToRoot: () -> Unit) {
                         Text(text = stringResource(id = R.string.settings_addDefault))
                     },
                     leadingContent = { Icon(Icons.Rounded.AddCircle, contentDescription = null) },
-                    modifier = Modifier.settingsItemModifier(
-                        onClick = { showDefaultRecipeDialog = true },
-                    ),
+                    modifier =
+                        Modifier.settingsItemModifier(
+                            onClick = { showDefaultRecipeDialog = true },
+                        ),
                 )
                 if (showDefaultRecipeDialog) {
                     DefaultRecipesDialog(dismiss = { showDefaultRecipeDialog = false })
@@ -123,9 +129,10 @@ fun BackupRestoreSettings(goBack: () -> Unit, goToRoot: () -> Unit) {
                             contentDescription = null,
                         )
                     },
-                    modifier = Modifier.settingsItemModifier(
-                        onClick = { showBackupDialog = true },
-                    ),
+                    modifier =
+                        Modifier.settingsItemModifier(
+                            onClick = { showBackupDialog = true },
+                        ),
                 )
                 if (showBackupDialog) {
                     BackupDialog(
@@ -201,14 +208,18 @@ fun RestoreListItem(afterRestore: (numberOfRestored: Int) -> Unit) {
                 contentDescription = null,
             )
         },
-        modifier = Modifier.settingsItemModifier(
-            onClick = { launcher.launch(arrayOf("application/json")) },
-        ),
+        modifier =
+            Modifier.settingsItemModifier(
+                onClick = { launcher.launch(arrayOf("application/json")) },
+            ),
     )
 }
 
 @Composable
-fun BackupDialog(dismiss: () -> Unit, afterBackup: (numberOfBackups: Int) -> Unit) {
+fun BackupDialog(
+    dismiss: () -> Unit,
+    afterBackup: (numberOfBackups: Int) -> Unit,
+) {
     val recipesToBackup = remember { mutableStateListOf<Recipe>() }
     val context = LocalContext.current
     val db = AppDatabase.getInstance(context)
@@ -223,23 +234,24 @@ fun BackupDialog(dismiss: () -> Unit, afterBackup: (numberOfBackups: Int) -> Uni
         return
     }
     val stepsWithRecipeId = steps.groupBy { it.recipeId }
-    val launcher = rememberLauncherForActivityResult(CreateDocument("application/json")) {
-        if (it == null) {
-            return@rememberLauncherForActivityResult
-        }
-        val contentResolver = context.contentResolver
-        contentResolver.openOutputStream(it).use { outputStream ->
-            if (outputStream == null) return@rememberLauncherForActivityResult
-            val jsonArray = JSONArray()
-            recipesToBackup.forEach { recipe ->
-                jsonArray.put(recipe.serialize(stepsWithRecipeId[recipe.id]))
+    val launcher =
+        rememberLauncherForActivityResult(CreateDocument("application/json")) {
+            if (it == null) {
+                return@rememberLauncherForActivityResult
             }
-            outputStream.write(jsonArray.toString(2).toByteArray())
-            outputStream.close()
+            val contentResolver = context.contentResolver
+            contentResolver.openOutputStream(it).use { outputStream ->
+                if (outputStream == null) return@rememberLauncherForActivityResult
+                val jsonArray = JSONArray()
+                recipesToBackup.forEach { recipe ->
+                    jsonArray.put(recipe.serialize(stepsWithRecipeId[recipe.id]))
+                }
+                outputStream.write(jsonArray.toString(2).toByteArray())
+                outputStream.close()
+            }
+            afterBackup(recipesToBackup.size)
+            dismiss()
         }
-        afterBackup(recipesToBackup.size)
-        dismiss()
-    }
 
     Material3Dialog(
         onDismissRequest = dismiss,
@@ -265,8 +277,9 @@ fun BackupDialog(dismiss: () -> Unit, afterBackup: (numberOfBackups: Int) -> Uni
                 }
                 ListItem(
                     content = { Text(it.name) },
-                    modifier = Modifier
-                        .selectable(selected = isSelected, onClick = onCheck),
+                    modifier =
+                        Modifier
+                            .selectable(selected = isSelected, onClick = onCheck),
                     leadingContent = {
                         Checkbox(checked = isSelected, onCheckedChange = { onCheck() })
                     },
@@ -293,23 +306,26 @@ fun DefaultRecipesDialog(dismiss: () -> Unit) {
         isBusy = isBusy,
         onSave = {
             isBusy = true
-            val jobs = recipesToAdd.map { recipeToPrepopulate ->
-                val job = coroutineScope.launch {
-                    val newRecipeEntity = recipeToPrepopulate.copy(id = 0)
-                    val newRecipeId = db.recipeDao().insertRecipe(newRecipeEntity)
-                    val stepsOfOriginalRecipe = steps[recipeToPrepopulate.id]
-                    stepsOfOriginalRecipe?.let { originalSteps ->
-                        val newStepsEntities = originalSteps.map { originalStep ->
-                            originalStep.copy(
-                                id = 0,
-                                recipeId = newRecipeId.toInt(),
-                            )
+            val jobs =
+                recipesToAdd.map { recipeToPrepopulate ->
+                    val job =
+                        coroutineScope.launch {
+                            val newRecipeEntity = recipeToPrepopulate.copy(id = 0)
+                            val newRecipeId = db.recipeDao().insertRecipe(newRecipeEntity)
+                            val stepsOfOriginalRecipe = steps[recipeToPrepopulate.id]
+                            stepsOfOriginalRecipe?.let { originalSteps ->
+                                val newStepsEntities =
+                                    originalSteps.map { originalStep ->
+                                        originalStep.copy(
+                                            id = 0,
+                                            recipeId = newRecipeId.toInt(),
+                                        )
+                                    }
+                                db.stepDao().insertAll(newStepsEntities)
+                            }
                         }
-                        db.stepDao().insertAll(newStepsEntities)
-                    }
+                    return@map job
                 }
-                return@map job
-            }
             coroutineScope.launch {
                 jobs.joinAll()
                 isBusy = false
@@ -328,11 +344,12 @@ fun DefaultRecipesDialog(dismiss: () -> Unit) {
                     }
                     ListItem(
                         content = { Text(it.name) },
-                        modifier = Modifier.selectable(
-                            selected = isSelected,
-                            onClick = onCheck,
-                            enabled = !isBusy,
-                        ),
+                        modifier =
+                            Modifier.selectable(
+                                selected = isSelected,
+                                onClick = onCheck,
+                                enabled = !isBusy,
+                            ),
                         leadingContent = {
                             Checkbox(
                                 checked = isSelected,
@@ -358,6 +375,6 @@ fun DefaultRecipesDialog(dismiss: () -> Unit) {
 @ExperimentalMaterial3Api
 @Preview
 @Composable
-fun BackupRestoreSettingsPreview() {
+private fun BackupRestoreSettingsPreview() {
     BackupRestoreSettings(goBack = {}, goToRoot = {})
 }

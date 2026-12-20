@@ -70,7 +70,7 @@ fun RecipeListInfoBox(
 
 @Preview
 @Composable
-fun RecipeListInfoBoxPreview() {
+private fun RecipeListInfoBoxPreview() {
     var isVisible by remember { mutableStateOf(true) }
     Column {
         if (isVisible) {

@@ -26,28 +26,31 @@ class RecipeDetailsTest {
     @get:Rule
     val composeTestRule = createComposeRule()
 
-    private val testRecipe = Recipe(
-        id = 0,
-        description = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed egestas nisi " +
-            "vel est malesuada, in tincidunt ligula lacinia. Maecenas sed sem non nisl " +
-            "commodo ullamcorper. Donec euismod volutpat magna, nec dapibus augue rutrum et. " +
-            "Cras ligula erat, tempus quis nibh vel, sagittis gravida leo. Mauris quis " +
-            "leo erat. Aliquam tincidunt sagittis tempor. Sed id finibus urna. Praesent " +
-            "at nulla aliquet, molestie magna at, mattis tortor. Aenean eleifend justo ipsum," +
-            " sed convallis lectus viverra at. ",
-        name = "Test Recipe",
-        recipeIcon = RecipeIcon.AeroPress,
-        lastFinished = 0L,
-    )
+    private val testRecipe =
+        Recipe(
+            id = 0,
+            description =
+                "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed egestas nisi " +
+                    "vel est malesuada, in tincidunt ligula lacinia. Maecenas sed sem non nisl " +
+                    "commodo ullamcorper. Donec euismod volutpat magna, nec dapibus augue rutrum et. " +
+                    "Cras ligula erat, tempus quis nibh vel, sagittis gravida leo. Mauris quis " +
+                    "leo erat. Aliquam tincidunt sagittis tempor. Sed id finibus urna. Praesent " +
+                    "at nulla aliquet, molestie magna at, mattis tortor. Aenean eleifend justo ipsum," +
+                    " sed convallis lectus viverra at. ",
+            name = "Test Recipe",
+            recipeIcon = RecipeIcon.AeroPress,
+            lastFinished = 0L,
+        )
 
-    private val testStep = Step(
-        id = 0,
-        name = "Step without time",
-        time = null,
-        recipeId = 0,
-        orderInRecipe = 0,
-        type = StepType.OTHER,
-    )
+    private val testStep =
+        Step(
+            id = 0,
+            name = "Step without time",
+            time = null,
+            recipeId = 0,
+            orderInRecipe = 0,
+            type = StepType.OTHER,
+        )
 
     @ExperimentalComposeUiApi
     @Test
@@ -103,13 +106,15 @@ class RecipeDetailsTest {
                 }
             }
         }
-        composeTestRule.onNodeWithTag("recipe_start")
+        composeTestRule
+            .onNodeWithTag("recipe_start")
             .assertIsToggleable()
             .assertIsOff()
             .performClick()
         composeTestRule.mainClock.autoAdvance = false
         composeTestRule.mainClock.advanceTimeBy(100)
-        composeTestRule.onNodeWithTag("recipe_start")
+        composeTestRule
+            .onNodeWithTag("recipe_start")
             .assertIsToggleable()
             .assertIsOn()
     }
@@ -130,13 +135,15 @@ class RecipeDetailsTest {
                 }
             }
         }
-        composeTestRule.onNodeWithTag("recipe_start")
+        composeTestRule
+            .onNodeWithTag("recipe_start")
             .assertIsToggleable()
             .assertIsOff()
             .performClick()
         composeTestRule.mainClock.autoAdvance = false
         composeTestRule.mainClock.advanceTimeBy(100)
-        composeTestRule.onNodeWithTag("recipe_start")
+        composeTestRule
+            .onNodeWithTag("recipe_start")
             .assertIsToggleable()
             .assertIsOff()
     }
@@ -161,7 +168,8 @@ class RecipeDetailsTest {
         composeTestRule.onNodeWithTag("recipe_timer").assertExists()
         composeTestRule.onNodeWithTag("recipe_description").assertExists()
         composeTestRule.onNodeWithTag("recipe_step").assertExists()
-        composeTestRule.onNodeWithTag("recipe_start")
+        composeTestRule
+            .onNodeWithTag("recipe_start")
             .assertIsToggleable()
             .assertIsOff()
 //            .performClick()

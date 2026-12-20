@@ -43,13 +43,14 @@ class TimerTest {
     @SuppressLint("UnrememberedAnimatable")
     @Test
     fun testOnCoffee() {
-        val step = Step(
-            name = "Test",
-            time = 5000,
-            type = StepType.ADD_COFFEE,
-            value = 500f,
-            orderInRecipe = 0,
-        )
+        val step =
+            Step(
+                name = "Test",
+                time = 5000,
+                type = StepType.ADD_COFFEE,
+                value = 500f,
+                orderInRecipe = 0,
+            )
         composeTestRule.setContent {
             CofiTheme {
                 Timer(

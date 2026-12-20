@@ -333,7 +333,7 @@ private fun SliderWithValue(
 
 @Composable
 @Preview(showBackground = true)
-fun RatioBottomSheetPreview() {
+private fun RatioBottomSheetPreview() {
     MaterialTheme {
         Column {
             ManualContent(

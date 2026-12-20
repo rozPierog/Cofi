@@ -97,8 +97,10 @@ private val darkScheme by lazy {
 
 @RequiresApi(Build.VERSION_CODES.S)
 @Composable
-fun getMaterialYouPallets(context: Context, darkMode: Boolean) =
-    if (darkMode) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+fun getMaterialYouPallets(
+    context: Context,
+    darkMode: Boolean,
+) = if (darkMode) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
 
 @Composable
 fun CofiTheme(
@@ -110,10 +112,11 @@ fun CofiTheme(
     val dynamicThemeEnabled by dataStore.getDynamicThemeSetting().collectAsState(
         DYNAMIC_THEME_DEFAULT_VALUE,
     )
-    val colors = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && dynamicThemeEnabled) {
-        getMaterialYouPallets(context, isDarkMode)
-    } else {
-        if (isDarkMode) darkScheme else lightScheme
-    }
+    val colors =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && dynamicThemeEnabled) {
+            getMaterialYouPallets(context, isDarkMode)
+        } else {
+            if (isDarkMode) darkScheme else lightScheme
+        }
     MaterialExpressiveTheme(colorScheme = colors, content = content)
 }

@@ -395,13 +395,13 @@ fun PillButton(
 
 @Composable
 @Preview
-fun StepAddCardPreview() {
+private fun StepAddCardPreview() {
     StepAddCard(save = {}, orderInRecipe = 0, recipeId = 0, isFirst = true)
 }
 
 @Composable
 @Preview
-fun StepAddCardPreviewExpanded() {
+private fun StepAddCardPreviewExpanded() {
     StepAddCard(
         save = {},
         orderInRecipe = 0,

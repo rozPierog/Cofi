@@ -123,10 +123,11 @@ fun OutlinedNumbersField(
 
             onValueChange(newText)
         },
-        keyboardOptions = KeyboardOptions(
-            keyboardType = KeyboardType.Decimal,
-            imeAction = imeAction,
-        ),
+        keyboardOptions =
+            KeyboardOptions(
+                keyboardType = KeyboardType.Decimal,
+                imeAction = imeAction,
+            ),
         keyboardActions = keyboardActions,
         modifier = modifier,
     )

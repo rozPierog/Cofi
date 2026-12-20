@@ -54,9 +54,10 @@ fun Track(
     val isWavyTimerEnabled by dataStore.getWavyTimerSetting().collectAsState(
         initial = NEXT_STEP_ENABLED_DEFAULT_VALUE,
     )
-    val stroke = with(LocalDensity.current) {
-        Stroke(width = strokeWidth.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
-    }
+    val stroke =
+        with(LocalDensity.current) {
+            Stroke(width = strokeWidth.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
+        }
     val waveSpeed =
         MathUtils.clamp(stepLength * 2f, 5f, 50f)
     if (isWavyTimerEnabled) {
@@ -92,16 +93,18 @@ fun Timer(
     weightMultiplier: Float = 1.0f,
     timeMultiplier: Float = 1.0f,
 ) {
-    val strokeWidth = if (isInPiP) {
-        8.dp
-    } else {
-        12.dp
-    }
-    val calculatedAnimatedProgress = remember {
-        derivedStateOf {
-            animatedProgressValue.value * timeMultiplier
+    val strokeWidth =
+        if (isInPiP) {
+            8.dp
+        } else {
+            12.dp
         }
-    }
+    val calculatedAnimatedProgress =
+        remember {
+            derivedStateOf {
+                animatedProgressValue.value * timeMultiplier
+            }
+        }
 
     Box(
         contentAlignment = Alignment.Center,
@@ -113,9 +116,10 @@ fun Timer(
             exit = fadeOut(),
         ) {
             RecipeInfo(
-                modifier = Modifier
-                    .aspectRatio(1f)
-                    .fillMaxSize(),
+                modifier =
+                    Modifier
+                        .aspectRatio(1f)
+                        .fillMaxSize(),
                 steps = allSteps,
                 timeMultiplier = timeMultiplier,
                 weightMultiplier = weightMultiplier,
@@ -123,19 +127,21 @@ fun Timer(
         }
         AnimatedVisibility(visible = isDone, enter = fadeIn(), exit = fadeOut()) {
             Column(
-                modifier = Modifier
-                    .padding(strokeWidth)
-                    .animateContentSize(),
+                modifier =
+                    Modifier
+                        .padding(strokeWidth)
+                        .animateContentSize(),
                 verticalArrangement = Arrangement.Center,
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Text(
                     text = stringResource(id = R.string.timer_enjoy),
-                    style = if (isInPiP) {
-                        MaterialTheme.typography.titleLargeEmphasized
-                    } else {
-                        MaterialTheme.typography.headlineMediumEmphasized
-                    },
+                    style =
+                        if (isInPiP) {
+                            MaterialTheme.typography.titleLargeEmphasized
+                        } else {
+                            MaterialTheme.typography.headlineMediumEmphasized
+                        },
                     maxLines = if (isInPiP) 2 else Int.MAX_VALUE,
                     fontWeight = FontWeight.SemiBold,
                     textAlign = TextAlign.Center,
@@ -148,9 +154,10 @@ fun Timer(
                 Icon(
                     painter = painterResource(id = R.drawable.ic_coffee),
                     contentDescription = "",
-                    modifier = Modifier
-                        .size(if (isInPiP) 24.dp else 48.dp)
-                        .animateContentSize(),
+                    modifier =
+                        Modifier
+                            .size(if (isInPiP) 24.dp else 48.dp)
+                            .animateContentSize(),
                 )
             }
         }
@@ -160,12 +167,13 @@ fun Timer(
             exit = fadeOut(),
         ) {
             Column(
-                modifier = Modifier
-                    .padding(strokeWidth)
-                    .aspectRatio(1f)
-                    .align(Alignment.Center)
-                    .fillMaxSize()
-                    .animateContentSize(),
+                modifier =
+                    Modifier
+                        .padding(strokeWidth)
+                        .aspectRatio(1f)
+                        .align(Alignment.Center)
+                        .fillMaxSize()
+                        .animateContentSize(),
                 Arrangement.Center,
                 Alignment.CenterHorizontally,
             ) {
@@ -181,16 +189,18 @@ fun Timer(
                             text = it,
                             color = MaterialTheme.colorScheme.onSurface,
                             maxLines = if (isInPiP) 2 else Int.MAX_VALUE,
-                            style = if (isInPiP) {
-                                MaterialTheme.typography.bodyMediumEmphasized
-                            } else {
-                                MaterialTheme.typography.headlineMediumEmphasized
-                            },
+                            style =
+                                if (isInPiP) {
+                                    MaterialTheme.typography.bodyMediumEmphasized
+                                } else {
+                                    MaterialTheme.typography.headlineMediumEmphasized
+                                },
                             fontWeight = FontWeight.SemiBold,
                             textAlign = TextAlign.Center,
                             overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier
-                                .testTag("timer_duration"),
+                            modifier =
+                                Modifier
+                                    .testTag("timer_duration"),
                         )
                     }
                     HorizontalDivider(color = MaterialTheme.colorScheme.primaryContainer)
@@ -202,13 +212,14 @@ fun Timer(
                         Text(
                             text = it,
                             color = MaterialTheme.colorScheme.onSurface,
-                            style = if (isInPiP) {
-                                MaterialTheme.typography.titleSmall
-                            } else {
-                                MaterialTheme.typography.titleLarge
-                            }.copy(
-                                textMotion = TextMotion.Animated,
-                            ),
+                            style =
+                                if (isInPiP) {
+                                    MaterialTheme.typography.titleSmall
+                                } else {
+                                    MaterialTheme.typography.titleLarge
+                                }.copy(
+                                    textMotion = TextMotion.Animated,
+                                ),
                             fontWeight = FontWeight.Light,
                             textAlign = TextAlign.Center,
                             maxLines = if (isInPiP) 1 else Int.MAX_VALUE,
@@ -231,16 +242,18 @@ fun Timer(
                             overflow = TextOverflow.Ellipsis,
                             textAlign = TextAlign.Center,
                             fontWeight = FontWeight.Bold,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .testTag("timer_value"),
-                            style = if (isInPiP) {
-                                MaterialTheme.typography.titleLargeEmphasized
-                            } else {
-                                MaterialTheme.typography.headlineMediumEmphasized
-                            }.copy(
-                                textMotion = TextMotion.Animated,
-                            ),
+                            modifier =
+                                Modifier
+                                    .fillMaxWidth()
+                                    .testTag("timer_value"),
+                            style =
+                                if (isInPiP) {
+                                    MaterialTheme.typography.titleLargeEmphasized
+                                } else {
+                                    MaterialTheme.typography.headlineMediumEmphasized
+                                }.copy(
+                                    textMotion = TextMotion.Animated,
+                                ),
                         )
                     }
                 }
@@ -258,17 +271,19 @@ fun Timer(
 @SuppressLint("UnrememberedAnimatable")
 @Preview
 @Composable
-fun TimerPreview() {
+private fun TimerPreview() {
     val animatedProgressValue = remember { Animatable(0.80f) }
     Timer(
-        currentStep = Step(
-            id = 1,
-            name = "ExperimentalAnimatedInsets ExperimentalAnimatedInsets " +
-                "ExperimentalAnimatedInsets ExperimentalAnimatedInsets",
-            time = 5 * 1000,
-            type = StepType.OTHER,
-            orderInRecipe = 0,
-        ),
+        currentStep =
+            Step(
+                id = 1,
+                name =
+                    "ExperimentalAnimatedInsets ExperimentalAnimatedInsets " +
+                        "ExperimentalAnimatedInsets ExperimentalAnimatedInsets",
+                time = 5 * 1000,
+                type = StepType.OTHER,
+                orderInRecipe = 0,
+            ),
         animatedProgressValue = animatedProgressValue,
         animatedProgressColor = Animatable(green600),
         isInPiP = false,
@@ -279,16 +294,17 @@ fun TimerPreview() {
 @SuppressLint("UnrememberedAnimatable")
 @Preview(widthDp = 150, showBackground = true)
 @Composable
-fun TimerPreviewPiP() {
+private fun TimerPreviewPiP() {
     Timer(
-        currentStep = Step(
-            id = 1,
-            name = "ExperimentalAnimatedInsets ExperimentalAnimatedInsets ",
-            time = 5 * 1000,
-            type = StepType.WATER,
-            value = 300.0f,
-            orderInRecipe = 0,
-        ),
+        currentStep =
+            Step(
+                id = 1,
+                name = "ExperimentalAnimatedInsets ExperimentalAnimatedInsets ",
+                time = 5 * 1000,
+                type = StepType.WATER,
+                value = 300.0f,
+                orderInRecipe = 0,
+            ),
         animatedProgressValue = Animatable(0.2f),
         animatedProgressColor = Animatable(StepType.WATER.color),
         isInPiP = true,
@@ -299,7 +315,7 @@ fun TimerPreviewPiP() {
 @SuppressLint("UnrememberedAnimatable")
 @Preview(showBackground = true)
 @Composable
-fun TimerPreviewDone() {
+private fun TimerPreviewDone() {
     Timer(
         currentStep = null,
         animatedProgressValue = Animatable(0.5f),
@@ -312,7 +328,7 @@ fun TimerPreviewDone() {
 @SuppressLint("UnrememberedAnimatable")
 @Preview(widthDp = 150, showBackground = true)
 @Composable
-fun TimerPreviewDonePip() {
+private fun TimerPreviewDonePip() {
     Timer(
         currentStep = null,
         animatedProgressValue = Animatable(0.5f),

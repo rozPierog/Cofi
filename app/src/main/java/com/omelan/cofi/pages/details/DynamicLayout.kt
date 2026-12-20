@@ -52,17 +52,17 @@ fun TabletLayout(
     isInPiP: Boolean,
 ) {
     Row(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
-            .padding(
-                if (isInPiP) {
-                    PaddingValues(0.dp)
-                } else {
-                    paddingValues
-                },
-            ),
-
+        modifier =
+            Modifier
+                .fillMaxSize()
+                .background(MaterialTheme.colorScheme.background)
+                .padding(
+                    if (isInPiP) {
+                        PaddingValues(0.dp)
+                    } else {
+                        paddingValues
+                    },
+                ),
         horizontalArrangement = Arrangement.Center,
     ) {
         timer(
@@ -99,14 +99,16 @@ fun PhoneLayout(
     lazyListState: LazyListState,
 ) {
     LazyColumn(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background),
-        contentPadding = if (isInPiP) {
-            PaddingValues(0.dp)
-        } else {
-            getDefaultPadding(paddingValues = paddingValues, FabType.Big)
-        },
+        modifier =
+            Modifier
+                .fillMaxSize()
+                .background(MaterialTheme.colorScheme.background),
+        contentPadding =
+            if (isInPiP) {
+                PaddingValues(0.dp)
+            } else {
+                getDefaultPadding(paddingValues = paddingValues, FabType.Big)
+            },
         state = lazyListState,
     ) {
         if (!isInPiP && (description != null)) {

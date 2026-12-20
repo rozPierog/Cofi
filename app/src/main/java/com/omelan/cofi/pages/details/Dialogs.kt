@@ -17,7 +17,10 @@ import com.omelan.cofi.share.model.Recipe
 import kotlinx.coroutines.launch
 
 @Composable
-fun rememberCopyAutomateLink(snackbarState: SnackbarHostState, recipe: Recipe): () -> Unit {
+fun rememberCopyAutomateLink(
+    snackbarState: SnackbarHostState,
+    recipe: Recipe,
+): () -> Unit {
     val clipboard = LocalClipboard.current
     val coroutineScope = rememberCoroutineScope()
     val snackbarMessage = stringResource(id = R.string.snackbar_copied)
@@ -32,7 +35,10 @@ fun rememberCopyAutomateLink(snackbarState: SnackbarHostState, recipe: Recipe): 
 }
 
 @Composable
-fun DirectLinkDialog(dismiss: () -> Unit, onConfirm: () -> Unit) {
+fun DirectLinkDialog(
+    dismiss: () -> Unit,
+    onConfirm: () -> Unit,
+) {
     AlertDialog(
         onDismissRequest = dismiss,
         confirmButton = {
@@ -61,7 +67,10 @@ fun DirectLinkDialog(dismiss: () -> Unit, onConfirm: () -> Unit) {
 }
 
 @Composable
-fun NotificationPermissionDialog(dismiss: () -> Unit, onConfirm: () -> Unit) {
+fun NotificationPermissionDialog(
+    dismiss: () -> Unit,
+    onConfirm: () -> Unit,
+) {
     AlertDialog(
         onDismissRequest = dismiss,
         confirmButton = {
@@ -91,12 +100,12 @@ fun NotificationPermissionDialog(dismiss: () -> Unit, onConfirm: () -> Unit) {
 
 @Preview
 @Composable
-fun NotificationPermissionDialogPreview() {
+private fun NotificationPermissionDialogPreview() {
     NotificationPermissionDialog(dismiss = { }, onConfirm = { })
 }
 
 @Preview
 @Composable
-fun DirectLinkDialogDialogPreview() {
+private fun DirectLinkDialogDialogPreview() {
     DirectLinkDialog(dismiss = { }, onConfirm = { })
 }

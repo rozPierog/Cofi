@@ -43,16 +43,19 @@ fun TimerSettings(goBack: () -> Unit) {
     val context = LocalContext.current
 
     val dataStore = DataStore(context)
-    val isStepSoundEnabled by dataStore.getStepChangeSoundSetting()
+    val isStepSoundEnabled by dataStore
+        .getStepChangeSoundSetting()
         .collectAsState(STEP_SOUND_DEFAULT_VALUE)
-    val isStepVibrationEnabled by dataStore.getStepChangeVibrationSetting()
+    val isStepVibrationEnabled by dataStore
+        .getStepChangeVibrationSetting()
         .collectAsState(STEP_VIBRATION_DEFAULT_VALUE)
     val isPiPEnabled by dataStore.getPiPSetting().collectAsState(PIP_DEFAULT_VALUE)
     val isBackgroundTimerEnabled by dataStore.getBackgroundTimerSetting().collectAsState(false)
     val isNextStepEnabled by dataStore.getNextStepSetting().collectAsState(
         NEXT_STEP_ENABLED_DEFAULT_VALUE,
     )
-    val combineWeightState by dataStore.getWeightSetting()
+    val combineWeightState by dataStore
+        .getWeightSetting()
         .collectAsState(COMBINE_WEIGHT_DEFAULT_VALUE)
     var showCombineWeightDialog by remember { mutableStateOf(false) }
     val coroutineScope = rememberCoroutineScope()
@@ -99,14 +102,16 @@ fun TimerSettings(goBack: () -> Unit) {
         },
     ) {
         LazyColumn(
-            modifier = Modifier
-                .nestedScroll(appBarBehavior.nestedScrollConnection)
-                .fillMaxSize(),
-            contentPadding = getDefaultPadding(
-                paddingValues = it,
-                additionalStartPadding = 0.dp,
-                additionalEndPadding = 0.dp,
-            ),
+            modifier =
+                Modifier
+                    .nestedScroll(appBarBehavior.nestedScrollConnection)
+                    .fillMaxSize(),
+            contentPadding =
+                getDefaultPadding(
+                    paddingValues = it,
+                    additionalStartPadding = 0.dp,
+                    additionalEndPadding = 0.dp,
+                ),
         ) {
             item {
                 ListItem(
@@ -119,12 +124,12 @@ fun TimerSettings(goBack: () -> Unit) {
                             contentDescription = null,
                         )
                     },
-                    modifier = Modifier
-                        .settingsItemModifier(
-                            onClick = togglePiP,
-                            enabled = hasPiPPermission,
-                        )
-                        .testTag("settings_timer_list_item_pip"),
+                    modifier =
+                        Modifier
+                            .settingsItemModifier(
+                                onClick = togglePiP,
+                                enabled = hasPiPPermission,
+                            ).testTag("settings_timer_list_item_pip"),
                     trailingContent = {
                         CofiSwitch(
                             modifier = Modifier.testTag("settings_timer_switch_pip"),
@@ -163,9 +168,10 @@ fun TimerSettings(goBack: () -> Unit) {
                             contentDescription = null,
                         )
                     },
-                    modifier = Modifier
-                        .settingsItemModifier(onClick = toggleStepChangeSound)
-                        .testTag("settings_timer_list_item_sound"),
+                    modifier =
+                        Modifier
+                            .settingsItemModifier(onClick = toggleStepChangeSound)
+                            .testTag("settings_timer_list_item_sound"),
                     trailingContent = {
                         CofiSwitch(
                             modifier = Modifier.testTag("settings_timer_switch_sound"),
@@ -186,9 +192,10 @@ fun TimerSettings(goBack: () -> Unit) {
                             contentDescription = null,
                         )
                     },
-                    modifier = Modifier
-                        .settingsItemModifier(onClick = toggleStepChangeVibration)
-                        .testTag("settings_timer_list_item_vibration"),
+                    modifier =
+                        Modifier
+                            .settingsItemModifier(onClick = toggleStepChangeVibration)
+                            .testTag("settings_timer_list_item_vibration"),
                     trailingContent = {
                         CofiSwitch(
                             modifier = Modifier.testTag("settings_timer_switch_vibration"),
@@ -209,9 +216,10 @@ fun TimerSettings(goBack: () -> Unit) {
                             contentDescription = null,
                         )
                     },
-                    modifier = Modifier
-                        .settingsItemModifier(onClick = toggleNextStep)
-                        .testTag("settings_timer_list_item_nextStep"),
+                    modifier =
+                        Modifier
+                            .settingsItemModifier(onClick = toggleNextStep)
+                            .testTag("settings_timer_list_item_nextStep"),
                     trailingContent = {
                         CofiSwitch(
                             modifier = Modifier.testTag("settings_timer_switch_nextStep"),
@@ -228,9 +236,10 @@ fun TimerSettings(goBack: () -> Unit) {
                     },
                     content = {
                         Text(
-                            text = stringResource(
-                                stringToCombineWeight(combineWeightState).settingsStringId,
-                            ),
+                            text =
+                                stringResource(
+                                    stringToCombineWeight(combineWeightState).settingsStringId,
+                                ),
                             fontWeight = FontWeight.Light,
                         )
                     },
@@ -240,9 +249,10 @@ fun TimerSettings(goBack: () -> Unit) {
                             contentDescription = null,
                         )
                     },
-                    modifier = Modifier
-                        .settingsItemModifier(onClick = { showCombineWeightDialog = true })
-                        .testTag("settings_timer_list_item_weight"),
+                    modifier =
+                        Modifier
+                            .settingsItemModifier(onClick = { showCombineWeightDialog = true })
+                            .testTag("settings_timer_list_item_weight"),
                 )
                 if (showCombineWeightDialog) {
                     CombineWeightDialog(
@@ -276,19 +286,20 @@ fun CombineWeightDialog(
         CombineWeight.entries.forEach {
             ListItem(
                 content = { Text(stringResource(id = it.settingsStringId)) },
-                modifier = Modifier
-                    .selectable(
-                        selected = combineWeightState == it.name,
-                        onClick = { selectCombineMethod(it) },
-                    )
-                    .testTag("settings_timer_list_item_weight_dialog"),
+                modifier =
+                    Modifier
+                        .selectable(
+                            selected = combineWeightState == it.name,
+                            onClick = { selectCombineMethod(it) },
+                        ).testTag("settings_timer_list_item_weight_dialog"),
                 leadingContent = {
                     RadioButton(
                         selected = combineWeightState == it.name,
                         onClick = { selectCombineMethod(it) },
-                        colors = RadioButtonDefaults.colors(
-                            selectedColor = MaterialTheme.colorScheme.secondary,
-                        ),
+                        colors =
+                            RadioButtonDefaults.colors(
+                                selectedColor = MaterialTheme.colorScheme.secondary,
+                            ),
                     )
                 },
             )
@@ -298,7 +309,7 @@ fun CombineWeightDialog(
 
 @Composable
 @Preview
-fun PreviewCombineWeightDialog() {
+private fun PreviewCombineWeightDialog() {
     CofiTheme {
         CombineWeightDialog(
             dismiss = { },
