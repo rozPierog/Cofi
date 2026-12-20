@@ -84,6 +84,7 @@ fun DependencyItem(dependency: Dependency) {
     }
 }
 
+@Suppress("ktlint:standard:max-line-length")
 @Preview
 @Composable
 private fun DependencyPreview() {
@@ -113,7 +114,10 @@ private fun DependencyPreview() {
                 developers = listOf("Leon Omelan"),
                 url = "jsonObject.getString( url )",
                 year = "null",
-                licenses = listOf(License(license = "WTFPL", license_url = "http://www.wtfpl.net/")),
+                licenses =
+                    listOf(
+                        License(license = "WTFPL", license_url = "http://www.wtfpl.net/"),
+                    ),
             ),
     )
 }

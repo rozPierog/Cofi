@@ -11,8 +11,8 @@ import androidx.compose.ui.platform.toClipEntry
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
+import com.omelan.cofi.APP_DEEP_LINK
 import com.omelan.cofi.R
-import com.omelan.cofi.appDeepLinkUrl
 import com.omelan.cofi.share.model.Recipe
 import kotlinx.coroutines.launch
 
@@ -27,7 +27,7 @@ fun rememberCopyAutomateLink(
 
     return {
         coroutineScope.launch {
-            val clipData = ClipData.newPlainText(recipe.name, "$appDeepLinkUrl/recipe/${recipe.id}")
+            val clipData = ClipData.newPlainText(recipe.name, "$APP_DEEP_LINK/recipe/${recipe.id}")
             clipboard.setClipEntry(clipData.toClipEntry())
             snackbarState.showSnackbar(message = snackbarMessage)
         }

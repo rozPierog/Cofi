@@ -43,11 +43,11 @@ import com.omelan.cofi.ui.green600
 
 @Composable
 fun Track(
-    modifier: Modifier = Modifier,
     @FloatRange(from = 0.0, to = 1.0) progress: Float,
     color: Color,
     strokeWidth: Dp,
     stepLength: Float,
+    modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
     val dataStore = DataStore(context)
@@ -82,13 +82,13 @@ fun Track(
 
 @Composable
 fun Timer(
-    modifier: Modifier = Modifier,
     currentStep: Step?,
-    allSteps: List<Step> = emptyList(),
-    alreadyDoneWeight: Float = 0f,
     animatedProgressValue: Animatable<Float, AnimationVector1D>,
     animatedProgressColor: Animatable<Color, AnimationVector4D>,
     isInPiP: Boolean,
+    modifier: Modifier = Modifier,
+    allSteps: List<Step> = emptyList(),
+    alreadyDoneWeight: Float = 0f,
     isDone: Boolean = false,
     weightMultiplier: Float = 1.0f,
     timeMultiplier: Float = 1.0f,

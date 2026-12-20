@@ -52,8 +52,8 @@ val exit = scaleOut() + fadeOut()
 
 @Composable
 fun RecipeInfo(
-    modifier: Modifier = Modifier,
     steps: List<Step>,
+    modifier: Modifier = Modifier,
     compactStyle: Boolean = false,
     weightMultiplier: Float = 1f,
     timeMultiplier: Float = 1f,
@@ -141,10 +141,10 @@ fun RecipeInfo(
 
 @Composable
 fun Param(
-    modifier: Modifier = Modifier,
     icon: Painter,
     text: String,
     compactStyle: Boolean,
+    modifier: Modifier = Modifier,
 ) {
     Container(
         modifier = modifier.animateContentSize(),
@@ -169,19 +169,21 @@ fun Param(
     }
 }
 
+@Suppress("compose:content-slot-reused")
 @Composable
 fun Container(
-    modifier: Modifier = Modifier,
     compactStyle: Boolean,
+    modifier: Modifier = Modifier,
     content: @Composable () -> Unit,
 ) {
+    val slot = remember(content) { movableContentOf(content) }
     if (compactStyle) {
         Row(
             modifier,
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            content()
+            slot()
         }
     } else {
         Column(
@@ -189,7 +191,7 @@ fun Container(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.SpaceBetween,
         ) {
-            content()
+            slot()
         }
     }
 }

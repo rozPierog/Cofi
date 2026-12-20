@@ -27,8 +27,8 @@ import com.omelan.cofi.utils.buildAnnotatedStringWithUrls
 
 @Composable
 fun Description(
-    modifier: Modifier = Modifier,
     descriptionText: String,
+    modifier: Modifier = Modifier,
 ) {
     var isExpanded by remember { mutableStateOf(false) }
     var showExpandButton by remember { mutableStateOf(false) }

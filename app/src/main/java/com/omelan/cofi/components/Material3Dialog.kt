@@ -19,15 +19,15 @@ import com.omelan.cofi.ui.Spacing
 
 @Composable
 fun Material3Dialog(
-    modifier: Modifier = Modifier,
     onDismissRequest: () -> Unit,
+    modifier: Modifier = Modifier,
     properties: DialogProperties = DialogProperties(),
     onSave: (() -> Unit)? = null,
     onCancel: (() -> Unit)? = onDismissRequest,
     isBusy: Boolean = false,
     title: (@Composable BoxScope.() -> Unit)? = null,
     icon: (@Composable BoxScope.() -> Unit)? = null,
-    content: @Composable ColumnScope.() -> Unit,
+    content: (@Composable ColumnScope.() -> Unit)? = null,
 ) {
     Dialog(onDismissRequest = onDismissRequest, properties = properties) {
         Surface(
@@ -66,7 +66,7 @@ fun Material3Dialog(
                         }
                     }
                 }
-                content()
+                content?.invoke(this)
                 Row(
                     modifier =
                         Modifier

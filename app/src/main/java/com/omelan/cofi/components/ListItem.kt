@@ -31,10 +31,10 @@ enum class ItemShape(
 
 @Composable
 fun ListItemBackground(
-    modifier: Modifier = Modifier,
-    contentPadding: PaddingValues = PaddingValues(0.dp),
     onClick: () -> Unit,
     shape: ItemShape,
+    modifier: Modifier = Modifier,
+    contentPadding: PaddingValues = PaddingValues(0.dp),
     content: @Composable ColumnScope.() -> Unit,
 ) {
     ElevatedCard(
@@ -42,7 +42,7 @@ fun ListItemBackground(
         shape = shape.shape,
     ) {
         Column(
-            modifier
+            Modifier
                 .clickable(
                     onClick = onClick,
                     role = Role.Button,
@@ -54,13 +54,13 @@ fun ListItemBackground(
 
 @Composable
 fun ListItem(
-    modifier: Modifier = Modifier,
     title: String,
+    onPress: () -> Unit,
+    modifier: Modifier = Modifier,
     subTitle: String? = null,
     shape: ItemShape = ItemShape.Middle,
     @DrawableRes iconResource: Int? = null,
     iconVector: ImageVector? = null,
-    onPress: () -> Unit,
     extraContent: (@Composable ColumnScope.() -> Unit)? = null,
 ) {
     ListItemBackground(
@@ -75,7 +75,7 @@ fun ListItem(
                     .padding(horizontal = Spacing.medium),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            val modifier =
+            val iconModifier =
                 Modifier
                     .clip(RoundedCornerShape(100))
                     .background(MaterialTheme.colorScheme.primaryContainer)
@@ -86,14 +86,14 @@ fun ListItem(
                     imageVector = iconVector,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onPrimaryContainer,
-                    modifier = modifier,
+                    modifier = iconModifier,
                 )
             } else if (iconResource != null) {
                 Icon(
                     painter = painterResource(id = iconResource),
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onPrimaryContainer,
-                    modifier = modifier,
+                    modifier = iconModifier,
                 )
             }
             Column(

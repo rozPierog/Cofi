@@ -20,6 +20,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.junit.runners.JUnit4
 
+@Suppress("ktlint:standard:max-line-length")
 @ExperimentalAnimationApi
 @RunWith(JUnit4::class)
 class RecipeDetailsTest {

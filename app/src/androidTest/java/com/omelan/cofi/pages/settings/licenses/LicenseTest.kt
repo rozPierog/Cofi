@@ -11,7 +11,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.junit.runners.JUnit4
 
-const val testJson = """
+const val TEST_JSON = """
 [ 
   {
     "project": "Accompanist FlowLayout library",
@@ -57,7 +57,7 @@ class LicenseTest {
 
     @Test
     fun testDependency() {
-        val dependencies = testJson.parseJsonToDependencyList()
+        val dependencies = TEST_JSON.parseJsonToDependencyList()
         composeTestRule.setContent {
             DependencyItem(dependency = dependencies.first())
         }

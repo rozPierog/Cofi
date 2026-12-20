@@ -29,8 +29,8 @@ import com.omelan.cofi.ui.shapes
 
 @Composable
 fun UpNext(
-    modifier: Modifier = Modifier,
     step: Step,
+    modifier: Modifier = Modifier,
     weightMultiplier: Float = 1f,
     timeMultiplier: Float = 1f,
 ) {

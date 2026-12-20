@@ -42,9 +42,9 @@ enum class StepProgress { Current, Done, Upcoming }
 
 @Composable
 fun StepListItem(
-    modifier: Modifier = Modifier,
     step: Step,
     stepProgress: StepProgress,
+    modifier: Modifier = Modifier,
     weightMultiplier: Float = 1.0f,
     timeMultiplier: Float = 1.0f,
     onLongClick: ((Step) -> Unit)? = null,
@@ -131,6 +131,7 @@ fun StepListItem(
     }
 }
 
+@Suppress("ktlint:standard:max-line-length")
 @Preview
 @Composable
 private fun StepListItemPreview() {

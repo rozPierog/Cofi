@@ -45,10 +45,10 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import androidx.navigation.navDeepLink
 import androidx.navigation.toRoute
+import com.omelan.cofi.APP_DEEP_LINK
 import com.omelan.cofi.LocalPiPState
 import com.omelan.cofi.MainActivity
 import com.omelan.cofi.R
-import com.omelan.cofi.appDeepLinkUrl
 import com.omelan.cofi.components.*
 import com.omelan.cofi.model.DataStore
 import com.omelan.cofi.model.NEXT_STEP_ENABLED_DEFAULT_VALUE
@@ -77,7 +77,7 @@ fun NavGraphBuilder.recipeDetails(
         deepLinks =
             listOf(
                 navDeepLink<Screen.Details>(
-                    basePath = "$appDeepLinkUrl/recipe/",
+                    basePath = "$APP_DEEP_LINK/recipe/",
                 ),
             ),
     ) { backStackEntry ->
@@ -103,7 +103,7 @@ fun NavGraphBuilder.recipeDetails(
                     val deepLinkIntent =
                         Intent(
                             Intent.ACTION_VIEW,
-                            "$appDeepLinkUrl/recipe/$recipeId".toUri(),
+                            "$APP_DEEP_LINK/recipe/$recipeId".toUri(),
                             context,
                             MainActivity::class.java,
                         )
@@ -176,6 +176,7 @@ fun RecipeDetails(
     onTimerRunning: (Boolean) -> Unit = { },
     windowSizeClass: WindowSizeClass = WindowSizeClass.calculateFromSize(DpSize(1920.dp, 1080.dp)),
 ) {
+    val currentOnTimerRunning by rememberUpdatedState(onTimerRunning)
     val recipeId by remember(recipe) {
         derivedStateOf { recipe.id }
     }
@@ -254,7 +255,7 @@ fun RecipeDetails(
         progressAnimation(Unit)
     }
     LaunchedEffect(isTimerRunning) {
-        onTimerRunning(isTimerRunning)
+        currentOnTimerRunning(isTimerRunning)
     }
 
     LaunchedEffect(recipe) {
@@ -262,7 +263,7 @@ fun RecipeDetails(
     }
     DisposableEffect(true) {
         onDispose {
-            onTimerRunning(false)
+            currentOnTimerRunning(false)
         }
     }
     LaunchedEffect(ratioSheetIsVisible) {

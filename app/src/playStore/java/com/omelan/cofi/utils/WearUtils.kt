@@ -140,6 +140,7 @@ object WearUtils {
 
     @Composable
     fun ObserveIfWearAppInstalled(onChange: (nodesWithoutApp: List<String>) -> Unit) {
+        val currentOnChange by rememberUpdatedState(onChange)
         val mainActivity = LocalContext.current.getActivity() ?: return
         val nodeClient = Wearable.getNodeClient(mainActivity)
         val coroutineScope = rememberCoroutineScope()
@@ -154,7 +155,7 @@ object WearUtils {
                             } catch (e: Exception) {
                                 return@launch
                             }
-                        onChange((connectedNodes - capabilityInfo.nodes).map { it.id })
+                        currentOnChange((connectedNodes - capabilityInfo.nodes).map { it.id })
                     }
                 }
             capabilityClient.addListener(listener, verify_cofi_wear_app)
@@ -174,7 +175,7 @@ object WearUtils {
                 capabilityClient
                     .getCapability(verify_cofi_wear_app, CapabilityClient.FILTER_ALL)
                     .await()
-            onChange((connectedNodes - capabilityInfo.nodes).map { it.id })
+            currentOnChange((connectedNodes - capabilityInfo.nodes).map { it.id })
         }
     }
 
