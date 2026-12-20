@@ -12,9 +12,6 @@
     <img src="https://img.shields.io/github/v/release/rozPierog/Cofi.svg?include_prereleases?logo=github">
   </a>
 <a href="https://app.fossa.com/projects/git%2Bgithub.com%2FrozPierog%2FCofi?ref=badge_shield" alt="FOSSA Status"><img src="https://app.fossa.com/api/projects/git%2Bgithub.com%2FrozPierog%2FCofi.svg?type=shield"/></a>
-  <a href="https://liberapay.com/LeonOmelan/">
-    <img src="https://img.shields.io/liberapay/patrons/LeonOmelan.svg?logo=liberapay">
-  </a>
   <a href="https://hosted.weblate.org/engage/cofi/">
     <img src="https://hosted.weblate.org/widgets/cofi/-/svg-badge.svg" alt="Translation status" />
   </a>
