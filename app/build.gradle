@@ -62,6 +62,7 @@ android {
         benchmark {
             signingConfig signingConfigs.debug
             minifyEnabled true
+            matchingFallbacks = ['release']
             manifestPlaceholders["profileable"] = true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             applicationIdSuffix ".benchmark"
