@@ -86,7 +86,7 @@ fun OutlinedNumbersField(
 
     LaunchedEffect(value) {
         val text = state.text.toString()
-        if (text != value && (text.toDoubleOrNull() != value.toDoubleOrNull())) {
+        if (text != value) {
             state.setTextAndPlaceCursorAtEnd(value)
         }
     }

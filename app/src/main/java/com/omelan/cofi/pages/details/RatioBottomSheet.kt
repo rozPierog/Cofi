@@ -34,7 +34,6 @@ import com.omelan.cofi.share.model.StepType
 import com.omelan.cofi.share.timer.MultiplierControllers
 import com.omelan.cofi.share.utils.roundToDecimals
 import com.omelan.cofi.share.utils.toStringShort
-import com.omelan.cofi.share.utils.toStringShortWithDecimals
 import com.omelan.cofi.ui.Spacing
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
@@ -139,10 +138,14 @@ private fun ColumnScope.ManualContent(
                 Modifier
                     .weight(1f, true)
                     .focusRequester(focusRequester),
-            value = (combinedCoffeeWeight * weightMultiplier).toStringShortWithDecimals(),
+            value = (combinedCoffeeWeight * weightMultiplier).toStringShort(),
             onValueChange = {
-                val newWeightMultiplier =
-                    ((it.toFloatOrNull() ?: combinedCoffeeWeight) / combinedCoffeeWeight)
+                val currentWeight = it.toFloatOrNull()
+                if (currentWeight == null) {
+                    changeWeightMultiplier(0f)
+                    return@OutlinedNumbersField
+                }
+                val newWeightMultiplier = currentWeight / combinedCoffeeWeight
                 changeWeightMultiplier(if (newWeightMultiplier.isNaN()) 0f else newWeightMultiplier)
             },
             suffix = {
@@ -158,10 +161,14 @@ private fun ColumnScope.ManualContent(
         Text(text = ":")
         OutlinedNumbersField(
             modifier = Modifier.weight(1f, true),
-            value = (combinedWaterWeight * weightMultiplier).toStringShortWithDecimals(),
+            value = (combinedWaterWeight * weightMultiplier).toStringShort(),
             onValueChange = {
-                val newWeightMultiplier =
-                    ((it.toFloatOrNull() ?: combinedWaterWeight) / combinedWaterWeight)
+                val currentWeight = it.toFloatOrNull()
+                if (currentWeight == null) {
+                    changeWeightMultiplier(0f)
+                    return@OutlinedNumbersField
+                }
+                val newWeightMultiplier = currentWeight / combinedWaterWeight
                 changeWeightMultiplier(if (newWeightMultiplier.isNaN()) 0f else newWeightMultiplier)
             },
             suffix = {
