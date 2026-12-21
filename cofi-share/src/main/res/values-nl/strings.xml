@@ -156,4 +156,7 @@
     <string name="button_no">Nee</string>
     <string name="settings_background_timer_item">Achtergrondwekker toestaan</string>
     <string name="settings_appearance_item">Vormgeving</string>
+    <string name="settings_appearance_dynamic_theme">Dynamisch thema</string>
+    <string name="settings_appearance_wavy_timer">Golfklok</string>
+    <string name="wear_os_install_on_phone">Installeer Cofi op je telefoon</string>
 </resources>
