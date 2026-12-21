@@ -63,7 +63,12 @@ fun String.safeToInt(): Int =
         }
     }
 
-fun Float.toStringShort(): String = DecimalFormat("0.#").format(this)
+private val shortFormatter =
+    object : ThreadLocal<DecimalFormat>() {
+        override fun initialValue() = DecimalFormat("0.#")
+    }
+
+fun Float.toStringShort(): String = shortFormatter.get()!!.format(this)
 
 fun Float.roundToDecimals(scale: Int = 1) =
     try {
