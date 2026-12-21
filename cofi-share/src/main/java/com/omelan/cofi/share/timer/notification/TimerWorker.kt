@@ -9,7 +9,7 @@ import androidx.work.Data
 import androidx.work.WorkerParameters
 import androidx.work.workDataOf
 import com.omelan.cofi.share.CombineWeight
-import com.omelan.cofi.share.DataStore
+import com.omelan.cofi.share.PreferencesDataStore
 import com.omelan.cofi.share.model.AppDatabase
 import com.omelan.cofi.share.model.Recipe
 import com.omelan.cofi.share.model.Step
@@ -82,7 +82,7 @@ class TimerWorker(
             } else {
                 steps.subList(0, indexOfCurrentStep)
             }
-        return when (DataStore(context).getWeightSetting().first()) {
+        return when (PreferencesDataStore(context).getWeightSetting().first()) {
             CombineWeight.ALL.name -> {
                 (doneSteps.sumOf { it.value?.toDouble() ?: 0.0 } * weightMultiplier)
                     .toFloat()

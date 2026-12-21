@@ -24,7 +24,7 @@ import androidx.compose.ui.Modifier
 import androidx.core.view.WindowCompat
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.rememberNavController
-import com.omelan.cofi.model.DataStore
+import com.omelan.cofi.model.PreferencesDataStore
 import com.omelan.cofi.pages.addRecipe
 import com.omelan.cofi.pages.details.recipeDetails
 import com.omelan.cofi.pages.list.recipeList
@@ -161,7 +161,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onUserLeaveHint() {
         super.onUserLeaveHint()
-        val isPiPEnabledFlow: Flow<Boolean> = DataStore(this).getPiPSetting()
+        val isPiPEnabledFlow: Flow<Boolean> = PreferencesDataStore(this).getPiPSetting()
         var isPiPEnabled: Boolean
         runBlocking {
             isPiPEnabled = isPiPEnabledFlow.first()

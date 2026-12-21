@@ -8,12 +8,12 @@ import androidx.annotation.RequiresApi
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.compose.*
 import com.omelan.cofi.model.DYNAMIC_THEME_DEFAULT_VALUE
-import com.omelan.cofi.model.DataStore
+import com.omelan.cofi.model.PreferencesDataStore
 
 private val lightScheme by lazy {
     lightColorScheme(
@@ -108,8 +108,8 @@ fun CofiTheme(
     content: @Composable () -> Unit,
 ) {
     val context = LocalContext.current
-    val dataStore = DataStore(context)
-    val dynamicThemeEnabled by dataStore.getDynamicThemeSetting().collectAsState(
+    val dataStore = PreferencesDataStore(context)
+    val dynamicThemeEnabled by dataStore.getDynamicThemeSetting().collectAsStateWithLifecycle(
         DYNAMIC_THEME_DEFAULT_VALUE,
     )
     val colors =

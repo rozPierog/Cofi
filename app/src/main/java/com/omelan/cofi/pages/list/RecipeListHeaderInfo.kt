@@ -15,10 +15,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.omelan.cofi.BuildConfig
 import com.omelan.cofi.R
 import com.omelan.cofi.components.RecipeListInfoBox
-import com.omelan.cofi.model.DataStore
+import com.omelan.cofi.model.PreferencesDataStore
 import com.omelan.cofi.utils.WearUtils
 import kotlinx.coroutines.launch
 
@@ -26,11 +27,13 @@ import kotlinx.coroutines.launch
 fun createRecipeListHeaderInfo(animateToTop: suspend () -> Unit): (LazyGridScope.() -> Unit) {
     val context = LocalContext.current
     val coroutineScope = rememberCoroutineScope()
-    val dataStore = DataStore(context)
-    val dismissedBoxes by dataStore.getDismissedInfoBoxes().collectAsState(initial = null)
-    val lastSeenUpdateBoxVersion by dataStore.getLastSeenUpdateNoticeVersion().collectAsState(
-        initial = Int.MAX_VALUE,
-    )
+    val dataStore = PreferencesDataStore(context)
+    val dismissedBoxes by dataStore
+        .getDismissedInfoBoxes()
+        .collectAsStateWithLifecycle(null)
+    val lastSeenUpdateBoxVersion by dataStore
+        .getLastSeenUpdateNoticeVersion()
+        .collectAsStateWithLifecycle(Int.MAX_VALUE)
     var wearNodesWithoutApp by remember {
         mutableStateOf(listOf<String>())
     }

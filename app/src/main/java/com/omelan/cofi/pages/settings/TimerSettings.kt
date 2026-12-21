@@ -23,14 +23,15 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.omelan.cofi.R
 import com.omelan.cofi.components.CofiSwitch
 import com.omelan.cofi.components.Material3Dialog
 import com.omelan.cofi.components.PiPAwareAppBar
 import com.omelan.cofi.components.createAppBarBehavior
-import com.omelan.cofi.model.DataStore
 import com.omelan.cofi.model.NEXT_STEP_ENABLED_DEFAULT_VALUE
 import com.omelan.cofi.model.PIP_DEFAULT_VALUE
+import com.omelan.cofi.model.PreferencesDataStore
 import com.omelan.cofi.share.*
 import com.omelan.cofi.share.utils.askForNotificationPermission
 import com.omelan.cofi.ui.CofiTheme
@@ -42,21 +43,23 @@ import kotlinx.coroutines.launch
 fun TimerSettings(goBack: () -> Unit) {
     val context = LocalContext.current
 
-    val dataStore = DataStore(context)
+    val dataStore = PreferencesDataStore(context)
     val isStepSoundEnabled by dataStore
         .getStepChangeSoundSetting()
-        .collectAsState(STEP_SOUND_DEFAULT_VALUE)
+        .collectAsStateWithLifecycle(STEP_SOUND_DEFAULT_VALUE)
     val isStepVibrationEnabled by dataStore
         .getStepChangeVibrationSetting()
-        .collectAsState(STEP_VIBRATION_DEFAULT_VALUE)
-    val isPiPEnabled by dataStore.getPiPSetting().collectAsState(PIP_DEFAULT_VALUE)
-    val isBackgroundTimerEnabled by dataStore.getBackgroundTimerSetting().collectAsState(false)
-    val isNextStepEnabled by dataStore.getNextStepSetting().collectAsState(
+        .collectAsStateWithLifecycle(STEP_VIBRATION_DEFAULT_VALUE)
+    val isPiPEnabled by dataStore.getPiPSetting().collectAsStateWithLifecycle(PIP_DEFAULT_VALUE)
+    val isBackgroundTimerEnabled by dataStore
+        .getBackgroundTimerSetting()
+        .collectAsStateWithLifecycle(false)
+    val isNextStepEnabled by dataStore.getNextStepSetting().collectAsStateWithLifecycle(
         NEXT_STEP_ENABLED_DEFAULT_VALUE,
     )
     val combineWeightState by dataStore
         .getWeightSetting()
-        .collectAsState(COMBINE_WEIGHT_DEFAULT_VALUE)
+        .collectAsStateWithLifecycle(COMBINE_WEIGHT_DEFAULT_VALUE)
     var showCombineWeightDialog by remember { mutableStateOf(false) }
     val coroutineScope = rememberCoroutineScope()
     val appBarBehavior = createAppBarBehavior()
