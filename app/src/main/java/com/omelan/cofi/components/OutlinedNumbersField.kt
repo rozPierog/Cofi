@@ -1,20 +1,71 @@
 package com.omelan.cofi.components
 
+import android.icu.text.DecimalFormatSymbols
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.*
+import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.runtime.Composable
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextFieldLabelScope
+import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalLocale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.tooling.preview.Preview
+import com.omelan.cofi.R
+
+fun numberInputTransformation(
+    allowDecimals: Boolean,
+) = InputTransformation {
+    val regex: Regex =
+        run {
+            val fraction = if ( !allowDecimals) "" else "(\\.\\d{0,2})?"
+            Regex("^\\d*$fraction$")
+        }
+
+    if (length > 1 && charAt(0) == '0') delete(0, 1)
+    // Accept ',' as a decimal separator, normalize to '.'.
+    if (allowDecimals) {
+        for (i in 0 until length) {
+            if (asCharSequence()[i] == ',') replace(i, i + 1, ".")
+        }
+    }
+    if (!regex.matches(asCharSequence())) {
+        revertAllChanges()
+    }
+}
+
+@Composable
+fun rememberNumberOutputTransformation(): OutputTransformation {
+    val locale = LocalLocale.current
+    return remember(locale) {
+        val symbols = DecimalFormatSymbols.getInstance(locale.platformLocale)
+        numberOutputTransformation(
+            decimalSeparator = symbols.decimalSeparator,
+        )
+    }
+}
+
+fun numberOutputTransformation(decimalSeparator: Char): OutputTransformation =
+    OutputTransformation {
+        val text = asCharSequence()
+        val dot = text.indexOf('.')
+
+        if (dot in 1..<length && decimalSeparator != '.') {
+            replace(dot, dot + 1, decimalSeparator.toString())
+        }
+    }
 
 @Composable
 fun OutlinedNumbersField(
     value: String,
     onValueChange: (String) -> Unit,
     modifier: Modifier = Modifier,
-    allowFloat: Boolean = true,
-    label: @Composable (() -> Unit)? = null,
+    allowDecimals: Boolean = true,
+    label: @Composable (TextFieldLabelScope.() -> Unit)? = null,
     placeholder: @Composable (() -> Unit)? = null,
     leadingIcon: @Composable (() -> Unit)? = null,
     trailingIcon: @Composable (() -> Unit)? = null,
@@ -24,7 +75,59 @@ fun OutlinedNumbersField(
     imeAction: ImeAction = ImeAction.Default,
     keyboardActions: KeyboardActions = KeyboardActions.Default,
 ) {
+    val state = rememberTextFieldState(value)
+    val currentValue by rememberUpdatedState(value)
+    val currentOnValueChange by rememberUpdatedState(onValueChange)
+
+    LaunchedEffect(state) {
+        snapshotFlow { state.text.toString() }
+            .collect { if (it != currentValue) currentOnValueChange(it) }
+    }
+
+    LaunchedEffect(value) {
+        val text = state.text.toString()
+        if (text != value && (text.toDoubleOrNull() != value.toDoubleOrNull())) {
+            state.setTextAndPlaceCursorAtEnd(value)
+        }
+    }
+    OutlinedNumbersField(
+        textFieldState = state,
+        modifier,
+        allowDecimals,
+        label,
+        placeholder,
+        leadingIcon,
+        trailingIcon,
+        prefix,
+        suffix,
+        supportingText,
+        imeAction,
+        keyboardActions,
+    )
+}
+
+@Composable
+fun OutlinedNumbersField(
+    textFieldState: TextFieldState,
+    modifier: Modifier = Modifier,
+    allowDecimals: Boolean = true,
+    label: @Composable (TextFieldLabelScope.() -> Unit)? = null,
+    placeholder: @Composable (() -> Unit)? = null,
+    leadingIcon: @Composable (() -> Unit)? = null,
+    trailingIcon: @Composable (() -> Unit)? = null,
+    prefix: @Composable (() -> Unit)? = null,
+    suffix: @Composable (() -> Unit)? = null,
+    supportingText: @Composable (() -> Unit)? = null,
+    imeAction: ImeAction = ImeAction.Default,
+    keyboardActions: KeyboardActions = KeyboardActions.Default,
+) {
+    val input =
+        remember(allowDecimals) {
+            numberInputTransformation(allowDecimals)
+        }
+    val output = rememberNumberOutputTransformation()
     OutlinedTextField(
+        state = textFieldState,
         label = label,
         placeholder = placeholder,
         leadingIcon = leadingIcon,
@@ -32,103 +135,34 @@ fun OutlinedNumbersField(
         prefix = prefix,
         suffix = suffix,
         supportingText = supportingText,
-        singleLine = true,
-        value = value,
-        onValueChange = { newValue ->
-            if (newValue.isEmpty()) {
-                onValueChange("")
-                return@OutlinedTextField
-            }
-
-            // --- Integer Handling (if not allowing float) ---
-            if (!allowFloat) {
-                if (newValue.all { it.isDigit() }) {
-                    val processed = newValue.trimStart('0')
-                    if (processed.isEmpty() && newValue.contains("0")) {
-                        onValueChange("0")
-                        return@OutlinedTextField
-                    }
-                    onValueChange(processed)
-                }
-                return@OutlinedTextField
-            }
-
-            // --- Float Handling ---
-            var newText = newValue
-            val originalHadDecimal = value.contains('.')
-            val newHasNoDecimal = !newText.contains('.')
-            if (originalHadDecimal && newHasNoDecimal) {
-                val parts = value.split('.')
-                if (parts.isNotEmpty()) {
-                    val integer = parts[0]
-                    val decimal = if (parts.size > 1) parts[1] else ""
-                    if (newText == integer || (parts.size > 1 && newText == "${integer}$decimal")) {
-                        val potentialNewValue = newText.trimStart('0')
-                        if (potentialNewValue.isEmpty()) {
-                            onValueChange("0")
-                            return@OutlinedTextField
-                        }
-                        if (potentialNewValue.all { it.isDigit() }) {
-                            onValueChange(potentialNewValue)
-                            return@OutlinedTextField
-                        }
-                    }
-                }
-            }
-
-            if (!newText.all { it.isDigit() || it == '.' }) {
-                return@OutlinedTextField
-            }
-
-            // Ensure only one decimal point
-            // TODO: Move to TextFieldValue transformation and determine where new "." is
-            if (newText.count { it == '.' } > 1) {
-                if (newText.count { it == '.' } > value.count { it == '.' }) {
-                    onValueChange(newText.replaceFirst(".", ""))
-                    return@OutlinedTextField
-                }
-            }
-
-            // Limit decimal places
-            val decimalIndex = newText.indexOf('.')
-            if (decimalIndex != -1) {
-                val decimalPart = newText.substring(decimalIndex + 1)
-                if (decimalPart.length > 2) {
-                    newText = newText.substring(0, decimalIndex + 1 + 2)
-                }
-            }
-
-            // Handle ".5" -> "0.5"
-            if (newText.startsWith(".")) {
-                newText = "0$newText"
-            }
-
-            // Handle "00.5" -> "0.5" and similar cases
-            if (newText.startsWith("0") && newText.length > 1 && !newText.startsWith("0.")) {
-                newText = newText.trimStart('0')
-                if (newText.startsWith(".")) { // If "00.5" became ".5"
-                    newText = "0$newText"
-                } else if (newText.isEmpty()) { // If "000" became ""
-                    newText = "0"
-                }
-            }
-
-            // Final check: if after all this, the number is somehow invalid (e.g. just "."),
-            // it might be better to revert or set to a sensible default like "0".
-            // However, allowing intermediate states like "0." is good.
-            if (newText == "." && value.isNotEmpty()) {
-                onValueChange("0.")
-                return@OutlinedTextField
-            }
-
-            onValueChange(newText)
-        },
+        outputTransformation = output,
+        inputTransformation = input,
         keyboardOptions =
             KeyboardOptions(
-                keyboardType = KeyboardType.Decimal,
+                keyboardType = if (allowDecimals) KeyboardType.Decimal else KeyboardType.Number,
                 imeAction = imeAction,
             ),
-        keyboardActions = keyboardActions,
         modifier = modifier,
+    )
+}
+
+@Preview(locale = "pl", showBackground = true)
+@Preview(locale = "en-US", showBackground = true)
+@Composable
+fun PreviewNumberInput() {
+    val textFieldState = rememberTextFieldState("125.12")
+    OutlinedNumbersField(
+        textFieldState = textFieldState,
+        modifier = Modifier,
+        allowDecimals = true,
+        suffix = {
+            Text(text = "g")
+        },
+        leadingIcon = {
+            Icon(
+                painter = painterResource(id = R.drawable.recipe_icon_coffee_grinder),
+                contentDescription = null,
+            )
+        },
     )
 }

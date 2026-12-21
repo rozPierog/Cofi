@@ -90,7 +90,6 @@ private fun ColumnScope.ManualContent(
         timeMultiplier,
         changeTimeMultiplier,
     ) = multiplierControllers
-
     val dataStore = DataStore(LocalContext.current)
     val coroutineScope = rememberCoroutineScope()
     val customMultiplier by dataStore
@@ -334,6 +333,7 @@ private fun SliderWithValue(
 @Composable
 @Preview(showBackground = true)
 private fun RatioBottomSheetPreview() {
+    val focusRequester = remember { FocusRequester() }
     MaterialTheme {
         Column {
             ManualContent(
@@ -349,7 +349,7 @@ private fun RatioBottomSheetPreview() {
                         Step(name = "Water", value = 200f, type = StepType.WATER),
                         Step(name = "Coffee", value = 20f, type = StepType.ADD_COFFEE),
                     ),
-                focusRequester = FocusRequester(),
+                focusRequester = focusRequester,
             )
         }
     }

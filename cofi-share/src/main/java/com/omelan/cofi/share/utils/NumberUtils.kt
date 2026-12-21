@@ -46,6 +46,8 @@ fun Int.toStringDuration(
         }
 }
 
+fun CharSequence.safeToInt() = this.toString().safeToInt()
+
 fun String.safeToInt(): Int =
     when {
         this.isBlank() -> {
