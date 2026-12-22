@@ -199,7 +199,7 @@ fun RecipeDetails(
 
     val isBackgroundTimerEnabled by dataStore
         .getBackgroundTimerSetting()
-        .collectAsStateWithLifecycle( false)
+        .collectAsStateWithLifecycle(false)
 
     var showAutomateLinkDialog by remember { mutableStateOf(false) }
     var showNotificationDialog by remember {
