@@ -5,25 +5,22 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.derivedStateOf
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import com.omelan.cofi.share.R
 import com.omelan.cofi.share.model.Step
-import com.omelan.cofi.share.utils.roundToDecimals
 import com.omelan.cofi.share.utils.toStringDuration
 import com.omelan.cofi.share.utils.toStringShort
+import kotlin.math.abs
 import kotlin.math.roundToInt
 
 @Composable
 fun ColumnScope.TimerValue(
     currentStep: Step,
-    animatedProgressValue: Float,
+    progress: () -> Float,
     modifier: Modifier = Modifier,
     weightMultiplier: Float = 1f,
     alreadyDoneWeight: Float = 0f,
@@ -39,40 +36,68 @@ fun ColumnScope.TimerValue(
                 },
             label = "animated_timer_value",
         ) {
-            val currentStepValue = it.value ?: return@AnimatedContent
-            val currentValueFromProgress =
-                remember(currentStepValue, animatedProgressValue) {
-                    (currentStepValue * animatedProgressValue)
+            val stepValue = it.value ?: return@AnimatedContent
+            val currentProgress by rememberUpdatedState(progress)
+
+            val targetValue = stepValue * weightMultiplier + alreadyDoneWeight
+            val targetString =
+                remember(stepValue, weightMultiplier, alreadyDoneWeight) {
+                    targetValue.toStringShort()
                 }
-            val currentValueWithMultiplier =
-                remember(currentValueFromProgress, weightMultiplier) {
-                    (currentValueFromProgress * weightMultiplier) + alreadyDoneWeight
+            val hasDecimals = targetString.contains('.')
+            val displayedUnit =
+                remember(
+                    stepValue,
+                    weightMultiplier,
+                    alreadyDoneWeight,
+                    hasDecimals,
+                ) {
+                    derivedStateOf {
+                        val current =
+                            stepValue * currentProgress() * weightMultiplier + alreadyDoneWeight
+
+                        if (hasDecimals) {
+                            (current * 10f).roundToInt()
+                        } else {
+                            current.roundToInt()
+                        }
+                    }
                 }
-            val currentTargetValue by remember(currentStepValue, weightMultiplier) {
-                derivedStateOf {
-                    (currentStepValue * weightMultiplier) + alreadyDoneWeight
+            val unit = displayedUnit.value
+
+            val currentString =
+                remember(unit, hasDecimals) {
+                    formatDisplayedUnit(unit, hasDecimals)
                 }
-            }
-            val targetString = currentTargetValue.toStringShort()
-            val shouldShowDecimals by remember {
-                derivedStateOf {
-                    targetString.contains(".")
-                }
-            }
-            val currentValueString: Number =
-                if (shouldShowDecimals) {
-                    currentValueWithMultiplier.roundToDecimals()
-                } else {
-                    currentValueWithMultiplier.roundToInt()
-                }
+
             textComponent(
                 stringResource(
                     id = R.string.timer_progress_weight,
-                    currentValueString,
+                    currentString,
                     targetString,
                 ),
             )
         }
+    }
+}
+
+fun formatDisplayedUnit(
+    unit: Int,
+    hasDecimals: Boolean,
+    decimalSeparator: Char = '.',
+): String {
+    if (!hasDecimals) return unit.toString()
+
+    val negative = unit < 0
+    val magnitude = abs(unit.toLong())
+    val whole = magnitude / 10
+    val fraction = magnitude % 10
+
+    return buildString {
+        if (negative) append('-')
+        append(whole)
+        append(decimalSeparator)
+        append(fraction)
     }
 }
 
@@ -114,17 +139,34 @@ fun StepNameText(
 fun ColumnScope.TimeText(
     currentStep: Step,
     showMillis: Boolean,
-    animatedProgressValue: Float,
+    progress: () -> Float,
     paddingHorizontal: Dp,
     modifier: Modifier = Modifier,
     textComponent: @Composable (String) -> Unit = {},
 ) {
-    val durationInString =
-        if (currentStep.time == null) {
-            stringResource(id = R.string.recipe_details_noTime)
-        } else {
-            val duration = (currentStep.time * animatedProgressValue).toInt()
-            duration.toStringDuration(
+    val currentProgress by rememberUpdatedState(progress)
+    if (currentStep.time == null) {
+        Box(
+            contentAlignment = Alignment.BottomCenter,
+            modifier =
+                modifier
+                    .align(Alignment.CenterHorizontally)
+                    .padding(horizontal = paddingHorizontal),
+        ) {
+            textComponent(stringResource(id = R.string.recipe_details_noTime))
+        }
+        return
+    }
+    val displayMs by remember(currentStep.time, showMillis) {
+        derivedStateOf {
+            val displayUnitMs = if (showMillis) 10 else 1_000
+            ((currentStep.time * currentProgress()).toInt() / displayUnitMs) * displayUnitMs
+        }
+    }
+
+    val text =
+        remember(displayMs, showMillis) {
+            displayMs.toStringDuration(
                 padMillis = true,
                 padMinutes = true,
                 padSeconds = true,
@@ -138,8 +180,6 @@ fun ColumnScope.TimeText(
                 .align(Alignment.CenterHorizontally)
                 .padding(horizontal = paddingHorizontal),
     ) {
-        textComponent(
-            durationInString,
-        )
+        textComponent(text)
     }
 }

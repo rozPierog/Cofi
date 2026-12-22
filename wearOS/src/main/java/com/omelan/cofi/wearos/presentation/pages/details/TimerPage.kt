@@ -224,10 +224,10 @@ fun TimerPage(
                             Column {
                                 TimeText(
                                     currentStep = currentStep,
-                                    animatedProgressValue = (
+                                    progress = {
                                         animatedProgressValue.value *
                                             timeMultiplier
-                                    ),
+                                    },
                                     paddingHorizontal = 2.dp,
                                     showMillis = false,
                                 ) {
@@ -297,7 +297,7 @@ fun TimerPage(
                                 }
                                 TimerValue(
                                     currentStep = currentStep,
-                                    animatedProgressValue = animatedProgressValue.value,
+                                    progress = { animatedProgressValue.value },
                                     weightMultiplier = weightMultiplier,
                                     alreadyDoneWeight = alreadyDoneWeight,
                                 ) {

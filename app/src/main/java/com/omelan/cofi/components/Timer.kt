@@ -3,7 +3,6 @@
 package com.omelan.cofi.components
 
 import android.annotation.SuppressLint
-import androidx.annotation.FloatRange
 import androidx.compose.animation.*
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationVector1D
@@ -47,12 +46,13 @@ import com.omelan.cofi.ui.green600
 
 @Composable
 fun Track(
-    @FloatRange(from = 0.0, to = 1.0) progress: Float,
-    color: Color,
+    progress: () -> Float,
+    color: () -> Color,
     strokeWidth: Dp,
     stepLength: Float,
     modifier: Modifier = Modifier,
 ) {
+    val currentColor = color()
     val context = LocalContext.current
     val dataStore = PreferencesDataStore(context)
     val isWavyTimerEnabled by dataStore.getWavyTimerSetting().collectAsStateWithLifecycle(
@@ -66,8 +66,8 @@ fun Track(
         MathUtils.clamp(stepLength * 2f, 5f, 50f)
     if (isWavyTimerEnabled) {
         CircularWavyProgressIndicator(
-            progress = { progress },
-            color = color,
+            progress = progress,
+            color = currentColor,
             modifier = modifier.aspectRatio(1f),
             stroke = stroke,
             trackStroke = stroke,
@@ -76,8 +76,8 @@ fun Track(
         )
     } else {
         CircularProgressIndicator(
-            progress = { progress },
-            color = color,
+            progress = progress,
+            color = currentColor,
             modifier = modifier.aspectRatio(1f),
             strokeWidth = strokeWidth,
         )
@@ -98,13 +98,15 @@ fun Timer(
     timeMultiplier: Float = 1.0f,
 ) {
     val strokeWidth =
-        if (isInPiP) {
-            8.dp
-        } else {
-            12.dp
+        remember(isInPiP) {
+            if (isInPiP) {
+                8.dp
+            } else {
+                12.dp
+            }
         }
     val calculatedAnimatedProgress =
-        remember {
+        remember(timeMultiplier) {
             derivedStateOf {
                 animatedProgressValue.value * timeMultiplier
             }
@@ -185,7 +187,7 @@ fun Timer(
                     TimeText(
                         modifier = Modifier.weight(1f, true),
                         currentStep = currentStep,
-                        animatedProgressValue = (animatedProgressValue.value * timeMultiplier),
+                        progress = { animatedProgressValue.value * timeMultiplier },
                         paddingHorizontal = if (isInPiP) Spacing.xSmall else Spacing.normal,
                         showMillis = !isInPiP,
                     ) {
@@ -235,7 +237,7 @@ fun Timer(
                     TimerValue(
                         modifier = Modifier.weight(1f, true),
                         currentStep = currentStep,
-                        animatedProgressValue = calculatedAnimatedProgress.value,
+                        progress = { calculatedAnimatedProgress.value },
                         alreadyDoneWeight = alreadyDoneWeight,
                         weightMultiplier = weightMultiplier,
                     ) {
@@ -264,8 +266,8 @@ fun Timer(
             }
         }
         Track(
-            progress = if (isDone) 1f else animatedProgressValue.value,
-            color = animatedProgressColor.value,
+            progress = { if (isDone) 1f else animatedProgressValue.value },
+            color = { animatedProgressColor.value },
             strokeWidth = strokeWidth,
             stepLength = (currentStep?.time?.toFloat() ?: 1000f) / 300,
         )
