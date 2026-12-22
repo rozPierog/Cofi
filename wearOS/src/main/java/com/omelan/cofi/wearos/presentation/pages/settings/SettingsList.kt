@@ -14,6 +14,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.wear.compose.foundation.lazy.ScalingLazyColumn
 import androidx.wear.compose.foundation.lazy.rememberScalingLazyListState
 import androidx.wear.compose.foundation.rotary.RotaryScrollableDefaults
@@ -23,7 +24,7 @@ import com.google.android.horologist.annotations.ExperimentalHorologistApi
 import com.omelan.cofi.share.*
 import com.omelan.cofi.share.R
 import com.omelan.cofi.wearos.presentation.components.OpenOnPhoneConfirm
-import com.omelan.cofi.wearos.presentation.model.DataStore
+import com.omelan.cofi.wearos.presentation.model.PreferencesDataStore
 import com.omelan.cofi.wearos.presentation.model.SYNC_SETTINGS_FROM_PHONE_DEFAULT_VALUE
 import com.omelan.cofi.wearos.presentation.utils.WearUtils
 import kotlinx.coroutines.launch
@@ -31,25 +32,25 @@ import kotlinx.coroutines.launch
 @Composable
 fun Settings(navigateToLicenses: () -> Unit) {
     val activity = LocalActivity.current as ComponentActivity
-    val dataStore = DataStore(activity)
+    val dataStore = PreferencesDataStore(activity)
     val lazyListState = rememberScalingLazyListState()
     val focusRequester = remember { FocusRequester() }
 
     val coroutineScope = rememberCoroutineScope()
     val getSettingsFromPhone by dataStore
         .getSyncSettingsFromPhoneSetting()
-        .collectAsState(initial = SYNC_SETTINGS_FROM_PHONE_DEFAULT_VALUE)
+        .collectAsStateWithLifecycle(SYNC_SETTINGS_FROM_PHONE_DEFAULT_VALUE)
     val stepChangeSound by dataStore
         .getStepChangeSoundSetting()
-        .collectAsState(initial = STEP_SOUND_DEFAULT_VALUE)
+        .collectAsStateWithLifecycle(STEP_SOUND_DEFAULT_VALUE)
     val stepChangeVibration by dataStore
         .getStepChangeVibrationSetting()
-        .collectAsState(initial = STEP_VIBRATION_DEFAULT_VALUE)
+        .collectAsStateWithLifecycle(STEP_VIBRATION_DEFAULT_VALUE)
     val weightSettings by dataStore
         .getWeightSetting()
-        .collectAsState(initial = COMBINE_WEIGHT_DEFAULT_VALUE)
+        .collectAsStateWithLifecycle(COMBINE_WEIGHT_DEFAULT_VALUE)
 //    val backgroundTimer by dataStore.getBackgroundTimerSetting()
-//        .collectAsState(initial = false)
+//        .collectAsStateWithLifecycle(initial = false)
     var showConfirmation by remember {
         mutableStateOf(false)
     }

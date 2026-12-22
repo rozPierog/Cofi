@@ -10,7 +10,7 @@ import com.omelan.cofi.share.model.AppDatabase
 import com.omelan.cofi.share.model.toRecipes
 import com.omelan.cofi.share.model.toSteps
 import com.omelan.cofi.share.stringToCombineWeight
-import com.omelan.cofi.wearos.presentation.model.DataStore
+import com.omelan.cofi.wearos.presentation.model.PreferencesDataStore
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -50,7 +50,7 @@ class CofiWearableListenerService : WearableListenerService() {
 
                     "cofi/settings" -> {
                         if (
-                            DataStore(this@CofiWearableListenerService)
+                            PreferencesDataStore(this@CofiWearableListenerService)
                                 .getSyncSettingsFromPhoneSetting()
                                 .first()
                         ) {
@@ -79,7 +79,7 @@ class CofiWearableListenerService : WearableListenerService() {
     }
 
     private suspend fun saveSettingsFromChannel(jsonArray: JSONArray) {
-        val dataStore = DataStore(this)
+        val dataStore = PreferencesDataStore(this)
         for (i in 0 until jsonArray.length()) {
             val jsonSetting = jsonArray.get(i) as JSONObject
             jsonSetting.keys().forEach { key ->

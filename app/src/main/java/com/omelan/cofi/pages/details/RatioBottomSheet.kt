@@ -23,11 +23,12 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.omelan.cofi.R
 import com.omelan.cofi.components.Material3BottomSheet
 import com.omelan.cofi.components.OutlinedNumbersField
 import com.omelan.cofi.model.CUSTOM_MULTIPLIER_DEFAULT_VALUE
-import com.omelan.cofi.model.DataStore
+import com.omelan.cofi.model.PreferencesDataStore
 import com.omelan.cofi.share.components.slideLeftRight
 import com.omelan.cofi.share.model.Step
 import com.omelan.cofi.share.model.StepType
@@ -89,11 +90,12 @@ private fun ColumnScope.ManualContent(
         timeMultiplier,
         changeTimeMultiplier,
     ) = multiplierControllers
-    val dataStore = DataStore(LocalContext.current)
+
+    val dataStore = PreferencesDataStore(LocalContext.current)
     val coroutineScope = rememberCoroutineScope()
     val customMultiplier by dataStore
         .getCustomMultipliers()
-        .collectAsState(initial = CUSTOM_MULTIPLIER_DEFAULT_VALUE)
+        .collectAsStateWithLifecycle(CUSTOM_MULTIPLIER_DEFAULT_VALUE)
     val combinedWaterWeight by remember(allSteps) {
         derivedStateOf {
             allSteps

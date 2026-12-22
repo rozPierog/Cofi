@@ -2,10 +2,11 @@ package com.omelan.cofi.wearos.presentation.model
 
 import android.content.Context
 import androidx.datastore.preferences.core.edit
+import com.omelan.cofi.share.dataStore
 import kotlinx.coroutines.flow.map
-import com.omelan.cofi.share.DataStore as DataStoreShared
+import com.omelan.cofi.share.PreferencesDataStore as DataStoreShared
 
-class DataStore(
+class PreferencesDataStore(
     private val context: Context,
 ) : DataStoreShared(context) {
     fun getSyncSettingsFromPhoneSetting() =

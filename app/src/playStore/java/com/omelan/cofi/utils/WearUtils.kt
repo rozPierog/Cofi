@@ -97,7 +97,7 @@ object WearUtils {
     fun observeChangesAndSendToWear(activity: AppCompatActivity) {
         val channelClient = Wearable.getChannelClient(activity)
         val db = AppDatabase.getInstance(activity)
-        val dataStore = DataStore(activity)
+        val dataStore = PreferencesDataStore(activity)
         recipesLiveData = db.recipeDao().getAll()
         stepsLiveData = db.stepDao().getAll()
         CoroutineScope(Dispatchers.IO + Job()).launch {

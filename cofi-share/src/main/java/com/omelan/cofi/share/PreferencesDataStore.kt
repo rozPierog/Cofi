@@ -6,13 +6,13 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.flow.map
 
-open class DataStore(
+val Context.dataStore: androidx.datastore.core.DataStore<Preferences> by preferencesDataStore(
+    name = "settings",
+)
+
+open class PreferencesDataStore(
     private val context: Context,
 ) {
-    companion object {
-        val Context.dataStore by preferencesDataStore(name = "settings")
-    }
-
     fun getWeightSetting() =
         context.dataStore.data.map { preferences ->
             preferences[COMBINE_WEIGHT] ?: COMBINE_WEIGHT_DEFAULT_VALUE
