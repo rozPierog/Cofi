@@ -17,26 +17,25 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import com.omelan.cofi.R
 
-fun numberInputTransformation(
-    allowDecimals: Boolean,
-) = InputTransformation {
-    val regex: Regex =
-        run {
-            val fraction = if ( !allowDecimals) "" else "(\\.\\d{0,2})?"
-            Regex("^\\d*$fraction$")
-        }
+fun numberInputTransformation(allowDecimals: Boolean) =
+    InputTransformation {
+        val regex: Regex =
+            run {
+                val fraction = if (!allowDecimals) "" else "(\\.\\d{0,2})?"
+                Regex("^\\d*$fraction$")
+            }
 
-    if (length > 1 && charAt(0) == '0') delete(0, 1)
-    // Accept ',' as a decimal separator, normalize to '.'.
-    if (allowDecimals) {
-        for (i in 0 until length) {
-            if (asCharSequence()[i] == ',') replace(i, i + 1, ".")
+        if (length > 1 && charAt(0) == '0') delete(0, 1)
+        // Accept ',' as a decimal separator, normalize to '.'.
+        if (allowDecimals) {
+            for (i in 0 until length) {
+                if (asCharSequence()[i] == ',') replace(i, i + 1, ".")
+            }
+        }
+        if (!regex.matches(asCharSequence())) {
+            revertAllChanges()
         }
     }
-    if (!regex.matches(asCharSequence())) {
-        revertAllChanges()
-    }
-}
 
 @Composable
 fun rememberNumberOutputTransformation(): OutputTransformation {
@@ -149,7 +148,7 @@ fun OutlinedNumbersField(
 @Preview(locale = "pl", showBackground = true)
 @Preview(locale = "en-US", showBackground = true)
 @Composable
-fun PreviewNumberInput() {
+private fun PreviewNumberInput() {
     val textFieldState = rememberTextFieldState("125.12")
     OutlinedNumbersField(
         textFieldState = textFieldState,
