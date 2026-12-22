@@ -1,15 +1,12 @@
 @file:OptIn(
     ExperimentalMaterial3Api::class,
     ExperimentalMaterial3WindowSizeClassApi::class,
-    ExperimentalFoundationApi::class,
-    ExperimentalLayoutApi::class,
 )
 
 package com.omelan.cofi.pages
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.*
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.*
@@ -33,7 +30,10 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.input.nestedscroll.nestedScroll
-import androidx.compose.ui.platform.*
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -66,19 +66,15 @@ import kotlinx.coroutines.launch
 
 fun NavGraphBuilder.addRecipe(
     navController: NavController,
-    db: AppDatabase,
     goBack: () -> Unit = {
         navController.popBackStack()
     },
 ) {
     composable<Screen.Add> {
-        val coroutineScope = rememberCoroutineScope()
+        val viewModel: RecipeViewModel = viewModel()
         RecipeEdit(
             saveRecipe = { recipe, steps ->
-                coroutineScope.launch {
-                    val idOfRecipe = db.recipeDao().insertRecipe(recipe)
-                    db.stepDao().insertAll(steps.map { it.copy(recipeId = idOfRecipe.toInt()) })
-                }
+                viewModel.saveRecipeWithSteps(recipe, steps)
                 goBack()
             },
             goBack = goBack,
@@ -88,14 +84,12 @@ fun NavGraphBuilder.addRecipe(
 
 fun NavGraphBuilder.recipeEdit(
     navController: NavController,
-    db: AppDatabase,
     goBack: () -> Unit = {
         navController.popBackStack()
     },
 ) {
     composable<Screen.Edit> { backStackEntry ->
         val recipeId = backStackEntry.toRoute<Screen.Edit>().id
-        val coroutineScope = rememberCoroutineScope()
         val context = LocalContext.current
         val recipeViewModel: RecipeViewModel = viewModel()
         val stepsViewModel: StepsViewModel = viewModel()
@@ -110,33 +104,12 @@ fun NavGraphBuilder.recipeEdit(
             isEditing = true,
             recipeToEdit = recipe,
             stepsToEdit = steps,
-            saveRecipe = { newRecipe, newSteps ->
-                coroutineScope.launch {
-                    db.recipeDao().updateRecipe(newRecipe)
-                    db.stepDao().deleteAllStepsForRecipe(newRecipe.id)
-                    db.stepDao().insertAll(newSteps)
-                }
+            saveRecipe = { recipe, steps ->
+                recipeViewModel.updateRecipe(recipe, steps)
                 goBack()
             },
-            cloneRecipe = { newRecipe, newSteps ->
-                coroutineScope.launch {
-                    val idOfRecipe =
-                        db.recipeDao().insertRecipe(
-                            newRecipe.copy(
-                                id = 0,
-                                name =
-                                    context.resources.getString(
-                                        R.string.recipe_clone_suffix,
-                                        recipe.name,
-                                    ),
-                            ),
-                        )
-                    db.stepDao().insertAll(
-                        newSteps.map {
-                            it.copy(recipeId = idOfRecipe.toInt(), id = 0)
-                        },
-                    )
-                }
+            cloneRecipe = { recipe, steps ->
+                recipeViewModel.cloneRecipe(recipe, steps)
                 navController.navigate(Screen.List) {
                     this.popUpTo(Screen.List) {
                         inclusive = true
@@ -144,10 +117,7 @@ fun NavGraphBuilder.recipeEdit(
                 }
             },
             deleteRecipe = {
-                coroutineScope.launch {
-                    db.recipeDao().deleteById(recipeId = recipeId)
-                    db.stepDao().deleteAllStepsForRecipe(recipeId = recipeId)
-                }
+                recipeViewModel.deleteRecipe(recipe)
                 ShortcutManagerCompat.removeDynamicShortcuts(context, listOf(recipeId.toString()))
                 navController.navigate(Screen.List) {
                     this.popUpTo(Screen.List) {
@@ -174,7 +144,6 @@ fun RecipeEdit(
         ),
 ) {
     val coroutineScope = rememberCoroutineScope()
-    val configuration = LocalConfiguration.current
     val keyboardController = LocalSoftwareKeyboardController.current
     val (appBarBehavior, collapse) = createAppBarBehaviorWithCollapse()
     val lazyListState = rememberLazyListState()

@@ -82,6 +82,7 @@ fun NavGraphBuilder.recipeDetails(
                 ),
             ),
     ) { backStackEntry ->
+        val recipeViewModel: RecipeViewModel = viewModel()
         val recipeId = backStackEntry.toRoute<Screen.Details>().id
         val isInPiP = LocalPiPState.current
         val context = LocalContext.current
@@ -96,12 +97,10 @@ fun NavGraphBuilder.recipeDetails(
         RecipeDetails(
             recipeId = recipeId,
             onRecipeEnd = { recipe ->
-                coroutineScope.launch {
-                    if (recipe.lastFinished != 0L) {
-                        hasDoneThisRecipeMoreThanOnce = true
-                    }
-                    db.recipeDao().updateRecipe(recipe.copy(lastFinished = Date().time))
+                if (recipe.lastFinished != 0L) {
+                    hasDoneThisRecipeMoreThanOnce = true
                 }
+                recipeViewModel.updateRecipe(recipe.copy(lastFinished = Date().time))
                 coroutineScope.launch {
                     val deepLinkIntent =
                         Intent(

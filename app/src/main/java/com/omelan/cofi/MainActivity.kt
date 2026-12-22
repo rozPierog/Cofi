@@ -141,8 +141,8 @@ class MainActivity : AppCompatActivity() {
                 ) {
                     recipeList(navController = navController)
                     recipeDetails(navController, onTimerRunning, windowSizeClass, db)
-                    recipeEdit(navController, db)
-                    addRecipe(navController, db)
+                    recipeEdit(navController)
+                    addRecipe(navController)
                     settings(navController)
                 }
             }
