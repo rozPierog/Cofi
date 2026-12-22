@@ -44,7 +44,7 @@ fun ColumnScope.TimerValue(
                 remember(stepValue, weightMultiplier, alreadyDoneWeight) {
                     targetValue.toStringShort()
                 }
-            val hasDecimals = targetString.contains('.')
+            val hasDecimals = '.' in targetString || ',' in targetString
             val displayedUnit =
                 remember(
                     stepValue,
@@ -88,13 +88,11 @@ fun formatDisplayedUnit(
 ): String {
     if (!hasDecimals) return unit.toString()
 
-    val negative = unit < 0
     val magnitude = abs(unit.toLong())
     val whole = magnitude / 10
     val fraction = magnitude % 10
 
     return buildString {
-        if (negative) append('-')
         append(whole)
         append(decimalSeparator)
         append(fraction)
