@@ -25,7 +25,7 @@ import androidx.wear.compose.material3.MaterialTheme
 import androidx.wear.compose.material3.Text
 import androidx.wear.compose.navigation.composable
 import com.google.android.horologist.compose.ambient.AmbientAware
-import com.omelan.cofi.share.DataStore
+import com.omelan.cofi.share.PreferencesDataStore
 import com.omelan.cofi.share.model.*
 import com.omelan.cofi.share.pages.Screen
 import com.omelan.cofi.share.timer.Timer
@@ -106,7 +106,7 @@ fun RecipeDetails(
 ) {
     val currentOnTimerRunning by rememberUpdatedState(onTimerRunning)
     val currentCanSwipeToClose by rememberUpdatedState(canSwipeToClose)
-    val dataStore = DataStore(LocalContext.current)
+    val dataStore = PreferencesDataStore(LocalContext.current)
 
     val combinedTime by remember(steps) {
         derivedStateOf {

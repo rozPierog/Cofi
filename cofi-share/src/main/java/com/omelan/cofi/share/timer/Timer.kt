@@ -12,6 +12,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.Observer
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.work.WorkInfo
 import androidx.work.WorkManager
 import com.omelan.cofi.share.*
@@ -103,7 +104,7 @@ object Timer {
         recipe: Recipe,
         steps: List<Step>,
         onRecipeEnd: () -> Unit,
-        dataStore: DataStore,
+        dataStore: PreferencesDataStore,
         doneTrackColor: Color,
     ): TimerControllers {
         val coroutineScope = rememberCoroutineScope()
@@ -114,10 +115,10 @@ object Timer {
         val mediaPlayer = remember { MediaPlayer.create(context, R.raw.ding) }
         val isStepChangeSoundEnabled by dataStore
             .getStepChangeSoundSetting()
-            .collectAsState(initial = STEP_SOUND_DEFAULT_VALUE)
+            .collectAsStateWithLifecycle(STEP_SOUND_DEFAULT_VALUE)
         val isStepChangeVibrationEnabled by dataStore
             .getStepChangeVibrationSetting()
-            .collectAsState(initial = STEP_VIBRATION_DEFAULT_VALUE)
+            .collectAsStateWithLifecycle(STEP_VIBRATION_DEFAULT_VALUE)
         var currentStep by remember { mutableStateOf<Step?>(null) }
         var weightMultiplier by remember { mutableFloatStateOf(1.0f) }
         var timeMultiplier by remember { mutableFloatStateOf(1.0f) }
@@ -135,11 +136,11 @@ object Timer {
 
         val combineWeightState by dataStore
             .getWeightSetting()
-            .collectAsState(initial = COMBINE_WEIGHT_DEFAULT_VALUE)
+            .collectAsStateWithLifecycle(COMBINE_WEIGHT_DEFAULT_VALUE)
 
         val backgroundTimerState by dataStore
             .getBackgroundTimerSetting()
-            .collectAsState(initial = null)
+            .collectAsStateWithLifecycle(null)
 
         val alreadyDoneWeight by rememberAlreadyDoneWeight(
             indexOfCurrentStep = indexOfCurrentStep,

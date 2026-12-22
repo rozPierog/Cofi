@@ -9,7 +9,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
@@ -19,26 +18,28 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.omelan.cofi.R
 import com.omelan.cofi.components.CofiSwitch
 import com.omelan.cofi.components.PiPAwareAppBar
 import com.omelan.cofi.components.createAppBarBehavior
-import com.omelan.cofi.model.DataStore
-import com.omelan.cofi.model.NEXT_STEP_ENABLED_DEFAULT_VALUE
+import com.omelan.cofi.model.DYNAMIC_THEME_DEFAULT_VALUE
+import com.omelan.cofi.model.PreferencesDataStore
+import com.omelan.cofi.model.WAVY_TIMER_ENABLED_DEFAULT_VALUE
 import com.omelan.cofi.utils.getDefaultPadding
 import kotlinx.coroutines.launch
 
 @Composable
 fun AppearanceSettings(goBack: () -> Unit) {
     val context = LocalContext.current
-    val dataStore = DataStore(context)
+    val dataStore = PreferencesDataStore(context)
     val coroutineScope = rememberCoroutineScope()
     val appBarBehavior = createAppBarBehavior()
-    val isDynamicThemeEnabled by dataStore.getDynamicThemeSetting().collectAsState(
-        NEXT_STEP_ENABLED_DEFAULT_VALUE,
+    val isDynamicThemeEnabled by dataStore.getDynamicThemeSetting().collectAsStateWithLifecycle(
+        DYNAMIC_THEME_DEFAULT_VALUE,
     )
-    val isWavyTimerEnabled by dataStore.getWavyTimerSetting().collectAsState(
-        NEXT_STEP_ENABLED_DEFAULT_VALUE,
+    val isWavyTimerEnabled by dataStore.getWavyTimerSetting().collectAsStateWithLifecycle(
+        WAVY_TIMER_ENABLED_DEFAULT_VALUE,
     )
     val toggleWavyTimer: () -> Unit = {
         coroutineScope.launch {

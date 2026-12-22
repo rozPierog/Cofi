@@ -39,6 +39,7 @@ import androidx.core.content.pm.ShortcutInfoCompat
 import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.core.graphics.drawable.IconCompat
 import androidx.core.net.toUri
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
@@ -50,8 +51,8 @@ import com.omelan.cofi.LocalPiPState
 import com.omelan.cofi.MainActivity
 import com.omelan.cofi.R
 import com.omelan.cofi.components.*
-import com.omelan.cofi.model.DataStore
 import com.omelan.cofi.model.NEXT_STEP_ENABLED_DEFAULT_VALUE
+import com.omelan.cofi.model.PreferencesDataStore
 import com.omelan.cofi.share.model.*
 import com.omelan.cofi.share.pages.Screen
 import com.omelan.cofi.share.timer.Timer
@@ -85,9 +86,11 @@ fun NavGraphBuilder.recipeDetails(
         val recipeId = backStackEntry.toRoute<Screen.Details>().id
         val isInPiP = LocalPiPState.current
         val context = LocalContext.current
-        val dataStore = DataStore(context)
+        val dataStore = PreferencesDataStore(context)
         val coroutineScope = rememberCoroutineScope()
-        val alreadyAskedForSupport by dataStore.getAskedForSupport().collectAsState(initial = true)
+        val alreadyAskedForSupport by dataStore
+            .getAskedForSupport()
+            .collectAsStateWithLifecycle(true)
         var hasDoneThisRecipeMoreThanOnce by remember {
             mutableStateOf(false)
         }
@@ -188,15 +191,15 @@ fun RecipeDetails(
 
     val lazyListState = rememberLazyListState()
 
-    val dataStore = DataStore(LocalContext.current)
+    val dataStore = PreferencesDataStore(LocalContext.current)
 
     val isNextStepEnabled by dataStore
         .getNextStepSetting()
-        .collectAsState(initial = NEXT_STEP_ENABLED_DEFAULT_VALUE)
+        .collectAsStateWithLifecycle(NEXT_STEP_ENABLED_DEFAULT_VALUE)
 
     val isBackgroundTimerEnabled by dataStore
         .getBackgroundTimerSetting()
-        .collectAsState(initial = false)
+        .collectAsStateWithLifecycle(false)
 
     var showAutomateLinkDialog by remember { mutableStateOf(false) }
     var showNotificationDialog by remember {
