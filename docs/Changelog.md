@@ -9,7 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 ### Changed
-- Made Database actions safer - Less issues when saving, editing, and restoring recipies
+- Made Database actions safer - Fewer issues when saving, editing, and restoring recipes
+- Made additional fixes to Number Input handling
 
 ### Removed
 
