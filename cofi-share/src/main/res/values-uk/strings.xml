@@ -160,4 +160,7 @@
     <string name="settings_background_timer_item">Дозволити таймеру працювати у фоновому режимі</string>
     <string name="button_no">Ні</string>
     <string name="settings_appearance_item">Зовнішній вигляд</string>
+    <string name="settings_appearance_dynamic_theme">Динамічна тема</string>
+    <string name="settings_appearance_wavy_timer">Хвилястий таймер</string>
+    <string name="wear_os_install_on_phone">Встановіть Cofi на свій телефон</string>
 </resources>
