@@ -131,7 +131,11 @@ fun RecipeList(
             state = lazyGridState,
         ) {
             headerInfoBox()
-            itemsIndexed(recipes, key = { _, recipe -> recipe.id }) { index, recipe ->
+            itemsIndexed(
+                recipes,
+                key = { _, recipe -> recipe.id },
+                contentType = { _, _ -> "recipe" },
+            ) { index, recipe ->
                 RecipeItem(
                     recipe = recipe,
                     onPress = navigateToRecipe,

@@ -360,7 +360,11 @@ fun RecipeDetails(
     val haptics = remember { Haptics(context) }
 
     val renderSteps: LazyListScope.() -> Unit = {
-        itemsIndexed(items = steps, key = { _, step -> step.id }) { index, step ->
+        itemsIndexed(
+            items = steps,
+            key = { _, step -> step.id },
+            contentType = { _, _ -> "step" },
+        ) { index, step ->
             StepListItem(
                 modifier =
                     Modifier
