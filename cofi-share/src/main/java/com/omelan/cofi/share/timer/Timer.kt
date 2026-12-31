@@ -1,6 +1,7 @@
 package com.omelan.cofi.share.timer
 
-import android.media.MediaPlayer
+import android.media.AudioAttributes
+import android.media.SoundPool
 import androidx.compose.animation.Animatable
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -112,7 +113,36 @@ object Timer {
         val lifecycleOwner = LocalLifecycleOwner.current
         val isDarkMode = isSystemInDarkTheme()
         val haptics = remember { Haptics(context) }
-        val mediaPlayer = remember { MediaPlayer.create(context, R.raw.ding) }
+        val soundPool =
+            remember {
+                SoundPool
+                    .Builder()
+                    .setMaxStreams(1)
+                    .setAudioAttributes(
+                        AudioAttributes
+                            .Builder()
+                            .setUsage(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION)
+                            .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                            .build(),
+                    ).build()
+            }
+        val dingSoundId =
+            remember(soundPool) {
+                soundPool.load(context.applicationContext, R.raw.ding, 1)
+            }
+        var isDingLoaded by remember { mutableStateOf(false) }
+
+        DisposableEffect(soundPool) {
+            soundPool.setOnLoadCompleteListener { _, sampleId, status ->
+                if (sampleId == dingSoundId && status == 0) {
+                    isDingLoaded = true
+                }
+            }
+            onDispose {
+                soundPool.setOnLoadCompleteListener(null)
+                soundPool.release()
+            }
+        }
         val isStepChangeSoundEnabled by dataStore
             .getStepChangeSoundSetting()
             .collectAsStateWithLifecycle(STEP_SOUND_DEFAULT_VALUE)
@@ -168,8 +198,8 @@ object Timer {
                 if (silent) {
                     return@suspendCompat
                 }
-                if (isStepChangeSoundEnabled) {
-                    mediaPlayer.start()
+                if (isStepChangeSoundEnabled && isDingLoaded) {
+                    soundPool.play(dingSoundId, 1f, 1f, 1, 0, 1f)
                 }
                 if (isStepChangeVibrationEnabled) {
                     haptics.progress()

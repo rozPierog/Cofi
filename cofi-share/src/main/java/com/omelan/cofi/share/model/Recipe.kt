@@ -6,7 +6,6 @@ import androidx.annotation.StringRes
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.application
-import androidx.lifecycle.viewModelScope
 import androidx.room.*
 import com.omelan.cofi.share.R
 import kotlinx.coroutines.CoroutineScope
@@ -79,7 +78,7 @@ abstract class RecipeDao {
     }
 }
 
-private val saveRecipeScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+private val recipeScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
 class RecipeViewModel(
     application: Application,
@@ -91,15 +90,21 @@ class RecipeViewModel(
 
     fun getAllRecipes() = dao.getAll()
 
+    private fun dbAction(action: suspend CoroutineScope.() -> Unit) {
+        recipeScope.launch {
+            db.withTransaction {
+                action()
+            }
+        }
+    }
+
     fun saveRecipesWithSteps(
         recipes: List<Recipe>,
         stepsOfOriginalRecipe: Map<Int, List<Step>>,
     ) {
-        saveRecipeScope.launch {
-            db.withTransaction {
-                recipes.forEach {
-                    saveRecipeWithSteps(it.copy(id = 0), stepsOfOriginalRecipe[it.id])
-                }
+        dbAction {
+            recipes.forEach {
+                internalSaveRecipeWithSteps(it.copy(id = 0), stepsOfOriginalRecipe[it.id])
             }
         }
     }
@@ -108,17 +113,22 @@ class RecipeViewModel(
         recipe: Recipe,
         steps: List<Step>?,
     ) {
-        saveRecipeScope.launch {
-            db.withTransaction {
-                val idOfRecipe = db.recipeDao().insertRecipe(recipe)
-                steps?.let {
-                    db.stepDao().insertAll(
-                        steps.map {
-                            it.copy(id = 0, recipeId = idOfRecipe.toInt())
-                        },
-                    )
-                }
-            }
+        dbAction {
+            internalSaveRecipeWithSteps(recipe, steps)
+        }
+    }
+
+    private suspend fun internalSaveRecipeWithSteps(
+        recipe: Recipe,
+        steps: List<Step>?,
+    ) {
+        val idOfRecipe = db.recipeDao().insertRecipe(recipe)
+        steps?.let {
+            db.stepDao().insertAll(
+                steps.map {
+                    it.copy(id = 0, recipeId = idOfRecipe.toInt())
+                },
+            )
         }
     }
 
@@ -126,13 +136,11 @@ class RecipeViewModel(
         recipe: Recipe,
         steps: List<Step>? = null,
     ) {
-        saveRecipeScope.launch {
-            db.withTransaction {
-                db.recipeDao().updateRecipe(recipe)
-                steps?.let {
-                    db.stepDao().deleteAllStepsForRecipe(recipe.id)
-                    db.stepDao().insertAll(steps)
-                }
+        dbAction {
+            db.recipeDao().updateRecipe(recipe)
+            steps?.let {
+                db.stepDao().deleteAllStepsForRecipe(recipe.id)
+                db.stepDao().insertAll(steps)
             }
         }
     }
@@ -141,44 +149,40 @@ class RecipeViewModel(
         recipe: Recipe,
         steps: List<Step>,
     ) {
-        saveRecipeScope.launch {
-            db.withTransaction {
-                val idOfRecipe =
-                    db.recipeDao().insertRecipe(
-                        recipe.copy(
-                            id = 0,
-                            name =
-                                application.getString(
-                                    R.string.recipe_clone_suffix,
-                                    recipe.name,
-                                ),
-                        ),
-                    )
-                db.stepDao().insertAll(
-                    steps.map {
-                        it.copy(recipeId = idOfRecipe.toInt(), id = 0)
-                    },
+        dbAction {
+            val idOfRecipe =
+                db.recipeDao().insertRecipe(
+                    recipe.copy(
+                        id = 0,
+                        name =
+                            application.getString(
+                                R.string.recipe_clone_suffix,
+                                recipe.name,
+                            ),
+                    ),
                 )
-            }
+            db.stepDao().insertAll(
+                steps.map {
+                    it.copy(recipeId = idOfRecipe.toInt(), id = 0)
+                },
+            )
         }
     }
 
     fun deleteRecipe(recipe: Recipe) {
-        viewModelScope.launch {
+        dbAction {
             db.recipeDao().deleteById(recipeId = recipe.id)
             db.stepDao().deleteAllStepsForRecipe(recipeId = recipe.id)
         }
     }
 
     fun restoreFromBackup(jsonArrayOfRecipes: JSONArray) {
-        saveRecipeScope.launch {
-            db.withTransaction {
-                for (i in 0 until jsonArrayOfRecipes.length()) {
-                    val jsonObject = jsonArrayOfRecipes.getJSONObject(i)
-                    val recipe = jsonObject.toRecipe()
-                    val steps = jsonObject.getJSONArray(JSON_STEPS).toSteps()
-                    saveRecipeWithSteps(recipe, steps)
-                }
+        dbAction {
+            for (i in 0 until jsonArrayOfRecipes.length()) {
+                val jsonObject = jsonArrayOfRecipes.getJSONObject(i)
+                val recipe = jsonObject.toRecipe()
+                val steps = jsonObject.getJSONArray(JSON_STEPS).toSteps()
+                internalSaveRecipeWithSteps(recipe, steps)
             }
         }
     }
