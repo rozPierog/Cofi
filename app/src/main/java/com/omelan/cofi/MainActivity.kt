@@ -21,7 +21,6 @@ import androidx.compose.material3.windowsizeclass.calculateWindowSizeClass
 import androidx.compose.runtime.*
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Modifier
-import androidx.core.view.WindowCompat
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.rememberNavController
 import com.omelan.cofi.model.PreferencesDataStore
@@ -50,11 +49,13 @@ class MainActivity : AppCompatActivity() {
     private val mainActivityViewModel: MainActivityViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        enableEdgeToEdge()
         setTheme(R.style.Theme_Cofi)
         super.onCreate(savedInstanceState)
-        WindowCompat.setDecorFitsSystemWindows(window, false)
+        val db = AppDatabase.getInstance(this)
+
         this.setContent(null) {
-            MainNavigation()
+            MainNavigation(db)
         }
     }
 
@@ -84,10 +85,8 @@ class MainActivity : AppCompatActivity() {
 
     @OptIn(ExperimentalMaterial3WindowSizeClassApi::class)
     @Composable
-    fun MainNavigation() {
-        enableEdgeToEdge()
+    fun MainNavigation(db: AppDatabase) {
         val navController = rememberNavController()
-        val db = AppDatabase.getInstance(this)
         val isInPiP by mainActivityViewModel.pipState.observeAsState(false)
         val windowSizeClass = calculateWindowSizeClass(this)
         val intent by mainActivityViewModel.intent.observeAsState()

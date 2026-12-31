@@ -113,7 +113,7 @@ fun CofiTheme(
         DYNAMIC_THEME_DEFAULT_VALUE,
     )
     val colors =
-        remember(dynamicThemeEnabled, Build.VERSION.SDK_INT) {
+        remember(dynamicThemeEnabled, Build.VERSION.SDK_INT, isDarkMode) {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && dynamicThemeEnabled) {
                 getMaterialYouPallets(context, isDarkMode)
             } else {
