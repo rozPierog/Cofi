@@ -16,7 +16,7 @@ import com.google.android.gms.wearable.CapabilityClient
 import com.google.android.gms.wearable.ChannelClient
 import com.google.android.gms.wearable.Wearable
 import com.omelan.cofi.share.COMBINE_WEIGHT
-import com.omelan.cofi.share.DataStore
+import com.omelan.cofi.share.PreferencesDataStore
 import com.omelan.cofi.share.STEP_SOUND_ENABLED
 import com.omelan.cofi.share.STEP_VIBRATION_ENABLED
 import com.omelan.cofi.share.model.AppDatabase
