@@ -7,6 +7,7 @@ import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Done
 import androidx.compose.material.icons.rounded.Info
@@ -61,20 +62,22 @@ fun StepAddCard(
         val name = stepToEdit?.name ?: pickedTypeName
         mutableStateOf(TextFieldValue(name, TextRange(name.length)))
     }
-    var stepTime by remember(stepToEdit) {
-        if (stepToEdit == null) {
-            return@remember mutableStateOf("")
+    val stepTime =
+        remember(stepToEdit) {
+            if (stepToEdit == null) {
+                return@remember ""
+            }
+            val stepToEditTime = stepToEdit.time
+            if (stepToEditTime == null) {
+                return@remember ""
+            } else {
+                return@remember (stepToEditTime / 1000).toString()
+            }
         }
-        val stepToEditTime = stepToEdit.time
-        if (stepToEditTime == null) {
-            return@remember mutableStateOf("")
-        } else {
-            return@remember mutableStateOf((stepToEditTime / 1000).toString())
-        }
-    }
-    var stepValue by remember(stepToEdit) {
-        mutableStateOf((stepToEdit?.value ?: 0).toString())
-    }
+
+    val stepTimeTextState = rememberTextFieldState(stepTime)
+
+    val stepValueTextState = rememberTextFieldState((stepToEdit?.value ?: 0).toString())
     var timeExplainerIsOpen by remember {
         mutableStateOf(false)
     }
@@ -92,14 +95,21 @@ fun StepAddCard(
         save(
             Step(
                 name = stepName.text,
-                time = if (stepTime.isBlank()) null else stepTime.safeToInt().toMillis(),
+                time =
+                    if (stepTimeTextState.text.isBlank()) {
+                        null
+                    } else {
+                        stepTimeTextState.text
+                            .safeToInt()
+                            .toMillis()
+                    },
                 type = pickedType ?: StepType.OTHER,
                 value =
-                    if (stepValue.isNotBlank() &&
-                        stepValue.toFloatOrNull() != 0f &&
+                    if (stepValueTextState.text.isNotBlank() &&
+                        stepValueTextState.text.toString().toFloatOrNull() != 0f &&
                         pickedType != StepType.WAIT
                     ) {
-                        stepValue.toFloatOrNull()
+                        stepValueTextState.text.toString().toFloatOrNull()
                     } else {
                         null
                     },
@@ -206,13 +216,14 @@ fun StepAddCard(
                 )
                 OutlinedNumbersField(
                     label = { Text(text = stringResource(id = R.string.step_add_duration)) },
-                    value = stepTime,
-                    allowFloat = false,
-                    onValueChange = { value ->
-                        stepTime = value
-                    },
+                    textFieldState = stepTimeTextState,
+                    allowDecimals = false,
                     supportingText = {
-                        val duration = (stepTime.toIntOrNull()?.times(1000))
+                        val duration = (
+                            stepTimeTextState.text.toString().toIntOrNull()?.times(
+                                1000,
+                            )
+                        )
                         if (duration != null) {
                             Text(text = duration.toStringDuration())
                         }
@@ -248,10 +259,7 @@ fun StepAddCard(
                 AnimatedVisibility(visible = pickedType?.isNotWaitStepType() == true) {
                     OutlinedNumbersField(
                         label = { Text(text = stringResource(id = R.string.step_add_weight)) },
-                        value = stepValue,
-                        onValueChange = { value ->
-                            stepValue = value
-                        },
+                        textFieldState = stepValueTextState,
                         imeAction =
                             if (stepName.text.isNotBlank()) {
                                 ImeAction.Done
