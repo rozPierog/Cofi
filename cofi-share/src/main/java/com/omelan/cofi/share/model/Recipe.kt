@@ -104,7 +104,7 @@ class RecipeViewModel(
     ) {
         dbAction {
             recipes.forEach {
-                saveRecipeWithSteps(it.copy(id = 0), stepsOfOriginalRecipe[it.id])
+                internalSaveRecipeWithSteps(it.copy(id = 0), stepsOfOriginalRecipe[it.id])
             }
         }
     }
@@ -114,14 +114,21 @@ class RecipeViewModel(
         steps: List<Step>?,
     ) {
         dbAction {
-            val idOfRecipe = db.recipeDao().insertRecipe(recipe)
-            steps?.let {
-                db.stepDao().insertAll(
-                    steps.map {
-                        it.copy(id = 0, recipeId = idOfRecipe.toInt())
-                    },
-                )
-            }
+            internalSaveRecipeWithSteps(recipe, steps)
+        }
+    }
+
+    private suspend fun internalSaveRecipeWithSteps(
+        recipe: Recipe,
+        steps: List<Step>?,
+    ) {
+        val idOfRecipe = db.recipeDao().insertRecipe(recipe)
+        steps?.let {
+            db.stepDao().insertAll(
+                steps.map {
+                    it.copy(id = 0, recipeId = idOfRecipe.toInt())
+                },
+            )
         }
     }
 
@@ -175,7 +182,7 @@ class RecipeViewModel(
                 val jsonObject = jsonArrayOfRecipes.getJSONObject(i)
                 val recipe = jsonObject.toRecipe()
                 val steps = jsonObject.getJSONArray(JSON_STEPS).toSteps()
-                saveRecipeWithSteps(recipe, steps)
+                internalSaveRecipeWithSteps(recipe, steps)
             }
         }
     }
