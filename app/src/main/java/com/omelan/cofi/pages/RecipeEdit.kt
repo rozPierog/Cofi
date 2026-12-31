@@ -230,7 +230,7 @@ fun RecipeEdit(
     }
 
     val renderNameAndDescriptionEdit: LazyListScope.() -> Unit = {
-        item {
+        item(key = "name", contentType = "name") {
             Row(verticalAlignment = Alignment.Bottom) {
                 FilledIconButton(
                     modifier =
@@ -273,7 +273,7 @@ fun RecipeEdit(
                 )
             }
         }
-        item {
+        item(key = "description", contentType = "description") {
             val linkColor = MaterialTheme.colorScheme.secondary
             AnimatedContent(
                 targetState = showDescription,
@@ -324,6 +324,7 @@ fun RecipeEdit(
         itemsIndexed(
             steps,
             { _, step -> if (step.id == 0) step.hashCode() else step.id },
+            contentType = { _, _ -> "step" },
         ) { index, step ->
             AnimatedVisibility(
                 visible = stepWithOpenEditor == step,
@@ -382,7 +383,7 @@ fun RecipeEdit(
                 )
             }
         }
-        item {
+        item(key = "editor", contentType = "editor") {
             AnimatedVisibility(
                 visible = stepWithOpenEditor == null,
                 enter = expandVertically(),

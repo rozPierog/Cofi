@@ -65,7 +65,12 @@ fun LicensesList() {
             state = scalingLazyListState,
             autoCentering = AutoCenteringParams(0, 0),
         ) {
-            items(dependencyList) { dependency ->
+            items(
+                items = dependencyList,
+                key = { dependency ->
+                    "${dependency.project} @${dependency.version}"
+                },
+            ) { dependency ->
                 DependencyItem(dependency = dependency, afterOpen = { showConfirmation = true })
             }
         }

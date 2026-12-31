@@ -140,6 +140,7 @@ fun AppSettings(
             itemsIndexed(
                 items = settingsList.filterNotNull(),
                 key = { _, item -> item.title },
+                contentType = { _, _ -> "setting" },
             ) { _, setting ->
                 ListItem(
                     content = {

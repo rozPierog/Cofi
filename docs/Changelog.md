@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - Made Database actions safer - Fewer issues when saving, editing, and restoring recipies
 - improved performance on the Timer Screen
+- improved performance on the Recipe list
 - Made additional fixes to Number Input handling
 - Fixed issues with number input when using decimal indicator other than .
 

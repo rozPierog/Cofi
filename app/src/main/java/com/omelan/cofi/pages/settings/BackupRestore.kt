@@ -106,7 +106,7 @@ fun BackupRestoreSettings(
                     additionalEndPadding = 0.dp,
                 ),
         ) {
-            item {
+            item(key = "default", contentType = "item") {
                 ListItem(
                     content = {
                         Text(text = stringResource(id = R.string.settings_addDefault))
@@ -121,7 +121,7 @@ fun BackupRestoreSettings(
                     DefaultRecipesDialog(dismiss = { showDefaultRecipeDialog = false })
                 }
             }
-            item {
+            item(key = "backup", contentType = "backup") {
                 ListItem(
                     content = {
                         Text(text = stringResource(id = R.string.settings_backup))
@@ -154,7 +154,7 @@ fun BackupRestoreSettings(
                     )
                 }
             }
-            item {
+            item(key = "restore", contentType = "restore") {
                 RestoreListItem(
                     afterRestore = { numberOfRestored ->
                         coroutineScope.launch {
@@ -266,10 +266,18 @@ fun BackupDialog(
     ) {
         HorizontalDivider()
         LazyColumn(modifier = Modifier.weight(1f)) {
-            items(recipes) {
+            items(
+                recipes,
+                key = { it.id },
+                contentType = { "recipe" },
+            ) {
                 val isSelected = recipesToBackup.contains(it)
                 val onCheck: () -> Unit = {
-                    if (isSelected) recipesToBackup.remove(it) else recipesToBackup.add(it)
+                    if (isSelected) {
+                        recipesToBackup.remove(it)
+                    } else {
+                        recipesToBackup.add(it)
+                    }
                 }
                 ListItem(
                     content = { Text(it.name) },

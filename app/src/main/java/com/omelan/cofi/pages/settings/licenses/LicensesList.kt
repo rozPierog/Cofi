@@ -68,7 +68,13 @@ fun LicensesList(goBack: () -> Unit) {
                     additionalEndPadding = 0.dp,
                 ),
         ) {
-            items(dependencyList) { dependency ->
+            items(
+                dependencyList,
+                key = { dependency ->
+                    "${dependency.project} @${dependency.version}"
+                },
+                contentType = { "dependency" },
+            ) { dependency ->
                 DependencyItem(dependency)
             }
         }

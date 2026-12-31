@@ -12,11 +12,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material3.*
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.derivedStateOf
-import androidx.compose.runtime.getValue
+import androidx.compose.runtime.*
 import androidx.compose.runtime.livedata.observeAsState
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalDensity
@@ -66,8 +63,15 @@ fun RecipeList(
     val width = with(LocalDensity.current) { size.width.toDp() }
     val recipes by recipeViewModel.getAllRecipes().observeAsState(initial = emptyList())
     val steps by stepsViewModel.getAllSteps().observeAsState(initial = emptyList())
-    val stepsByRecipe = steps.groupBy { it.recipeId }
+    val stepsByRecipe by remember(steps) {
+        mutableStateOf(steps.groupBy { it.recipeId })
+    }
     val scrollBehavior = createAppBarBehavior()
+    val isFabExpanded by remember {
+        computedStateOf {
+            scrollBehavior.state.collapsedFraction < 0.9
+        }
+    }
     val isMultiColumn by remember(width) {
         derivedStateOf { width > 600.dp }
     }
@@ -93,7 +97,7 @@ fun RecipeList(
         floatingActionButton = {
             ExtendedFloatingActionButton(
                 onClick = addNewRecipe,
-                expanded = scrollBehavior.state.collapsedFraction < 0.9,
+                expanded = isFabExpanded,
                 modifier = Modifier.navigationBarsPadding(),
                 icon = {
                     Icon(
@@ -127,7 +131,11 @@ fun RecipeList(
             state = lazyGridState,
         ) {
             headerInfoBox()
-            itemsIndexed(recipes, key = { _, recipe -> recipe.id }) { index, recipe ->
+            itemsIndexed(
+                recipes,
+                key = { _, recipe -> recipe.id },
+                contentType = { _, _ -> "recipe" },
+            ) { index, recipe ->
                 RecipeItem(
                     recipe = recipe,
                     onPress = navigateToRecipe,
