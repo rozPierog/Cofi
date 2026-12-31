@@ -21,6 +21,9 @@ import androidx.compose.material3.windowsizeclass.calculateWindowSizeClass
 import androidx.compose.runtime.*
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.rememberNavController
 import com.omelan.cofi.model.PreferencesDataStore
@@ -33,9 +36,7 @@ import com.omelan.cofi.share.model.AppDatabase
 import com.omelan.cofi.share.pages.Screen
 import com.omelan.cofi.ui.CofiTheme
 import com.omelan.cofi.utils.*
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.launch
 
 val LocalPiPState =
     staticCompositionLocalOf<Boolean> {
@@ -47,6 +48,7 @@ const val APP_DEEP_LINK = "https://rozpierog.github.io"
 @ExperimentalMaterial3WindowSizeClassApi
 class MainActivity : AppCompatActivity() {
     private val mainActivityViewModel: MainActivityViewModel by viewModels()
+    private val dataStore by lazy { PreferencesDataStore(applicationContext) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
@@ -56,6 +58,24 @@ class MainActivity : AppCompatActivity() {
 
         this.setContent(null) {
             MainNavigation(db)
+        }
+
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                dataStore.getPiPSetting().collect {
+                    mainActivityViewModel.setIsPiPEnabled(it)
+                }
+            }
+        }
+
+        addOnNewIntentListener { intent ->
+            mainActivityViewModel.setIntent(intent)
+        }
+
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                WearUtils.observeChangesAndSendToWear(this@MainActivity)
+            }
         }
     }
 
@@ -160,21 +180,12 @@ class MainActivity : AppCompatActivity() {
 
     override fun onUserLeaveHint() {
         super.onUserLeaveHint()
-        val isPiPEnabledFlow: Flow<Boolean> = PreferencesDataStore(this).getPiPSetting()
-        var isPiPEnabled: Boolean
-        runBlocking {
-            isPiPEnabled = isPiPEnabledFlow.first()
+        if (mainActivityViewModel.canGoToPiP.value == true &&
+            mainActivityViewModel.isPiPEnabled.value == true &&
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
+        ) {
+            enterPictureInPictureMode(PictureInPictureParams.Builder().build())
         }
-        if (mainActivityViewModel.canGoToPiP.value == true && isPiPEnabled) {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                enterPictureInPictureMode(PictureInPictureParams.Builder().build())
-            }
-        }
-    }
-
-    override fun onTopResumedActivityChanged(isTopResumedActivity: Boolean) {
-        onResumedCompat()
-        super.onTopResumedActivityChanged(isTopResumedActivity)
     }
 
     override fun onResume() {
@@ -183,13 +194,8 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun onResumedCompat() {
-        this.addOnNewIntentListener {
-            mainActivityViewModel.setIntent(it)
-        }
-
         val currentPiPStatus = mainActivityViewModel.canGoToPiP.value ?: false
-        if (
-            Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
             currentPiPStatus &&
             !checkPiPPermission(this)
         ) {
@@ -197,11 +203,5 @@ class MainActivity : AppCompatActivity() {
                 PictureInPictureParams.Builder().setAutoEnterEnabled(false).build(),
             )
         }
-        WearUtils.observeChangesAndSendToWear(this)
-    }
-
-    override fun onPause() {
-        super.onPause()
-        WearUtils.removeObservers(this)
     }
 }
