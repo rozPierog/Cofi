@@ -33,7 +33,7 @@ android {
                 minorApiLevel = 2
             }
         }
-        versionCode 215
+        versionCode 218
         versionName "1.23.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         testInstrumentationRunnerArguments clearPackageData: 'true'
