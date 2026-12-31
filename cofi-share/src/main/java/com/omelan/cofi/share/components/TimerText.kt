@@ -143,6 +143,10 @@ fun ColumnScope.TimeText(
     textComponent: @Composable (String) -> Unit = {},
 ) {
     val currentProgress by rememberUpdatedState(progress)
+    val currentTextComponent =
+        remember(textComponent) {
+            movableContentOf { string: String -> textComponent(string) }
+        }
     if (currentStep.time == null) {
         Box(
             contentAlignment = Alignment.BottomCenter,
@@ -151,7 +155,7 @@ fun ColumnScope.TimeText(
                     .align(Alignment.CenterHorizontally)
                     .padding(horizontal = paddingHorizontal),
         ) {
-            textComponent(stringResource(id = R.string.recipe_details_noTime))
+            currentTextComponent(stringResource(id = R.string.recipe_details_noTime))
         }
         return
     }
@@ -178,6 +182,6 @@ fun ColumnScope.TimeText(
                 .align(Alignment.CenterHorizontally)
                 .padding(horizontal = paddingHorizontal),
     ) {
-        textComponent(text)
+        currentTextComponent(text)
     }
 }
